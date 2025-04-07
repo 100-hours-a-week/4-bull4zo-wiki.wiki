@@ -1,6 +1,6 @@
 # 프로젝트 이름
 
-### 프로젝트 기간: YYYY.MM.DD ~ (예: 2025.00.00 ~ ) <br>
+### 프로젝트 기간: 2025.03.31 ~ <br>
 ### [서비스 바로가기](your-link)
 
 <br>
@@ -18,46 +18,53 @@
 <br>
 
 ## 프로젝트 소개
-- **이름**: 프로젝트 이름
-- **목표**: (서비스가 해결하고자 하는 문제 또는 목적)
+- **이름**: 모아(MOA, 모두의 아젠다)
+- **목표**: 흩어진 의견을 쉽고 재미있게 모을 수 있도록, 스와이프 기반의 직관적인 방식으로 투표와 의사결정을 간편하게 만들어주는 서비스
 
 <br>
 
 ## 주요 기능
-- 기능 1 (예: 모임 개설 / 참여 / 삭제)
-- 기능 2
-- 기능 3
-- 기능 4
-
+- 투표 카드 생성 / 참여
+- AI 기반 질문 추천 및 필터링
+- 그룹 생성 및 커뮤니티 기반 운영
+- 투표 별 댓글 작성
+- 투표 랭킹 및 배지 제공
 <br>
 
 ## 팀원 소개
 
-| 이름 | 역할 | 주요 업무 |
-|------------------|------|------------|
-| 이름 (예: void.yeon) | 백엔드 | - |
-| 이름 | 프론트엔드 | - |
+
+이름 | 역할 | 주요 업무
+-- | -- | --
+jenny.son | Backend | API 설계 및 서버 로직 개발
+logan.jo | Frontend | UI/UX 구현, React 기반 화면 개발
+ethan.kim | AI | 질문 추천 모델 개발, 필터링 알고리즘
+tei.eom | AI | 투표 결과 요약 리포트 생성, 모델 성능 개선
+jett.park | Cloud Engineer | 인프라 설계 및 배포 자동화, 보안 구성
+yuna.lee | Cloud Engineer | CI/CD 구성, GCP/AWS 클라우드 운영 관리
 
 <br>
 
 ## 기술 스택
 
-| 분류 | 기술 |
-|------|------|
-| Frontend | Ex) React, TypeScript |
-| Backend | Ex) Spring Boot |
-| DevOps | Ex) GitHub Actions, Docker, Nginx, AWS |
+분류 | 기술
+-- | --
+Frontend | React, TypeScript, Tailwind
+Backend | Spring Boot, MySQL
+AI | OpenAI API, LangChain, Hugging Face Transformers, Prompt Engineering
+DevOps | GitHub Actions, ArgoCD, Docker, Nginx, AWS, GCP
 
 <br>
 
 ## 개발 일정
 
-| 기간 | 주요 작업 |
-|------|-----------|
-| MM/DD ~ MM/DD | 기획 |
-| MM/DD ~ MM/DD | 디자인 |
-| MM/DD ~ MM/DD | 개발 |
-| MM/DD ~ MM/DD | 테스팅 및 배포 |
+기간 | 주요 작업
+-- | --
+03/31 ~ 04/13 | 서비스 기획
+04/14 ~ 04/20 | 기술 검토 / 디자인
+04/21 ~ 04/27 | 화면 흐름도, API 정의 등 설계 마무리
+04/28 ~ 05/11 | MVP 개발
+05/12 ~ 05/18 | 1차 배포 및 출시
 
 <br>
 
