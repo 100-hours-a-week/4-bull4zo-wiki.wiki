@@ -14,9 +14,9 @@
 
 <h3>📅 Daily Scrum</h3>
 
-<details open>
-  <summary><strong>🌸 2025-04</strong></summary>
-  <ul>
-    <li><a href="/your-repo/wiki/Scrum-2025-04-02">2025-04-07-Mon</a></li>
-  </ul>
-</details> 
+  <details open>
+    <summary><strong>🌸 2025-04</strong></summary>
+    <ul>
+      <li><a href="/your-repo/wiki/Scrum-2025-04-02">2025-04-07-Mon</a></li>
+    </ul>
+  </details> 
