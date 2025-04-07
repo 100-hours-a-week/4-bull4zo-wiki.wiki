@@ -13,9 +13,6 @@
 </ul>
 
 <h3>📅 Daily Scrum</h3>
-<ul>
-    <li><a href="https://github.com/100-hours-a-week/4-bull4zo-wiki/blob/49d5a1e3b9ab2ea0cb87d2493c91033011fdeeb5/.github/ISSUE_TEMPLATE/daily-scrum-template.md">템플릿</a></li>
-</ul>
 
 <details open>
   <summary><strong>🌸 2025-04</strong></summary>
