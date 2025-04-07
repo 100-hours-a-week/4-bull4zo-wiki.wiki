@@ -21,6 +21,7 @@
   </details>
 
 <h2>📌 Links</h2>
+  <li><a href="https://github.com/orgs/100-hours-a-week/projects/130">Projects</a></li>
 <h4>Docs</h4>
 <ul>
   <li><a href="https://docs.google.com/spreadsheets/u/1/d/15ROKbhoIKM1H84EnZq8NuTwc0yfyw1aiWZCYzmywrUs/edit?usp=sharing">API Specification</a></li>
