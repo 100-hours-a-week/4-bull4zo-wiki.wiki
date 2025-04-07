@@ -1,7 +1,7 @@
 <h2>📖 MOA Wiki</h2>
 
 <ul>
-  <li><a href="/4-bull4zo/wiki/Home">🏠 Home</a></li>
+  <li><a href="https://github.com/100-hours-a-week/4-bull4zo/wiki/Home">🏠 Home</a></li>
   <li><a href="/your-repo/wiki/About">📌 About MOA</a></li>
   <li><a href="/your-repo/wiki/Team">👥 Team</a></li>
 </ul>
