@@ -35,9 +35,9 @@
 | --- | --- | --- |
 | 클라우드 플랫폼 | AWS, GCP | 인프라 구성 및 운영 |
 | IaC | Terraform, CloudFormation | 코드 기반 인프라 배포 |
-| CI/CD 도구 | GitHub Actions, Cloud Build | 코드 푸시 → 자동 배포 |
-| 컨테이너 | Docker, GKE, ECS | 백엔드 배포를 위한 컨테이너 환경 |
-| 모니터링 | CloudWatch, Stackdriver | 리소스 사용량 및 오류 추적 |
+| CI/CD 도구 | GitHub Actions, ArgoCD, Helm | 코드 푸시 → 자동 배포 |
+| 컨테이너 | Docker, EKS | 백엔드 배포를 위한 컨테이너 환경 |
+| 모니터링 | CloudWatch, Prometheus, Loki | 리소스 사용량 및 오류 추적 |
 
 ---
 
@@ -48,19 +48,7 @@
 | 1단계 | MVP 배포 | 수동 배포 + 최소 리소스 |
 | 2단계 | CI/CD 자동화 | GitHub Actions / Cloud Build 도입 |
 | 3단계 | IaC 전환 | Terraform으로 리소스 관리 시작 |
-| 4단계 | 멀티 클라우드 대응 | GCP ↔ AWS 간 연동 또는 리던던시 확보 |
+| 4단계 | K8S 환경 전환 | AWS EKS 환경 |
 | 5단계 | 모니터링 및 알림 | 리소스 상태 시각화 및 Slack 연동 |
 
 ---
-
-### 🔁 CI/CD 파이프라인 구조
-
-```mermaid
-graph TD
-    A[개발자 Git Push] --> B[CI: GitHub Actions]
-    B --> C[코드 빌드 및 테스트]
-    C --> D{환경}
-    D -->|dev| E[Staging 배포 (Cloud Run)]
-    D -->|main| F[Production 배포 (ECS)]
-    E --> G[Slack 알림]
-    F --> G
