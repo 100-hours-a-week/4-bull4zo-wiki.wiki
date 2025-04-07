@@ -1,8 +1,8 @@
 **프로젝트 이름 AI Wiki**
 
-[서비스 바로가기](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/서비스_URL)**](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/서비스_URL)
+[서비스 바로가기](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/서비스_URL)
 
-[AI 관련 Repository](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/AI_레포_URL)](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/AI_레포_URL)
+[AI 관련 Repository](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/AI_레포_URL)
 
 ---
 
