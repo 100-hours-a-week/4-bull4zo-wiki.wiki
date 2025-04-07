@@ -16,7 +16,7 @@
   <details open>
     <summary><strong>2025-04 🌸</strong></summary>
     <ul>
-      <li><a href="https://github.com/100-hours-a-week/4-bull4zo-wiki/blob/49d5a1e3b9ab2ea0cb87d2493c91033011fdeeb5/.github/ISSUE_TEMPLATE/daily-scrum-template.md">2025-04-07-Mon</a></li>
+      <li><a href="https://github.com/100-hours-a-week/4-bull4zo-wiki/blob/60f3a884e986d34cd17446815083305fc1ac454e/daily-scrum/2025-04/2025-04-07-Mon.md">2025-04-07-Mon</a></li>
     </ul>
   </details>
 
