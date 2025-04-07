@@ -1,26 +1,26 @@
 **프로젝트 이름 AI Wiki**
 
-[서비스 바로가기](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/서비스_URL)
+[**[서비스 바로가기](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/서비스_URL)**](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/서비스_URL)
 
-[AI 관련 Repository](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/AI_레포_URL)
+[[AI 관련 Repository](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/AI_레포_URL)](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/AI_레포_URL)
 
 ---
 
-**목차**
+### 📚 목차
 
-> AI 기능 개요  
-> 활용 기술  
-> 작동 흐름  
-> 예시 응답  
-> 트러블슈팅  
-> 참고 자료
+> - [AI 기능 개요](#ai-기능-개요)  
+> - [사용 기술](#사용-기술)  
+> - [AI 작동 흐름](#ai-작동-흐름)  
+> - [예시 입력/출력](#예시-입력출력)  
+> - [트러블 슈팅](#트러블-슈팅)  
+> - [참고 자료](#참고-자료)
 
 ---
 
 ### 🧠 AI 기능 개요
 
-- AI는 사용자 질문에 포함된 **부적절하거나 공격적인 콘텐츠를 필터링**합니다.
-- **언어 순화**를 통해 질문을 보다 건전하고 명확하게 변환합니다.
+- AI는 사용자 질문에 포함된 **부적절하거나 공격적인 콘텐츠를 필터링**합니다.  
+- **언어 순화**를 통해 질문을 보다 건전하고 명확하게 변환합니다.  
 - 사용자의 투표 기록 및 질문 데이터를 분석하여 **리포트와 인사이트를 제공합니다**.
 
 ---
