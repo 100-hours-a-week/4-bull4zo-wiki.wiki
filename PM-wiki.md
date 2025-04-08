@@ -41,6 +41,14 @@
 
 <br></br>
 
+<img width="2261" alt="image" src="https://github.com/user-attachments/assets/e01e49b3-3d5d-4481-bf47-98152cbeb437" />
+<img width="2261" alt="image" src="https://github.com/user-attachments/assets/3206a008-cde4-4695-9120-f37172d315a2" />
+
+<br></br>
+
+<img width="2261" alt="image" src="https://github.com/user-attachments/assets/d10a67d6-79f1-4294-aadc-c8bf15c20c8e" />
+<img width="2261" alt="image" src="https://github.com/user-attachments/assets/71bb691a-0df1-4767-a523-2a5093542683" />
+
 ---
 
 ## 3. 비즈니스 모델
