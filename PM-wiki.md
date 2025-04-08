@@ -6,16 +6,16 @@
 
 <br></br>
 
-## [서비스 기획](#)
+## [서비스 기획](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/1.-%EC%84%9C%EB%B9%84%EC%8A%A4-%EA%B8%B0%ED%9A%8D)
 아이디어, 문제정의, 아이디어 구체화, 경쟁사 분석, 린캔버스, 페르소나, 비즈니스 모델, IA, 유저 저니맵
 
 <br></br>
 
-## [서비스 설계](#)
+## [서비스 설계](https://www.figma.com/design/rUlAwQ6HhVTh2Vpm8PB3p4/-4%EC%A1%B0--%ED%94%BC%EA%B7%B8%EB%A7%88?node-id=7223-21707&p=f&t=NZcN73wJjarj9NKO-0)
 화면설계서, 기능정의서
 
 <br></br>
 
-## [서비스 관리](#)
+## [서비스 관리](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/3.-%EC%84%9C%EB%B9%84%EC%8A%A4-%EA%B4%80%EB%A6%AC)
 비전, 로드맵, 프로덕트 백로그, 릴리즈 플래닝, 스프린트 플래닝, 스프린트 백로그
 <br></br>
