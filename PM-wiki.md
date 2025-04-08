@@ -16,6 +16,6 @@
 
 <br></br>
 
-## [서비스 관리](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/3.-%EC%84%9C%EB%B9%84%EC%8A%A4-%EA%B4%80%EB%A6%AC)
+## [서비스 관리](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/%EC%84%9C%EB%B9%84%EC%8A%A4-%EA%B4%80%EB%A6%AC)
 비전, 로드맵, 프로덕트 백로그, 릴리즈 플래닝, 스프린트 플래닝, 스프린트 백로그
 <br></br>
