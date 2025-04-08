@@ -6,6 +6,7 @@
 
 <h2>📖 Wiki Sections</h2>
 <ul>
+  <li><a href="https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/PM-wiki">📈 PM Wiki</a></li>
   <li><a href="https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/Frontend-Wiki">🎨 Frontend Wiki</a></li>
   <li><a href="https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/Backend-Wiki">🛠 Backend Wiki</a></li>
   <li><a href="https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/AI-Wiki">🧠 AI Wiki</a></li>
