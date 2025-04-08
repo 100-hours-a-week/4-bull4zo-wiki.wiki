@@ -6,7 +6,7 @@
 
 <br></br>
 
-## [서비스 기획](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/1.-%EC%84%9C%EB%B9%84%EC%8A%A4-%EA%B8%B0%ED%9A%8D)
+## [서비스 기획](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/%EC%84%9C%EB%B9%84%EC%8A%A4-%EA%B8%B0%ED%9A%8D)
 아이디어, 문제정의, 아이디어 구체화, 경쟁사 분석, 린캔버스, 페르소나, 비즈니스 모델, IA, 유저 저니맵
 
 <br></br>
