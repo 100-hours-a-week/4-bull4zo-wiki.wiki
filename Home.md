@@ -1,6 +1,6 @@
 # 모아 (MOA, 모두의 아젠다)
 
-### 프로젝트 기간: 2025.03.31
+### 프로젝트 기간: 2025.03.31 ~
 ![image](https://github.com/user-attachments/assets/c3081ed1-4540-4339-93f5-526c2596a0eb)
 <br>
 
