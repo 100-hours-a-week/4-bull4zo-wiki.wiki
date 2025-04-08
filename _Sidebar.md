@@ -17,6 +17,7 @@
     <summary><strong>2025-04 🌸</strong></summary>
     <ul>
       <li><a href="https://github.com/100-hours-a-week/4-bull4zo-wiki/issues/3">2025-04-07-Mon</a></li>
+      <li><a href="https://github.com/100-hours-a-week/4-bull4zo-wiki/issues/4">2025-04-08-Tue</a></li>
     </ul>
   </details>
 
