@@ -23,26 +23,23 @@
 <br></br>
 
 ## 1. 린캔버스
-> 서비스의 핵심 가설과 전략을 한눈에 요약합니다.
-
-- 문제
-- 고객 세그먼트
-- 가치 제안
-- 해결책
-- 경쟁 우위
-- 수익 모델
-- 지표
-- 채널
-- 비용 구조
+> 비즈니스 아이디어의 핵심 요소를 간결하게 정리하고 빠르게 검증하기 위한 사업계획 도구
+<img width="1958" alt="image" src="https://github.com/user-attachments/assets/1c2c593d-bdf9-47ca-a0ab-91b1ce3f9a82" />
 
 ---
 
 ## 2. 페르소나
-> 대표 사용자 2~3명 정도 설정하고, 성향/목표/고민을 구체화합니다.
+> 서비스의 핵심 사용자 그룹을 대표하는 가상의 인물로, 구체적인 특성과 니즈를 설정한 사용자 모델
 
-| 이름 | 나이 | 직업 | 목표 | 문제 | MOA에서 기대하는 점 |
-|------|------|------|------|------|----------------------|
-| 예: 지유 | 24 | 대학생 | 간편한 의사 표현 | 커뮤니티 피로감 | 직관적이고 가벼운 투표 경험 |
+<img width="2261" alt="image" src="https://github.com/user-attachments/assets/894357ef-3cdc-4911-93c7-3c076039b5c3" />
+<img width="2261" alt="image" src="https://github.com/user-attachments/assets/2366b43d-9f56-4dc1-8bb4-968e9e4d5ab6" />
+
+<br></br>
+
+<img width="2261" alt="image" src="https://github.com/user-attachments/assets/e0717e29-f003-4b53-ae89-32dc8502458c" />
+<img width="2261" alt="image" src="https://github.com/user-attachments/assets/32e98ed1-00e7-439d-9b87-62a61d6d0d94" />
+
+<br></br>
 
 ---
 
