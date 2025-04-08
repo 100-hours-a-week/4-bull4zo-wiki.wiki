@@ -32,22 +32,31 @@
 > 서비스의 핵심 사용자 그룹을 대표하는 가상의 인물로, 구체적인 특성과 니즈를 설정한 사용자 모델
 
 <img width="2261" alt="image" src="https://github.com/user-attachments/assets/894357ef-3cdc-4911-93c7-3c076039b5c3" />
-<img width="2261" alt="image" src="https://github.com/user-attachments/assets/2366b43d-9f56-4dc1-8bb4-968e9e4d5ab6" />
-
+<details>
+  <summary>세부사항</summary>
+  <img width="2261" alt="image" src="https://github.com/user-attachments/assets/2366b43d-9f56-4dc1-8bb4-968e9e4d5ab6" />
+</details>
 <br></br>
 
 <img width="2261" alt="image" src="https://github.com/user-attachments/assets/e0717e29-f003-4b53-ae89-32dc8502458c" />
-<img width="2261" alt="image" src="https://github.com/user-attachments/assets/32e98ed1-00e7-439d-9b87-62a61d6d0d94" />
-
+<details>
+  <summary>세부사항</summary>
+  <img width="2261" alt="image" src="https://github.com/user-attachments/assets/32e98ed1-00e7-439d-9b87-62a61d6d0d94" />
+</details>
 <br></br>
 
 <img width="2261" alt="image" src="https://github.com/user-attachments/assets/e01e49b3-3d5d-4481-bf47-98152cbeb437" />
-<img width="2261" alt="image" src="https://github.com/user-attachments/assets/3206a008-cde4-4695-9120-f37172d315a2" />
-
+<details>
+  <summary>세부사항</summary>
+  <img width="2261" alt="image" src="https://github.com/user-attachments/assets/3206a008-cde4-4695-9120-f37172d315a2" />
+</details>
 <br></br>
 
 <img width="2261" alt="image" src="https://github.com/user-attachments/assets/d10a67d6-79f1-4294-aadc-c8bf15c20c8e" />
-<img width="2261" alt="image" src="https://github.com/user-attachments/assets/71bb691a-0df1-4767-a523-2a5093542683" />
+<details>
+  <summary>세부사항</summary>
+  <img width="2261" alt="image" src="https://github.com/user-attachments/assets/71bb691a-0df1-4767-a523-2a5093542683" />
+</details>
 
 ---
 
