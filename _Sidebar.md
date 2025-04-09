@@ -15,8 +15,8 @@
 </ul>
 
 <h2>D O C S</h2>
-  <li><a href="https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/Product-Plan">프로덕트 백로그, 릴리즈 플래닝</a></li>
-  <li><a href="https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/Sprint-Plan">스프린트 플래닝</a></li>
+  <li><a href="https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/Product-Plan">Product Plan</a></li>
+  <li><a href="https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/Sprint-Plan">Sprint Plan</a></li>
 <br>
   <li><a href="https://docs.google.com/spreadsheets/u/1/d/15ROKbhoIKM1H84EnZq8NuTwc0yfyw1aiWZCYzmywrUs/edit?usp=sharing">API Specification</a></li>
   <li><a href="https://app.diagrams.net/#G1_ShA7ZD2W9PVB5Ufzrb0RiqsFiKmOTEq%23%7B%22pageId%22%3A%22l4m6HhqSB6jjyAyGtgIZ%22%7D">ERD</a></li>
