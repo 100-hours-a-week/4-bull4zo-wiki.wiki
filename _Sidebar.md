@@ -1,8 +1,8 @@
 <h2>M O A</h2>
 
 <ul>
-  <li><a href="https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki">Home</a></li>
-  <li><a href="https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/Vision-&-Roadmap">Vision</a></li>
+  <li><a href="https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki">HOME</a></li>
+  <li><a href="https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/Vision-&-Roadmap">VISION</a></li>
 </ul>
 
 <h2>W I K I</h2>
