@@ -21,12 +21,12 @@ MOA의 비전, 로드맵
 
 <br></br>
 
-## [프로덕트 플랜](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/Product-Backlog-&-Release-Planning)
+## [프로덕트 플랜](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/Product-Plan)
 프로덕트 백로그, 릴리즈 플래닝
 
 <br></br>
 
-## [스프린트 플랜](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/Product-Backlog-&-Release-Planning)
+## [스프린트 플랜](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/Sprint-Plan)
 스트린트 플래닝
 
 <br></br>
