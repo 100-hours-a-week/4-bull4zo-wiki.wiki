@@ -79,7 +79,7 @@ AI Engineer와 BE Engineer 간의 협업 효율성을 높이기 위해, 아래�
 
 - 상태 조회 API 설계 예정
 
-## Sequence Diagram (주요 기능 및 조건에 따른 시퀀스 다이어그램 작업 예정)
+## Sequence Diagram (기능 및 조건에 따른 시퀀스 다이어그램 작업 예정)
 <img width="689" alt="스크린샷 2025-04-16 00 00 46" src="https://github.com/user-attachments/assets/7448d6ad-58fc-426b-8c13-7651dffb0392" />
 
 ---
