@@ -6,7 +6,7 @@
 <br />
 
 ## 목차
-> - [설계 문서](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/%EC%84%A4%EA%B3%84%EB%AC%B8%EC%84%9C)
+> - [설계 문서](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/%EC%84%A4%EA%B3%84%EB%AC%B8%EC%84%9C%E2%80%90FE)
 > - [개발 일정](#개발-일정)
 > - [컨벤션 룰](#컨벤션-룰)
 > - [트러블 슈팅](#트러블-슈팅)
