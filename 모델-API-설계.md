@@ -1,16 +1,55 @@
-# 과제 - 작성 후 삭제 하기
-**Why:** AI 모델을 서비스에 통합하려면 외부 또는 다른 모듈에서 모델 기능을 안정적으로 호출할 수 있는 인터페이스가 필요하다. 잘 정의된 API는 서비스 구성 요소 간 경계를 명확히 하고, 모델을 다른 부분과 분리(decouple)하여 개발 및 배포를 용이하게 한다. 
-만약 API가 부실하면 각 팀의 서비스 코드에 모델 호출 로직이 뒤섞여 유지보수가 어렵고, 다른 서비스나 클라이언트가 모델 기능을 활용하기도 힘들어진다. 
-따라서 표준화된 API를 먼저 설계하는 것은 향후 확장성과 협업을 위해 필수적이다.
+<h1><strong>모델 추론 최적화 전략 초안</strong></h1>
+<p><strong>(GCP CPU 기반, 고성능 모델 우선)</strong></p>
+<hr>
+<h2><strong>1. 환경 및 제한 조건</strong></h2>
+<ul>
+<li><strong>환경</strong>: GCP e2-standard-8 인스턴스 (8 vCPU / 32GB RAM)</li>
+<li><strong>예산</strong>: GCP 무료 크레딧 $300 내 소진 - 매달 계정 교체</li>
+<li><strong>제한사항</strong>:
+<ul>
+<li>GPU 미사용 (비용 절감 목적)</li>
+<li><strong>추론 시간(latency)은 중요하지 않음</strong>, 대기 가능</li>
+</ul>
+</li>
+<li><strong>우선순위</strong>:
+<ol>
+<li><strong>추론 능력 (Reasoning)</strong> – 논리 구조 파악 및 핵심 포인트 추론</li>
+<li><strong>텍스트 생성 품질</strong> – 문맥을 반영해 적절하고 자연스러운 표현 생성</li>
+<li><strong>한국어 이해도</strong> – 입력과 출력 모두 한국어 기반</li>
+<li><strong>RAG 및 파인튜닝 호환성</strong> – 최신 키워드 필터링, 외부 지식 연동 가능성</li>
+<li><strong>모델 크기 최대화</strong> – RAM 32GB 내 실행 가능한 가장 큰 모델을 우선 고려</li>
+</ol>
+</li>
+</ul>
+<blockquote>
+<p>전략 방향:</p>
+</blockquote>
+<blockquote>
+<p>환경에서의 실행 가능성과 성능 향상 여부를 기준으로, 더 큰 모델(예: 13B 등)을 INT4 등으로 최적화하여 실제 서비스 적용에 적합한지를 검증하는 방식으로 진행</p>
+</blockquote>
+<hr>
+<h2><strong>2. 모델 후보 리스트 및 평가 기준</strong></h2>
 
-**설계 과제:** 팀의 서비스 요구사항에 맞는 머신러닝 모델 API를 설계하고 구현하라. 
-예를 들어 RESTful API를 이용하여 **모델 예측 기능을 호출하기 위한 엔드포인트**를 정의하고, 입력 데이터 형식과 출력 결과 구조를 명확히 문서화한다.
-필요한 경우 오류 처리 방안(예: 잘못된 입력에 대한 대응)과 인증/권한 관리도 고려하라. 
-API 설계 시 **본 모델 API가 팀의 기존 서비스 아키텍처와 어떻게 연계되는지**를 설명하여, 해당 API를 통해 서비스의 어떤 기능이 강화되거나 구현되는지 논리적으로 드러내라. 
+모델명 | 파라미터 수 | 언어 특화 | RAG/Fine-tuning 용이성
+-- | -- | -- | --
+KULLM3 (Solar-10.7B 기반) | 13B | 한국어/영어 양방언 | 높음: Depth Up-Scaling을 통한 Fine-tuning 최적화 및 Instruction Fine-tuning 용이
+OpenChat 3.5 (Mistral-7B 기반) | 13B | 다국어 (한국어 포함) | 높음: C-RLFT 기반 Fine-tuning 전략 사용, 다양한 작업에 효율적
+LLaMA 2 13B Chat (Meta) | 13B | 다국어 (주로 영어) | 높음: Supervised Fine-tuning 및 RLHF 지원, RAG 작업에도 적합
+GECKO 7B (KIFAI) | 7B | 한국어/영어 이중언어 | 높음: Llama 기반 설계, Fine-tuning 및 통합 용이, 경량 모델로 효율적
+KoAlpaca-Polyglot 12.8B (Beomi 팀) | 6B | 한국어 전용 | 중간: LoRA 기반 경량화 및 Fine-tuning 가능, 다국어 작업에는 한계 가능
+KORani 13B | 9B | 한국어 특화 (Vicuna 기반 파인튜닝) | 높음
 
-**제출 항목:**
 
-- 설계한 API의 엔드포인트 목록과 각 엔드포인트의 기능 설명 (예: `/predict`: 입력을 받아 모델 추론 결과 반환).
-- API의 입력(JSON 혹은 Proto 메시지 등)과 출력 형식에 대한 명세서 (스키마, 예시 포함).
-- 해당 API가 서비스 전체 구조에서 차지하는 역할과 연동 관계에 대한 설명 (다이어그램이 있다면 첨부).
-- API 호출 예시와 예시 응답 (테스트를 통해 확인한 결과).
+<blockquote>
+<p>위 비교 결과와 같이,</p>
+</blockquote>
+<blockquote>
+<p>최적화를 통해 실행 가능한 대형 모델이 실제 환경에서 성능을 향상시킬 경우,</p>
+</blockquote>
+<blockquote>
+<p>해당 모델을 서비스용으로 채택하며,</p>
+</blockquote>
+<blockquote>
+<p>양자화 방식과 실행 구조(예: llama.cpp + gguf)까지 통합 적용</p>
+</blockquote>
+<!-- notionvc: a8defcf2-2edc-454c-8de5-c8972ee4c3d1 -->
