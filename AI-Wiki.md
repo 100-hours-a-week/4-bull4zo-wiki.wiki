@@ -31,7 +31,7 @@
 | 분류 | 도구 / 기술 | 설명 |
 | --- | --- | --- |
 | AI 모델 | LLM (선정 중) | 문자열 검열, 생성, 분석을 위한 모델 |
-| 도구 | PyTorch, LangChain, MCP | 개발 및 모델 성능 향상/최적화 도구 |
+| 도구 | PyTorch, FastAPI, LangChain, RAG, MCP | 개발 및 모델 성능 향상/최적화 도구 |
 | 배포 환경 | GCP, AWS Lambda, Docker | AI 기능 서버리스 또는 컨테이너로 운영 |
 
 ---
