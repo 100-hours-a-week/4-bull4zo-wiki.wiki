@@ -8,7 +8,7 @@
 
 ### 📚 목차
 
-> - [설계 문서]()
+> - [설계 문서](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/AI-%EC%84%A4%EA%B3%84-%EB%AC%B8%EC%84%9C)
 > - [AI 기능 개요](#ai-기능-개요)  
 > - [사용 기술](#사용-기술)  
 > - [AI 작동 흐름](#ai-작동-흐름)  
