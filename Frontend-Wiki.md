@@ -44,12 +44,12 @@
 **Prettier**
 | 옵션 | 값 | 설명 |
 |-----|---|-----|
-| trailingComma |  |  |
-| tabWidth |  |  |
-| semi |  |  |
-| singleQuote |	 |  |
-| bracketSpacing |  |  |
-| jsxBracketSameLine |  |  |
+| trailingComma | 'none'  | 마지막 `,` 제거 |
+| tabWidth | 2 | 탭 사이즈는 2 |
+| semi | false | 세미콜론 `;` 없이 |
+| singleQuote | ture | `""` 없이 `''` 사용 |
+| bracketSpacing | true | `{}` 내부 공백 사용  |
+| jsxBracketSameLine | false | `</>` 줄바꿈 |
 | printWidth |  |  |
 
 **ESLint**
@@ -66,8 +66,8 @@
 **기본 브랜치**
 | 브랜치 | 설명 |
 |------|-----|
-| main |  |
-| dev |  |
+| main | 최종 배포 product 브랜치 |
+| dev | 기능 병합 및 테스트 브랜치 |
 
 **작업 브랜치 네이밍 규칙**
 | 브랜치 타입 | 네이밍 패턴 |
@@ -77,21 +77,18 @@
 | 리팩토링 | refactor/#이슈번호 |
 
 ### 커밋 메세지
-| 커밋 유형 | 설명 |
-| --- | --- |
-| feat |  |
-| fix |  |
-| docs |  |
-| style |  |
-| refactor |  |
-| test |  |
-| chore |  |
-| design |  |
-| comment |  |
-| rename |  |
-| remove |  |
-| BREAKING CHANGE |  |
-| HOTFIX |  |
+커밋 유형 | 설명
+-- | --
+feat | 새로운 기능 추가
+fix | 버그 수정
+style | 코드 포맷팅, 세미콜론, 공백 등 비즈니스 로직 변화 없는 스타일 수정
+refactor | 리팩토링 (기능 변화 없이 코드 구조 개선)
+test | 테스트 코드 추가 또는 수정 (Jest, RTL 등)
+chore | 설정 파일 변경, 빌드 설정, 패키지 업데이트 등
+docs | README, 주석 등 문서 작성 및 수정
+remove | 불필요한 파일/코드 삭제
+rename | 파일 또는 변수명 변경 (로직 변경 없음)
+
 
 ### PR 컨벤션
 예시: Feature - 메인 페이지 UI 구현
