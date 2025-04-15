@@ -81,6 +81,7 @@ AI Engineer와 BE Engineer 간의 협업 효율성을 높이기 위해, 아래�
 
 ## Sequence Diagram (작업 중)
 <img width="666" alt="스크린샷 2025-04-15 23 47 18" src="https://github.com/user-attachments/assets/a752e0c1-26ee-47bf-adec-c33d5d43c608" />
+
 ---
 
 # 과제 내용 (참고용)
