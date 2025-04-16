@@ -69,11 +69,12 @@ AI Engineer와 BE Engineer 간의 협업 효율성을 높이기 위해, 아래�
 2. 참여율, 투표별 댓글 요약, 전반적인 투표 내용과 여론 요약 리포트 제공
 
 ### Sequence Diagram
-![스크린샷 2025-04-16 14 06 43](https://github.com/user-attachments/assets/5ea3ae80-1e38-4434-a1b8-dc114dda2401)
+![스크린샷 2025-04-16 15 54 47](https://github.com/user-attachments/assets/5bf39adb-4fd5-4148-bbef-2f885967d6cc)
 
 > - [개발 방안]
->     - BE 서버가 투표와 댓글을 정리하여 S3에 파일로 저장(CSV)
->     - AI 서버가 S3에 접근하여 CSV 파일을 하나씩 로드하여 순차 처리
+>     - BE Server 가 투표와 댓글을 정리하여 파일로 만들어서 S3에 파일로 저장 (Report Resource 파일)
+>     - BE Server가 AI Server에게 리포트 생성 요청
+>     - AI Server가 S3에 접근하여 Report Resource 파일을 하나씩 로드하여 순차 처리
 >     - Worker Process로 처리하기
 >     - 분석 리포트 생성 중 문제 발생 시(서버 다운 등) 처리를 위해 분석 데이터 및 이력 저장, Retry 동작.
 
