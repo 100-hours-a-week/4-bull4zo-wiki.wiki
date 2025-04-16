@@ -8,33 +8,6 @@ AI Engineer와 BE Engineer 간의 협업 효율성을 높이기 위해, 아래�
 - **BE/AI 병렬 개발이 가능한 구조 확보**
 - **API 설계의 명확화 및 구현 지침 제공**
 
-# 우리 서비스의 AI 기능
-
-1. 투표 내용 검열(필터링) 기능
-    1. 등록될 모든 투표에 적용
-    2. 내용에 부적합한 내용이 있는지 검토하고, 통과 여부와 부적합인 경우, 부적합 사유 반환
-
-    > - [개발 계획]
-    >     - 비동기 처리 필요 -> Queue 기반 검열 문자열 처리(Worker Process)
-    >     - 동작 실패 시, 에러 처리 필요 (리트라이 등)
-
-2. 투표 생성 기능
-    1. 모든 유저에게 제공
-    2. 흥미로운 투표 주제(문자열) 생성 및 반환 (재미 요소)
-
-    > - [개발 방안]
-    >     - 서버가 요청하기 전에 정기적으로 미리 생성해놓기 (”실시간”일 필요 없음)
-    >     - 최초 생성 하기 전에 조회 요청이 오는 경우, 에러 처리 필요 (404 응답)
-
-3. 그룹 내 투표들과 투표의 댓글들의 종합 분석 리포트 생성
-    1. 그룹 소유자 및 관리자 레벨의 사용자에게 제공
-    2. 참여율, 투표별 댓글 요약, 전반적인 투표 내용과 여론 요약 리포트 제공
-
-    > - [개발 방안]
-    >     - BE 서버가 투표와 댓글을 정리하여 S3에 파일로 저장(CSV)
-    >     - AI 서버가 S3에 접근하여 CSV 파일을 하나씩 로드하여 순차 처리
-    >     - Worker Process로 처리하기
-
 # API 설계
 ## 통신 방식별 API 설계 비교
 ### 1. Polling 방식 (클라이언트 주도형)
@@ -45,7 +18,7 @@ AI Engineer와 BE Engineer 간의 협업 효율성을 높이기 위해, 아래�
 장점 | - 구현이 단순 <br> - 보안 설정이 용이 <br> - 실패 대응이 간편 <br> - 내부망, 프론트엔드 친화적
 단점 | - 실시간 반응 어려움 <br> - 트래픽 및 서버 부하 증가 <br> - 비효율적인 네트워크 사용 <br> - 응답 지연 가능성
 
-### Event-driven 방식 (서버 주도형 - Callback, WebHook)
+### ✅ 2. Event-driven 방식 (서버 주도형 - Callback, WebHook)
 
 항목 | 설명
 -- | --
@@ -62,41 +35,52 @@ AI Engineer와 BE Engineer 간의 협업 효율성을 높이기 위해, 아래�
 단점 | - 구현 복잡 (2가지 방식 동시 적용) <br> - 개발 및 테스트 비용 증가
 
 > - [정리]
->    - BE Engineer와 논의하여 Event-driven 방식으로 개발하기로 협의 함.
+>    - Event-driven 방식으로 선택
+>        - 우리 서비스는 AI 기능에 실시간성이 필요하지 않음 -> 비동기 방식으로 개발
+>        - 그래도, BE Server <-> AI Server 간 통신 부하를 줄이고, 조금이라도 반응성을 빠르게 하기 위해 Event-driven 방식을 선택함.
 
-## REST API 명세서
-- 필터링 기능
-    - BE Server가 투표 내용에 대해 AI Server에게 검열 신청 -> 내부 Background Worker Process가 LLM 활용하여 컨텐츠 필터링, 부적절 사유 생성
-    - POST API 제공
+# 우리 서비스의 AI 기능
 
-- 흥미로운 투표 내용 생성 기능
-    - AI Server가 주기적으로 흥미로운 투표 내용에 대해 생성 및 저장
-    - BE Server는 필요할 때 AI Server에게 최신 정보를 요청하는 방식으로 동작
-    - Background Worker Process가 LLM 활용하여 투표 내용 생성
-    - GET API 제공
+## 1. 투표 내용 검열(필터링) 기능
+1. 등록될 모든 투표에 적용
+2. 내용에 부적합한 내용이 있는지 검토하고, 통과 여부와 부적합인 경우, 부적합 사유 반환
 
-- 분석 리포트 생성 기능
-    - S3 저장소를 활용하여 BE-AI Server간 File기반 비동기 처리
-    - 내부 Background Worker Process가 LLM 활용하여 분석, 리포트 생성
-    - BE Server와 AI Server간 파일 처리를 할 것이므로 별도 API는 제공하지 않는다.
 
-- 상태 조회 기능
-    - AI Server의 상태를 즉시 반환
-    - 검열 모듈 상태 조회 (검열 중 여부, 잔여 작업 수, 등)
+- Sequence Diagram
+    ![스크린샷 2025-04-16 14 03 24](https://github.com/user-attachments/assets/493d71ef-71da-4ac7-89be-1a3608a962bc)
 
+> - [개발 계획]
+>     - 비동기 처리 필요 -> Queue 기반 검열 문자열 처리(Worker Process)
+>     - 검열 중 문제 발생 시 (서버 다운 등) 처리를 위해 검열 데이터 및 이력 저장, Retry 동작.
+
+## 2. 투표 생성 기능
+1. 모든 유저에게 제공
+2. 흥미로운 투표 주제(문자열) 생성 및 반환 (재미 요소)
+
+- Sequence Diagram
+![스크린샷 2025-04-16 14 04 43](https://github.com/user-attachments/assets/6facb52d-25ef-457e-abf1-010dc946251e)
+
+> - [개발 방안]
+>     - 서버가 요청하기 전에 정기적으로 미리 생성해놓기 (”실시간”일 필요 없음)
+>     - 최초 생성 하기 전에 조회 요청이 오는 경우, 에러 응답 (404 응답)
+
+## 3. 그룹 내 투표들과 투표의 댓글들의 종합 분석 리포트 생성
+1. 그룹 소유자 및 관리자 레벨의 사용자에게 제공
+2. 참여율, 투표별 댓글 요약, 전반적인 투표 내용과 여론 요약 리포트 제공
+
+- Sequence Diagram
+![스크린샷 2025-04-16 14 06 43](https://github.com/user-attachments/assets/5ea3ae80-1e38-4434-a1b8-dc114dda2401)
+
+> - [개발 방안]
+>     - BE 서버가 투표와 댓글을 정리하여 S3에 파일로 저장(CSV)
+>     - AI 서버가 S3에 접근하여 CSV 파일을 하나씩 로드하여 순차 처리
+>     - Worker Process로 처리하기
+>     - 분석 리포트 생성 중 문제 발생 시(서버 다운 등) 처리를 위해 분석 데이터 및 이력 저장, Retry 동작.
+
+# REST API 명세서
 ***자세한 REST API 명세는 다음의 Google Sheets 문서를 참조***
 - [4조] MOA AI Server REST API ([Google Sheets Link](https://docs.google.com/spreadsheets/d/1qlHVUyJAjZTZ7gXMN3qSSrs1T8huELTr5Qjh4cnPQJw/edit?usp=sharing))
 
-## Sequence Diagram (기능 및 조건에 따른 시퀀스 다이어그램 작업 예정)
-<img width="689" alt="스크린샷 2025-04-16 00 00 46" src="https://github.com/user-attachments/assets/7448d6ad-58fc-426b-8c13-7651dffb0392" />
-
-TODO: 서비스 아키텍쳐와 어떻게 연계되는지 설명하기 == Sequence Diagram
-TODO: API 호출 예시와 예시 응답 (테스트 기반)
----
-
-**제출 항목:**
-- 설계한 API의 엔드포인트 목록과 각 엔드포인트의 기능 설명 (예: `/predict`: 입력을 받아 모델 추론 결과 반환).
-- API의 입력(JSON 혹은 Proto 메시지 등)과 출력 형식에 대한 명세서 (스키마, 예시 포함).
-- 해당 API가 서비스 전체 구조에서 차지하는 역할과 연동 관계에 대한 설명 (다이어그램이 있다면 첨부).
-- API 호출 예시와 예시 응답 (테스트를 통해 확인한 결과).
+## API 요청/응답 예시
+- TODO: API 호출 예시와 예시 응답 (테스트 기반)
 ---
