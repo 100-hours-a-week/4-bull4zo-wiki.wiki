@@ -14,8 +14,8 @@ AI Engineer와 BE Engineer 간의 협업 효율성을 높이기 위해, 아래�
     1. 등록될 모든 투표에 적용
     2. 내용에 부적합한 내용이 있는지 검토하고, 통과 여부와 부적합인 경우, 부적합 사유 반환
 
-    > - [개발 방안]
-    >     - 비동기 처리 필요 -> 검열 문자열 Queue 기반 Worker Process가 처리.
+    > - [개발 계획]
+    >     - 비동기 처리 필요 -> Queue 기반 검열 문자열 처리(Worker Process)
     >     - 동작 실패 시, 에러 처리 필요 (리트라이 등)
 
 2. 투표 생성 기능
@@ -23,8 +23,8 @@ AI Engineer와 BE Engineer 간의 협업 효율성을 높이기 위해, 아래�
     2. 흥미로운 투표 주제(문자열) 생성 및 반환 (재미 요소)
 
     > - [개발 방안]
-    >     - 서버가 요청하기 전에 주기적으로 미리 생성해놓기 (”실시간”일 필요 없음)
-    >     - 최초 생성 하기 전, 에러 처리 필요
+    >     - 서버가 요청하기 전에 정기적으로 미리 생성해놓기 (”실시간”일 필요 없음)
+    >     - 최초 생성 하기 전에 조회 요청이 오는 경우, 에러 처리 필요 (404 응답)
 
 3. 그룹 내 투표들과 투표의 댓글들의 종합 분석 리포트 생성
     1. 그룹 소유자 및 관리자 레벨의 사용자에게 제공
@@ -34,8 +34,6 @@ AI Engineer와 BE Engineer 간의 협업 효율성을 높이기 위해, 아래�
     >     - BE 서버가 투표와 댓글을 정리하여 S3에 파일로 저장(CSV)
     >     - AI 서버가 S3에 접근하여 CSV 파일을 하나씩 로드하여 순차 처리
     >     - Worker Process로 처리하기
-
-
 
 # API 설계
 ## 통신 방식별 API 설계 비교
@@ -66,37 +64,37 @@ AI Engineer와 BE Engineer 간의 협업 효율성을 높이기 위해, 아래�
 > - [정리]
 >    - BE Engineer와 논의하여 Event-driven 방식으로 개발하기로 협의 함.
 
-## REST API Document
-[4조] MOA AI Server REST API ([Google Sheets Link](https://docs.google.com/spreadsheets/d/1qlHVUyJAjZTZ7gXMN3qSSrs1T8huELTr5Qjh4cnPQJw/edit?usp=sharing))
-- 필터링 기능: BE Server가 투표 내용에 대해 AI Server에게 검열 신청 -> 내부 Background Worker Process가 LLM 활용하여 컨텐츠 필터링, 부적절 사유 생성
+## REST API 명세서
+- 필터링 기능
+    - BE Server가 투표 내용에 대해 AI Server에게 검열 신청 -> 내부 Background Worker Process가 LLM 활용하여 컨텐츠 필터링, 부적절 사유 생성
     - POST API 제공
 
-- 생성 기능: AI Server가 주기적으로 투표 내용에 대해 생성하고, BE Server는 필요할 때 최신 정보를 가져가도록 구현 -> Background Worker Process가 LLM 활용하여 투표 내용 생성
+- 흥미로운 투표 내용 생성 기능
+    - AI Server가 주기적으로 흥미로운 투표 내용에 대해 생성 및 저장
+    - BE Server는 필요할 때 AI Server에게 최신 정보를 요청하는 방식으로 동작
+    - Background Worker Process가 LLM 활용하여 투표 내용 생성
     - GET API 제공
 
-- 분석 리포트 생성 기능: S3 저장소를 활용하여 File 기반 비동기 처리 예정 -> 내부 Background Worker Process가 LLM 활용하여 분석, 리포트 생성
+- 분석 리포트 생성 기능
+    - S3 저장소를 활용하여 BE-AI Server간 File기반 비동기 처리
+    - 내부 Background Worker Process가 LLM 활용하여 분석, 리포트 생성
     - BE Server와 AI Server간 파일 처리를 할 것이므로 별도 API는 제공하지 않는다.
 
-- 상태 조회 API 설계 예정
+- 상태 조회 기능
+    - AI Server의 상태를 즉시 반환
+    - 검열 모듈 상태 조회 (검열 중 여부, 잔여 작업 수, 등)
+
+***자세한 REST API 명세는 다음의 Google Sheets 문서를 참조***
+- [4조] MOA AI Server REST API ([Google Sheets Link](https://docs.google.com/spreadsheets/d/1qlHVUyJAjZTZ7gXMN3qSSrs1T8huELTr5Qjh4cnPQJw/edit?usp=sharing))
 
 ## Sequence Diagram (기능 및 조건에 따른 시퀀스 다이어그램 작업 예정)
 <img width="689" alt="스크린샷 2025-04-16 00 00 46" src="https://github.com/user-attachments/assets/7448d6ad-58fc-426b-8c13-7651dffb0392" />
 
+TODO: 서비스 아키텍쳐와 어떻게 연계되는지 설명하기 == Sequence Diagram
+TODO: API 호출 예시와 예시 응답 (테스트 기반)
 ---
-
-# 과제 (참고용 - 삭제 예정)
----
-**Why:** AI 모델을 서비스에 통합하려면 외부 또는 다른 모듈에서 모델 기능을 안정적으로 호출할 수 있는 인터페이스가 필요하다. 잘 정의된 API는 서비스 구성 요소 간 경계를 명확히 하고, 모델을 다른 부분과 분리(decouple)하여 개발 및 배포를 용이하게 한다. 
-만약 API가 부실하면 각 팀의 서비스 코드에 모델 호출 로직이 뒤섞여 유지보수가 어렵고, 다른 서비스나 클라이언트가 모델 기능을 활용하기도 힘들어진다. 
-따라서 표준화된 API를 먼저 설계하는 것은 향후 확장성과 협업을 위해 필수적이다.
-
-**설계 과제:** 팀의 서비스 요구사항에 맞는 머신러닝 모델 API를 설계하고 구현하라. 
-예를 들어 RESTful API를 이용하여 **모델 예측 기능을 호출하기 위한 엔드포인트**를 정의하고, 입력 데이터 형식과 출력 결과 구조를 명확히 문서화한다.
-필요한 경우 오류 처리 방안(예: 잘못된 입력에 대한 대응)과 인증/권한 관리도 고려하라. 
-API 설계 시 **본 모델 API가 팀의 기존 서비스 아키텍처와 어떻게 연계되는지**를 설명하여, 해당 API를 통해 서비스의 어떤 기능이 강화되거나 구현되는지 논리적으로 드러내라. 
 
 **제출 항목:**
-
 - 설계한 API의 엔드포인트 목록과 각 엔드포인트의 기능 설명 (예: `/predict`: 입력을 받아 모델 추론 결과 반환).
 - API의 입력(JSON 혹은 Proto 메시지 등)과 출력 형식에 대한 명세서 (스키마, 예시 포함).
 - 해당 API가 서비스 전체 구조에서 차지하는 역할과 연동 관계에 대한 설명 (다이어그램이 있다면 첨부).
