@@ -39,9 +39,10 @@
 ## 🛠️ 설계 문서
 ### 1단계: ERD 설계
 
-[🔗 ERDCLOUD 바로가기](https://www.erdcloud.com/d/EHJzNzhpdWEMqAcsT) <br/>
-[🔗 테이블 정의서](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/%ED%85%8C%EC%9D%B4%EB%B8%94-%EC%A0%95%EC%9D%98%EC%84%9C)
-
+### [🔗 ERDCLOUD 바로가기](https://www.erdcloud.com/d/EHJzNzhpdWEMqAcsT) <br/>
+### [🔗 테이블 정의서 WIKI](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/%ED%85%8C%EC%9D%B4%EB%B8%94-%EC%A0%95%EC%9D%98%EC%84%9C) <br/>
+### [🔗 테이블 정의서 Notion (최신 버전 확인 및 댓글 작성 가능)](https://persistent-satellite-591.notion.site/1d7f8dcb0cd380f3942bfefb717a822a?pvs=4) <br/>
+![4-bull4zo-erd (1)](https://github.com/user-attachments/assets/631be821-eaf8-4559-b993-d9cbc04bdb6c)
 
 ### 2단계: API 설계
 
