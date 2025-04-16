@@ -46,8 +46,8 @@ AI Engineer와 BE Engineer 간의 협업 효율성을 높이기 위해, 아래�
 2. 내용에 부적합한 내용이 있는지 검토하고, 통과 여부와 부적합인 경우, 부적합 사유 반환
 
 
-- Sequence Diagram
-    ![스크린샷 2025-04-16 14 03 24](https://github.com/user-attachments/assets/493d71ef-71da-4ac7-89be-1a3608a962bc)
+### Sequence Diagram
+![스크린샷 2025-04-16 14 03 24](https://github.com/user-attachments/assets/493d71ef-71da-4ac7-89be-1a3608a962bc)
 
 > - [개발 계획]
 >     - 비동기 처리 필요 -> Queue 기반 검열 문자열 처리(Worker Process)
@@ -57,7 +57,7 @@ AI Engineer와 BE Engineer 간의 협업 효율성을 높이기 위해, 아래�
 1. 모든 유저에게 제공
 2. 흥미로운 투표 주제(문자열) 생성 및 반환 (재미 요소)
 
-- Sequence Diagram
+### Sequence Diagram
 ![스크린샷 2025-04-16 14 04 43](https://github.com/user-attachments/assets/6facb52d-25ef-457e-abf1-010dc946251e)
 
 > - [개발 방안]
@@ -68,7 +68,7 @@ AI Engineer와 BE Engineer 간의 협업 효율성을 높이기 위해, 아래�
 1. 그룹 소유자 및 관리자 레벨의 사용자에게 제공
 2. 참여율, 투표별 댓글 요약, 전반적인 투표 내용과 여론 요약 리포트 제공
 
-- Sequence Diagram
+### Sequence Diagram
 ![스크린샷 2025-04-16 14 06 43](https://github.com/user-attachments/assets/5ea3ae80-1e38-4434-a1b8-dc114dda2401)
 
 > - [개발 방안]
@@ -82,5 +82,17 @@ AI Engineer와 BE Engineer 간의 협업 효율성을 높이기 위해, 아래�
 - [4조] MOA AI Server REST API ([Google Sheets Link](https://docs.google.com/spreadsheets/d/1qlHVUyJAjZTZ7gXMN3qSSrs1T8huELTr5Qjh4cnPQJw/edit?usp=sharing))
 
 ## API 요청/응답 예시
-- TODO: API 호출 예시와 예시 응답 (테스트 기반)
----
+- 간이 테스트용으로, FastAPI를 이용한 Endpoint 함수 Header와 return Body만 정상동작 기준 예시로 작업함.
+- FastAPI에서 기본적으로 제공하는 OpenAPI Swagger UI Document를 활용하여 테스트 진행
+
+### 투표 내용 검열 요청 API (POST /api/v1/moderation)
+<img width="951" alt="스크린샷 2025-04-16 15 07 50" src="https://github.com/user-attachments/assets/7e1b8acd-aedd-4d2e-a3d4-ad506cdf48ee" />
+
+### 흥미로운 투표 내용 조회 API (GET /api/v1/ai-votes/newest)
+<img width="954" alt="스크린샷 2025-04-16 15 08 09" src="https://github.com/user-attachments/assets/3f007b5c-764e-4ba8-867f-ed09011e65a4" />
+
+### 특정 그룹 Report 생성 요청 API (POST /api/v1/reports)
+<img width="956" alt="스크린샷 2025-04-16 15 08 48" src="https://github.com/user-attachments/assets/f0e07452-a989-468e-9b7c-30efc95761d2" />
+
+### 특정 그룹 Report 조회 API (GET /api/v1/reports/{groupId})
+<img width="958" alt="스크린샷 2025-04-16 15 08 58" src="https://github.com/user-attachments/assets/5cb4be17-2b74-4338-a6d2-a4ffc6be52ef" />
