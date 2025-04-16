@@ -27,9 +27,9 @@
 	- 현재 배포 방식의 경우 배포 과정에서 이슈 발생 시 특정 시점으로의 롤백이 불가
 	- 상기 언급한 문제점에 대하여 추후 컨테이너 기반 배포 방식 및 아키텍처 고도화 필요성 논의 필요
 ---
-
 # 초기 아키텍처 구성도
-![제목 없는 다이어그램 drawio (6)](https://github.com/user-attachments/assets/f29190a4-c6d0-4d4d-8478-d46a0cd3cba5)
+![제목 없는 다이어그램 drawio (7)](https://github.com/user-attachments/assets/d9cc4a0b-d2d9-4663-a7bf-a2d2f6d4a798)
+
 
 ## 주요 기술적 요소
 ### 네트워크
