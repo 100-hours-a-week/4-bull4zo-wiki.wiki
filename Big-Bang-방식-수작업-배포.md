@@ -27,9 +27,9 @@
 	- 현재 배포 방식의 경우 배포 과정에서 이슈 발생 시 특정 시점으로의 롤백이 불가
 	- 상기 언급한 문제점에 대하여 추후 컨테이너 기반 배포 방식 및 아키텍처 고도화 필요성 논의 필요
 ---
-# 초기 아키텍처 구성도
-![제목 없는 다이어그램 drawio (7)](https://github.com/user-attachments/assets/d9cc4a0b-d2d9-4663-a7bf-a2d2f6d4a798)
 
+# 초기 아키텍처 구성도
+![제목 없는 다이어그램 drawio (7)](https://github.com/user-attachments/assets/9a7725f9-2bc7-4fb3-8374-123a2d22b990)
 
 ## 주요 기술적 요소
 ### 네트워크
@@ -69,13 +69,225 @@
 - 모니터링의 경우 CloudWatch Agent 이용하여 로그 기록 관리 (이후 S3에 버킷 생성 후 로그 적재 예상)
 - EC2 모니터링의 경우 Enhanced Monitoring 활성화를 통해 실시간 확인 가능하도록 구성
 
-3. S3 (Log Bucket)
-- CloudWatch 로그 그룹에서 수집된 로그를 S3에 업로드 하여 저장
-- S3의 경우 이후 아키텍처 업데이트 및 고도화 시에도 지속적으로 사용하는 요소이며 적은 사용요금으로 비용 효율적 구성
-
 ## 연결 흐름 구성
 #### 사용자 요청 흐름
 `도메인 접속 - ALB(로드밸런서) - EC2 서버`
 
 ### 개발 인력 배포 흐름
 `Github - Bastion Host - SSH 수동 접속 - 배포 작업 수행`
+
+---
+# 배포 절차 설명서
+> 본 배포 절차 설명서 초안은 서비스 개발 이전에 작성되어 예상 시나리오를 통해 구성되었습니다.
+
+## 개요
+### 서비스 구성 개요
+- FE : React 기반 정적 페이지 (Nginx를 통해 제공)
+- BE : Spring Boot (JAR 실행)
+- AI : Python 기반 AI 서버
+- DB : RDBMS (하나의 DB 안에서 테이블 분리하여 사용)
+- 기타
+	- HTTPS : AWS ACM 인증서 및 ALB 사용
+---
+## 서버 인스턴스 연결
+```
+#Bastion Host 우선 접속
+ssh -i <keypair 위치> <username>@<bastion-ipaddress>
+
+#Bastion Host 접속 후 서버 인스턴스 SSH 연결
+ssh -i <bastion 내부 keypair 위치> <username>@<server-ipaddress>
+```
+
+---
+## 초기 데이터베이스 설정
+- DB 구성 (단일 인스턴스)
+- 초기에는 EC2 서버 내에 로컬로 구성 (추후 확장 시, RDS로의 마이그레이션)
+- MySQL 사용
+- moa_db(가칭)
+
+### 데이터베이스 프로세스
+- DB 서버 생성 및 포트 오픈 (5432번 포트)
+- 데이터베이스 생성 및 테이블 생성
+- 서비스 환경 변수 상에 DB 연결 정보 등록
+- 배포 이후 연결 정상 여부 확인
+
+### mySQL 설치 및 설정
+```
+sudo mysql -u root -p
+```
+
+```
+CREATE DATABASE moa_db DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER 'backend_user'@'localhost' IDENTIFIED BY 'password';
+GRANT ALL PRIVILEGES ON my_service_db.* TO 'backend_user'@'localhost';
+```
+
+---
+## FE 배포 과정
+### React 빌드
+```
+cd frontend/
+npm install
+npm run build  # → build/ 디렉토리 생성
+```
+
+### EC2 파일 업로드 (정적 파일)
+```
+scp -r build/* ubuntu@<server-ipaddress>:/var/www/html/
+```
+
+### Nginx 설정
+```
+sudo nano /etc/nginx/sites-available/default
+```
+
+```
+server {
+    listen 80;
+    server_name <설정할_도메인명>;
+
+    location / {
+        root /var/www/html;
+        index index.html;
+        try_files $uri $uri/ /index.html;
+    }
+
+    location /api/ {
+        proxy_pass http://localhost:8080/;
+        proxy_set_header Host $host;
+    }
+
+    location /ai/ {
+        proxy_pass http://localhost:5000/;
+        proxy_set_header Host $host;
+    }
+}
+```
+
+```
+sudo nginx -t
+sudo systemctl restart nginx
+```
+
+---
+## BE 배포 과정
+### 빌드 과정
+```
+cd backend/
+./gradlew clean build
+```
+
+### application.yaml 설정
+```
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/my_service_db
+    username: backend_user
+    password: password
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    database-platform: org.hibernate.dialect.MySQL8Dialect
+```
+
+### EC2로 JAR 업로드 및 실행
+```
+scp build/libs/app.jar ubuntu@<server-ipaddress>:/home/ubuntu/
+# SSH 연결의 경우 상기 서술한 내용 참고
+
+# systemd 설정
+sudo nano /etc/systemd/system/backend.service
+---
+[Unit]
+Description=Spring Boot Backend
+After=network.target
+---
+[Service]
+User=ubuntu
+ExecStart=/usr/bin/java -jar /home/ubuntu/app.jar
+Restart=always
+---
+[Install]
+WantedBy=multi-user.target
+---
+sudo systemctl daemon-reexec
+sudo systemctl start backend.service
+sudo systemctl enable backend.service
+```
+
+---
+## AI 배포 과정
+### 예시 코드 내용
+```
+# ai-server/app.py
+from fastapi import FastAPI
+import mysql.connector
+
+app = FastAPI()
+
+@app.get("/ai/ping")
+def ping():
+    return {"status": "ok"}
+
+@app.get("/ai/log")
+def log_model_usage():
+    conn = mysql.connector.connect(
+        host="localhost",
+        user="backend_user",
+        password="password",
+        database="moa_db"
+    )
+    cursor = conn.cursor()
+    cursor.execute("INSERT INTO ai_logs (message) VALUES ('used')")
+    conn.commit()
+    cursor.close()
+    conn.close()
+    return {"result": "logged"}
+
+#requirements.txt
+fastapi
+uvicorn
+mysql-connector-python
+```
+```
+#실행 스크립트 및 systemd
+scp -r ai-server/ ubuntu@<server-ipaddress>:/home/ubuntu/
+#SSH 연결의 경우, 상기 서술한 내용 참고
+
+cd /home/ubuntu/ai-server/
+pip3 install -r requirements.txt
+
+sudo nano /etc/systemd/system/aiservice.service
+
+[Unit]
+Description=AI Service
+After=network.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/ai-server
+ExecStart=/usr/bin/python3 -m uvicorn app:app --host 0.0.0.0 --port 5000
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+
+sudo systemctl daemon-reexec
+sudo systemctl start aiservice.service
+sudo systemctl enable aiservice.service
+```
+
+### 이후 점검 및 최종 테스트
+- 도메인으로 접속 테스트
+- DB 백업 : dump 정기적 수행
+- 로그 관리 : /var/log/nginx 등 확인 및 EC2 운용 관련 로그는 CloudWatch 통해 확인
+---
+## 추가 논의 사항
+- 로컬 DB에서 개별 인스턴스 생성 방안 (RDS 등)
+	- 장애 시의 장애 원인 명확히 파악 가능
+	- DB 백업 및 관리 자동화 -> 운영 복잡도 감소
+	- 서비스 내의 기능의 역할별 분리로 운영, 성능, 보안 관리를 독립적으로 설정 가능
+- 정적 페이지 호스팅을 S3를 통해 진행
+	- EC2 내의 웹 서버 리소스 절약 (정적 호스팅의 비용 효율성)
+	- 프론트 배포 시, EC2 재시작 필요성 없음
