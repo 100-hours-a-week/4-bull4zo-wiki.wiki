@@ -94,6 +94,3 @@ AI Engineer와 BE Engineer 간의 협업 효율성을 높이기 위해, 아래�
 
 ### 특정 그룹 Report 생성 요청 API (POST /api/v1/reports)
 <img width="956" alt="스크린샷 2025-04-16 15 08 48" src="https://github.com/user-attachments/assets/f0e07452-a989-468e-9b7c-30efc95761d2" />
-
-### 특정 그룹 Report 조회 API (GET /api/v1/reports/{groupId})
-<img width="958" alt="스크린샷 2025-04-16 15 08 58" src="https://github.com/user-attachments/assets/5cb4be17-2b74-4338-a6d2-a4ffc6be52ef" />
