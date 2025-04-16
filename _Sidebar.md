@@ -32,6 +32,6 @@
 </ul>
 
 <ul>
-  <li><a href="https://github.com/orgs/100-hours-a-week/projects/130">P R O J E C T S</a></li>
+  <li><a href="https://github.com/orgs/100-hours-a-week/projects/130">팀 칸반보드 바로가기</a></li>
 </ul>
 <br>
