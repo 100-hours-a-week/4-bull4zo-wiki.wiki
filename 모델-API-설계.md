@@ -69,7 +69,7 @@ AI Engineer와 BE Engineer 간의 협업 효율성을 높이기 위해, 아래�
 2. 참여율, 투표별 댓글 요약, 전반적인 투표 내용과 여론 요약 리포트 제공
 
 ### Sequence Diagram
-![스크린샷 2025-04-16 15 54 47](https://github.com/user-attachments/assets/5bf39adb-4fd5-4148-bbef-2f885967d6cc)
+![스크린샷 2025-04-16 16 10 24](https://github.com/user-attachments/assets/e41cc9e9-29f1-4780-bc54-4eccf59fd9ef)
 
 > - [개발 방안]
 >     - BE Server 가 투표와 댓글을 정리하여 파일로 만들어서 S3에 파일로 저장 (Report Resource 파일)
