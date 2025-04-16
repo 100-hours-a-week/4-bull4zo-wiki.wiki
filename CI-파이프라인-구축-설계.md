@@ -360,4 +360,6 @@ main	✅ 최종 검증 단계	배포 승인 조건, 수동 검토 또는 통합 
 
 ## 마무리
 
-추후 작성 예정
+추후 작성 예정  
+
+Authored by yuna.lee · Reviewed with jett.park
