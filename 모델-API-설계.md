@@ -57,7 +57,7 @@ AI Engineer와 BE Engineer 간의 협업 효율성을 높이기 위해, 아래�
 2. 흥미로운 투표 주제(문자열) 생성 및 반환 (재미 요소)
 
 ### Sequence Diagram
-![스크린샷 2025-04-16 14 04 43](https://github.com/user-attachments/assets/6facb52d-25ef-457e-abf1-010dc946251e)
+<img width="1006" alt="스크린샷 2025-04-17 14 39 49" src="https://github.com/user-attachments/assets/4ab8fdfe-f953-4fd0-99df-10313a84b36e" />
 
 > - [개발 방안]
 >     - 서버가 요청하기 전에 정기적으로 미리 생성해놓기 (”실시간”일 필요 없음)
@@ -68,7 +68,7 @@ AI Engineer와 BE Engineer 간의 협업 효율성을 높이기 위해, 아래�
 2. 참여율, 투표별 댓글 요약, 전반적인 투표 내용과 여론 요약 리포트 제공
 
 ### Sequence Diagram
-![스크린샷 2025-04-16 16 10 24](https://github.com/user-attachments/assets/e41cc9e9-29f1-4780-bc54-4eccf59fd9ef)
+![스크린샷 2025-04-17 14 43 48](https://github.com/user-attachments/assets/80b066d6-4676-4ddf-95c1-8699776c1533)
 
 > - [개발 방안]
 >     - BE Server 가 투표와 댓글을 정리하여 파일로 만들어서 S3에 파일로 저장 (Report Resource 파일)
