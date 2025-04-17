@@ -90,15 +90,15 @@ MOA 프로젝트는 프론트엔드, 백엔드, AI 팀이 각기 다른 기술 �
 ### Frontend repo
 ![image](https://github.com/user-attachments/assets/7a22e412-47d0-4638-8739-54dacfa5895f)
 
-\* 하나의 레포에서 실행되지만, 트리거 서버에 따라 브랜치를 분리해 표현했다. 
+\* FE의 CI 워크플로우는 하나의 레포에서 실행되지만, 트리거 서버에 따라 브랜치를 분리해 표현했다. 
 ### Backend repo
 ![image](https://github.com/user-attachments/assets/141649f1-a353-4c0a-85a1-3fd05089740e)  
 
-\* FE와 유사한 흐름이지만, BE는 Rest API 중심의 Smoke / E2E 테스트를 별도 구성했으며, Static Analysis는 SpotBugs를 사용한다.
+\* BE의 CI 워크플로우는 FE와 유사한 흐름이지만, BE는 Rest API 중심의 Smoke / E2E 테스트를 별도 구성했으며, Static Analysis는 SpotBugs를 사용한다.
 ### AI repo
 ![image](https://github.com/user-attachments/assets/c506e221-232e-49c2-ac8c-ba1d1de08612) 
 
-\* AI 레포는 모델 로딩을 포함한 통합 테스트가 주요 검증 항목이며, Lint는 필수 통과 항목으로 설정되어 CI 파이프라인 상에서 강제 적용된다.  
+\* AI의 CI 워크플로우는 타 팀과 달리 모델 로딩을 포함한 통합 테스트가 추가됐으며, 개발자가 여러 명인 점을 고려해 Lint를 필수 통과 항목으로 설정했다.   
 
 <br>
 <br>
