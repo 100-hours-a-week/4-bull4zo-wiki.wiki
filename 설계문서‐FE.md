@@ -1,5 +1,7 @@
 # 1. 기술스택 선정
 
+[노션 링크](https://www.notion.so/1-1d5f8dcb0cd380659f8fde0b8a560935?pvs=4)
+
 <details>
 <summary>기술스택 선정 내용</summary>
 
@@ -652,11 +654,13 @@
 
 # 2. 사용자 플로우
 
+[drawio 링크](https://drive.google.com/file/d/15cW-gcPDS4lpOS65VySaEV1fMqT3iP54/view?usp=sharing)
+
 <details>
 <summary>사용자 플로우 내용</summary>
 
 </details>
 
 ```
-🔗 이 문서는 2025년 4월 16일 기준으로 마지막 수정되었습니다.
+🔗 이 문서는 2025년 4월 17일 기준으로 마지막 수정되었습니다.
 ```
