@@ -92,8 +92,9 @@ MOA 프로젝트는 프론트엔드, 백엔드, AI 팀이 각기 다른 기술 �
 
 \* 하나의 레포에서 실행되지만, 트리거 서버에 따라 브랜치를 분리해 표현했다. 
 ### Backend repo
-[다이어그램]  
-\* 간단한 추가 설명 혹은 추후 설명 예정인 것 언급  
+![image](https://github.com/user-attachments/assets/141649f1-a353-4c0a-85a1-3fd05089740e)  
+
+\* FE와 유사한 흐름이지만, BE는 Rest API 중심의 Smoke / E2E 테스트를 별도 구성했으며, Static Analysis는 SpotBugs를 사용한다.
 ### AI repo
 [다이어그램]  
 \* 간단한 추가 설명 혹은 추후 설명 예정인 것 언급  
