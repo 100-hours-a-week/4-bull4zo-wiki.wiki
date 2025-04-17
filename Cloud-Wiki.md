@@ -24,7 +24,7 @@ MOA는 초기에는 단일 서버로 시작하지만,
 
 <br></br>
 
-## [3단계: CD 파이프라인 구축 설계](#)
+## [3단계: CD 파이프라인 구축 설계](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/CD(%EC%A7%80%EC%86%8D%EC%A0%81-%EB%B0%B0%ED%8F%AC)-%ED%8C%8C%EC%9D%B4%ED%94%84-%EB%9D%BC%EC%9D%B8-%EA%B5%AC%EC%B6%95)
 운영 환경 자동 배포 및 롤백 전략 수립
 
 <br></br>
