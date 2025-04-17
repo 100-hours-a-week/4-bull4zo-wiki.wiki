@@ -90,7 +90,7 @@ MOA 프로젝트는 프론트엔드, 백엔드, AI 팀이 각기 다른 기술 �
 ### Frontend repo
 ![image](https://github.com/user-attachments/assets/7a22e412-47d0-4638-8739-54dacfa5895f)
 
-\* FE 관련 테스트 툴과 범위에 대한 설명은 후술한다. 
+\* 하나의 레포에서 실행되지만, 트리거 서버에 따라 브랜치를 분리해 표현했다. 
 ### Backend repo
 [다이어그램]  
 \* 간단한 추가 설명 혹은 추후 설명 예정인 것 언급  
