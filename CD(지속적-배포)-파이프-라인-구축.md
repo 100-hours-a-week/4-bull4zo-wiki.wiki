@@ -1,3 +1,7 @@
+# CD (Continous Delivery) 도입 과정 문서
+CD 파이프 라인의 도입 과정에 있어, 서비스에 도입 채택한 방식은 Continuous Delivery 방식으로, 조건부 자동 배포 방식을 채택
+이후 아키텍처의 고도화 및 CI/CD 파이프라인을 재구성 하며 Continuous Deployment 방식으로의 전환 논의 역시 필요
+
 ## 1. CD 도입의 필요성
 
 ### 도입 배경
