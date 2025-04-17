@@ -81,7 +81,7 @@ MOA 프로젝트는 프론트엔드, 백엔드, AI 팀이 각기 다른 기술 �
 
 ### CI 파이프라인 전체 흐름도
 
-<img width="689" alt="Image" src="https://github.com/user-attachments/assets/a555f915-54e5-452d-b3ad-ba8af5c2fed1" />
+![image](https://github.com/user-attachments/assets/a5886be7-c2f5-4e82-8be9-6406f817ec4a)
 
 <br>
 <br>
