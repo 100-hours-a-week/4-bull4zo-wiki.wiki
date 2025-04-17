@@ -47,6 +47,8 @@
 
 ### 2단계: API 설계
 
+### [🔗 API 명세서 Sheet](https://docs.google.com/spreadsheets/d/15ROKbhoIKM1H84EnZq8NuTwc0yfyw1aiWZCYzmywrUs/edit?gid=1878554884#gid=1878554884)
+### [🔗 API 명세서 Notion (최신 버전 확인 및 댓글 작성 가능)](https://persistent-satellite-591.notion.site/API-1d7f8dcb0cd380ba9938fd84719ba2a2?pvs=4)
 
 <br />
 
