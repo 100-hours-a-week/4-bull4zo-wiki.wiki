@@ -27,9 +27,8 @@
 	- 현재 배포 방식의 경우 배포 과정에서 이슈 발생 시 특정 시점으로의 롤백이 불가
 	- 상기 언급한 문제점에 대하여 추후 컨테이너 기반 배포 방식 및 아키텍처 고도화 필요성 논의 필요
 ---
-
 # 초기 아키텍처 구성도
-![초기아키텍처(피드백본) drawio (1)](https://github.com/user-attachments/assets/2d154ccf-893d-415f-87d2-d2efa6a2c2ee)
+![초기아키텍처(피드백본) drawio (1)](https://github.com/user-attachments/assets/1ae3d105-1ba9-4ac0-bf07-79efa7e6a634)
 
 ## 주요 기술적 요소
 ### 네트워크
@@ -190,7 +189,7 @@ cd backend/
 spring:
   datasource:
     url: jdbc:mysql://localhost:3306/moa_db
-    username: backend_user
+    username: dev_user
     password: password
   jpa:
     hibernate:
@@ -248,7 +247,7 @@ def ping():
 def log_model_usage():
     conn = mysql.connector.connect(
         host="localhost",
-        user="backend_user",
+        user="dev_user",
         password="password",
         database="moa_db"
     )
