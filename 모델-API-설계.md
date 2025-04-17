@@ -45,9 +45,8 @@ AI Engineer와 BE Engineer 간의 협업 효율성을 높이기 위해, 아래�
 1. 등록될 모든 투표에 적용
 2. 내용에 부적합한 내용이 있는지 검토하고, 통과 여부와 부적합인 경우, 부적합 사유 반환
 
-
 ### Sequence Diagram
-![스크린샷 2025-04-16 14 03 24](https://github.com/user-attachments/assets/493d71ef-71da-4ac7-89be-1a3608a962bc)
+<img width="863" alt="스크린샷 2025-04-17 14 37 02" src="https://github.com/user-attachments/assets/40a06770-a011-4ef5-8977-461117860f4e" />
 
 > - [개발 계획]
 >     - 비동기 처리 필요 -> Queue 기반 검열 문자열 처리(Worker Process)
