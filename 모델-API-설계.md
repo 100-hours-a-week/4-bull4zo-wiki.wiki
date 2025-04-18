@@ -83,8 +83,8 @@ AI Engineer와 BE Engineer 간의 협업 효율성을 높이기 위해, 아래�
 # REST API 명세서
 ***자세한 REST API 명세는 다음의 Google Sheets 문서를 참조***
 - [4조] MOA AI Server REST API ([Google Sheets Link](https://docs.google.com/spreadsheets/d/1qlHVUyJAjZTZ7gXMN3qSSrs1T8huELTr5Qjh4cnPQJw/edit?usp=sharing))
-- Sheet로 MVP 버전과 v4(최종버전) API Endpoint를 작성함.
-> V4에서 Report 데이터 생성을 ETL로 처리하고 AI Server에서 특정 시간에 배치처리하여 Backend Server에게 전달하는 방식으로 구현하면 Backend Server가 생성 요청을 별도로 할 필요가 없어 API 를 삭제함
+- MVP 버전과 v4(최종버전) API 명세서를 Sheet로 구분하여 작성함.
+> V4에서 Report 데이터 생성을 ETL로 처리하고 AI Server에서 특정 시간에 배치처리하여 Backend Server에게 전달하는 방식으로 구현하면 Backend Server가 생성 요청을 별도로 할 필요가 없어서 `POST api/v1/analysis` API 를 삭제함
 
 ## API 요청/응답 예시
 - 간이 테스트용으로, FastAPI를 이용한 Endpoint 함수 Header와 return Body만 정상동작 기준 예시로 작업함.
