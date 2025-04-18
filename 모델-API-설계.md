@@ -77,6 +77,9 @@ AI Engineer와 BE Engineer 간의 협업 효율성을 높이기 위해, 아래�
 >     - Worker Process로 처리하기
 >     - 분석 리포트 생성 중 문제 발생 시(서버 다운 등) 처리를 위해 분석 데이터 및 이력 저장, Retry 동작.
 
+## 참고
+- AI Service Architecture ([Link]())
+
 # REST API 명세서
 ***자세한 REST API 명세는 다음의 Google Sheets 문서를 참조***
 - [4조] MOA AI Server REST API ([Google Sheets Link](https://docs.google.com/spreadsheets/d/1qlHVUyJAjZTZ7gXMN3qSSrs1T8huELTr5Qjh4cnPQJw/edit?usp=sharing))
