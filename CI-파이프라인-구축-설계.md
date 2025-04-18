@@ -98,7 +98,8 @@ MOA 프로젝트는 프론트엔드, 백엔드, AI 팀이 각기 다른 기술 �
 ### Frontend repo
 ![image](https://github.com/user-attachments/assets/9fa41119-f79b-4da4-a860-dae5bf1cda31)
 
-\* 각 팀의 CI 워크플로우는 하나의 레포에서 실행되지만, 트리거 서버에 따라 브랜치를 분리해 표현했다. 
+\* 각 팀의 CI 워크플로우는 하나의 레포에서 실행되지만, 트리거 서버에 따라 브랜치를 분리해 표현했다.   
+
 \* FE의 CI 워크플로우는 FE 개발자의 개발 스타일을 고려해 PR 시에만 테스트가 트리거되게 설정했다.
 ### Backend repo
 ![image](https://github.com/user-attachments/assets/141649f1-a353-4c0a-85a1-3fd05089740e)  
