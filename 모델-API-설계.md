@@ -78,7 +78,7 @@ AI Engineer와 BE Engineer 간의 협업 효율성을 높이기 위해, 아래�
 >     - 분석 리포트 생성 중 문제 발생 시(서버 다운 등) 처리를 위해 분석 데이터 및 이력 저장, Retry 동작.
 
 ## 참고
-- AI Service Architecture ([Link]())
+- AI Service Architecture (MVP 버전 구조 [Link](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-%EB%AA%A8%EB%93%88%ED%99%94#mvp-%EB%B2%84%EC%A0%84-ai-%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-%EC%84%A4%EA%B3%84))
 
 # REST API 명세서
 ***자세한 REST API 명세는 다음의 Google Sheets 문서를 참조***
