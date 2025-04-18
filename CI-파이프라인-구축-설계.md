@@ -59,7 +59,7 @@ MOA 프로젝트는 프론트엔드, 백엔드, AI 팀이 각기 다른 기술 �
 
 ### GitHub Flow 브랜치 전략 다이어그램
 ![Image](https://github.com/user-attachments/assets/7d6c9d63-5878-47cd-8887-c39531b0df18)   
-\* 다이어그램의 세로 축은 브랜치, 가로 축은 AWS 환경, 원 안의 숫자는 워크플로의 작업 순서를 나타낸다.  
+\* 다이어그램의 각 행은 브랜치, 열은 AWS 환경, 원 안의 숫자는 워크플로의 작업 순서를 나타낸다.  
 
 
 - **dev 서버 트리거 브랜치**
@@ -218,7 +218,7 @@ npm run test -- --coverage
 
 | 항목   | 도구                    | 설명                              |
 |--------|-------------------------|-----------------------------------|
-| Lint   | Checkstyle / SpotBugs   | Java 코드 스타일, 정적 분석           |
+| Lint   | Checkstyle / SpotBugs   | Java 코드 스타일 / 정적 분석           |
 | Test   | JUnit (via Gradle)      | API 및 서비스 단위 테스트             |
 | Build  | Gradle                  | CI 내 빌드 및 테스트 실행 통합 가능     |
 
