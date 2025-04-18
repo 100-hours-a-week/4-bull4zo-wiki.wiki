@@ -196,4 +196,4 @@ WantedBy=multi-user.target
 | 배포 전략 | Rolling Update | 단일 인스턴스에 적합, 빠른 복원 |
 | 헬스 체크 | `/health` API | 배포 성공 여부 자동 검증 |
 | 롤백 | 백업 → 복구 | 자동화된 장애 대응 가능 |
-| 배포 도구 | GitHub Actions + Nginx + systemd | - 경량, 실무 적용 용이, 무중단 전환 가능 |
+| 배포 도구 | GitHub Actions + Nginx + systemd | 경량, 실무 적용 용이, 무중단 전환 가능 |
