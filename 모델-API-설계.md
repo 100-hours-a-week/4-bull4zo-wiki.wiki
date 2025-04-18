@@ -78,11 +78,13 @@ AI Engineer와 BE Engineer 간의 협업 효율성을 높이기 위해, 아래�
 >     - 분석 리포트 생성 중 문제 발생 시(서버 다운 등) 처리를 위해 분석 데이터 및 이력 저장, Retry 동작.
 
 ## 참고
-- AI Service Architecture (MVP 버전 구조 [Link](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-%EB%AA%A8%EB%93%88%ED%99%94#mvp-%EB%B2%84%EC%A0%84-ai-%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-%EC%84%A4%EA%B3%84))
+- AI Service Architecture ([MVP 버전 Link](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-%EB%AA%A8%EB%93%88%ED%99%94#mvp-%EB%B2%84%EC%A0%84-ai-%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-%EC%84%A4%EA%B3%84))
 
 # REST API 명세서
 ***자세한 REST API 명세는 다음의 Google Sheets 문서를 참조***
 - [4조] MOA AI Server REST API ([Google Sheets Link](https://docs.google.com/spreadsheets/d/1qlHVUyJAjZTZ7gXMN3qSSrs1T8huELTr5Qjh4cnPQJw/edit?usp=sharing))
+- Sheet로 MVP 버전과 v4(최종버전) API Endpoint를 작성함.
+> V4에서 Report 데이터 생성을 ETL로 처리하고 AI Server에서 특정 시간에 배치처리하여 Backend Server에게 전달하는 방식으로 구현하면 Backend Server가 생성 요청을 별도로 할 필요가 없어 API 를 삭제함
 
 ## API 요청/응답 예시
 - 간이 테스트용으로, FastAPI를 이용한 Endpoint 함수 Header와 return Body만 정상동작 기준 예시로 작업함.
@@ -94,5 +96,5 @@ AI Engineer와 BE Engineer 간의 협업 효율성을 높이기 위해, 아래�
 ### 흥미로운 투표 내용 조회 API (GET /api/v1/ai-votes/newest)
 <img width="954" alt="스크린샷 2025-04-16 15 08 09" src="https://github.com/user-attachments/assets/3f007b5c-764e-4ba8-867f-ed09011e65a4" />
 
-### 특정 그룹 Report 생성 요청 API (POST /api/v1/reports)
-<img width="956" alt="스크린샷 2025-04-16 15 08 48" src="https://github.com/user-attachments/assets/f0e07452-a989-468e-9b7c-30efc95761d2" />
+### 특정 그룹 Report 생성 요청 API (POST /api/v1/analysis)
+<img width="964" alt="스크린샷 2025-04-18 14 05 27" src="https://github.com/user-attachments/assets/8b0360ad-6a3f-4fa3-8721-d11b27bd246a" />
