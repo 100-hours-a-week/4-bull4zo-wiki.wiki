@@ -81,7 +81,15 @@ MOA 프로젝트는 프론트엔드, 백엔드, AI 팀이 각기 다른 기술 �
 
 ### CI 파이프라인 전체 흐름도
 
-![image](https://github.com/user-attachments/assets/a5886be7-c2f5-4e82-8be9-6406f817ec4a)
+![image](https://github.com/user-attachments/assets/2d24f883-d395-4977-aad5-d1805b6b9fb3)
+- Start: CI 요구사항 정의 및 초기 환경 준비
+- Analyze Requirements: 브랜치 전략, 테스트 정책 등 CI 요구사항 검토
+- Design Solution: GitHub Actions 워크플로우 구조 및 단계별 실행 흐름 설계
+- Develop Components: 개별 스텝 스크립트 구현
+- Test Components: 단위 테스트 정책 분석 및 단계별 검증
+- Integrate System: 각 컴포넌트를 하나의 워크플로우로 통합 및 병렬 실행 구성
+- Perform Testing: 최종 CI 파이프라인 가동
+- End: CI 파이프라인 실행 결과 확인 및 알림
 
 <br>
 <br>
