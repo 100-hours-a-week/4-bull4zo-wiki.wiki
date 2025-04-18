@@ -20,7 +20,7 @@
 
 ## 2. 배포 전략
 
-### 배포 범위 및 트리거
+### 배포 범위 및 방식
 | 환경 | 방식 |
 |------|------|
 | Dev | CI 완료 후 자동 배포 |
@@ -35,6 +35,8 @@
 
 ## 3. 배포 흐름 요약
 
+### 배포 흐름
+
 ```plaintext
 1. main 브랜치 push → GitHub Actions 트리거
 2. CI: 빌드 및 테스트 수행
@@ -45,6 +47,9 @@
 7. 이전 버전 종료 (포트 8080 kill)
 8. 실패 시 새 프로세스 종료 (롤백)
 ```
+
+### CD 파이프라인 흐름도
+![CD-pipeline drawio](https://github.com/user-attachments/assets/e91ae7bc-4082-4a1e-9555-61e46286a2bc)
 
 ---
 
