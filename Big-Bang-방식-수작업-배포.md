@@ -357,7 +357,6 @@ sudo systemctl start aiservice
 
 ---
 ## 추가 논의 사항
----
 
 ### 1) 로컬 DB에서 관리형 DB(RDS 등)로의 이전
 
