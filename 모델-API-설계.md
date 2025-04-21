@@ -46,10 +46,12 @@ AI Engineer와 BE Engineer 간의 협업 효율성을 높이기 위해, 아래�
 2. 내용에 부적합한 내용이 있는지 검토하고, 통과 여부와 부적합인 경우, 부적합 사유 반환
 
 ### Sequence Diagram
-<img width="863" alt="스크린샷 2025-04-17 14 37 02" src="https://github.com/user-attachments/assets/40a06770-a011-4ef5-8977-461117860f4e" />
+![스크린샷 2025-04-21 14 16 52](https://github.com/user-attachments/assets/daf34f81-21de-4046-81d6-b5535323e11c)
 
 > - [개발 계획]
->     - 비동기 처리 필요 -> Queue 기반 검열 문자열 처리(Worker Process)
+>     - BE Server가 AI Server에게 검열 요청. AI Server는 요청 수락 응답 (202 Accepted 응답)
+>     - AI Server가 작업 완료 후 BE Server에게 검열 결과 전달. BE는 정상 수신 응답 (200 OK 응답)
+>     - 비동기 처리 필요 -> Queue 기반 검열 문자열 처리(Worker Process로 분리)
 >     - 검열 중 문제 발생 시 (서버 다운 등) 처리를 위해 검열 데이터 및 이력 저장, Retry 동작.
 
 ## 2. 투표 생성 기능
@@ -57,24 +59,26 @@ AI Engineer와 BE Engineer 간의 협업 효율성을 높이기 위해, 아래�
 2. 흥미로운 투표 주제(문자열) 생성 및 반환 (재미 요소)
 
 ### Sequence Diagram
-<img width="1006" alt="스크린샷 2025-04-17 14 39 49" src="https://github.com/user-attachments/assets/4ab8fdfe-f953-4fd0-99df-10313a84b36e" />
+![스크린샷 2025-04-21 14 17 02](https://github.com/user-attachments/assets/522289cf-ffee-43bd-8a64-6a473aaf2c1d)
 
 > - [개발 방안]
->     - 서버가 요청하기 전에 정기적으로 미리 생성해놓기 (”실시간”일 필요 없음)
->     - 최초 생성 하기 전에 조회 요청이 오는 경우, 에러 응답 (404 응답)
+>     - AI Server가 주기적으로 AI 기반 투표 내용 생성을 배치 작업하여 생성.
+>     - 생성된 투표 내용을 BE Server에게 투표 등록 요청. BE Server는 정상 수신 응답 (200 OK 응답)
+>     - 실시간으로 생성할 필요 없음. 주기적인 배치작업 수행 (일일 또는 주간 등)
 
 ## 3. 그룹 내 투표들과 투표의 댓글들의 종합 분석 리포트 생성
 1. 그룹 소유자 및 관리자 레벨의 사용자에게 제공
 2. 참여율, 투표별 댓글 요약, 전반적인 투표 내용과 여론 요약 리포트 제공
 
 ### Sequence Diagram
-![스크린샷 2025-04-17 14 43 48](https://github.com/user-attachments/assets/80b066d6-4676-4ddf-95c1-8699776c1533)
+![스크린샷 2025-04-21 14 17 27](https://github.com/user-attachments/assets/95abae26-8d4a-47b4-ba1d-2c58e092e03d)
 
 > - [개발 방안]
->     - BE Server 가 투표와 댓글을 정리하여 파일로 만들어서 S3에 파일로 저장 (Report Resource 파일)
->     - BE Server가 AI Server에게 리포트 생성 요청
->     - AI Server가 S3에 접근하여 Report Resource 파일을 하나씩 로드하여 순차 처리
->     - Worker Process로 처리하기
+>     - AI Server가 지난 1주일간의 투표와 댓글을 그룹별로 정리하여 S3에 Data Lake에 저장 (추후 AWS Glue + ELT Pipeline으로 분리 예정)
+>     - Data Lake에 있는 데이터를 기반으로 분석 및 리포트 생성 작업 Queue에 등록
+>     - 분석 및 리포트 생성 작업 Queue를 기반으로 분석 및 리포트(결과 데이터 + PDF) 생성 작업 진행 (LLM)
+>     - AI Server가 BE Server로 리포트 데이터 및 S3 PDF 경로 전달. BE Server가 정상 수신 응답 (200 OK 응답)
+>     - BE Server가 수신 받은 리포트 데이터 처리
 >     - 분석 리포트 생성 중 문제 발생 시(서버 다운 등) 처리를 위해 분석 데이터 및 이력 저장, Retry 동작.
 
 ## 참고
@@ -83,8 +87,7 @@ AI Engineer와 BE Engineer 간의 협업 효율성을 높이기 위해, 아래�
 # REST API 명세서
 ***자세한 REST API 명세는 다음의 Google Sheets 문서를 참조***
 - [4조] MOA AI Server REST API ([Google Sheets Link](https://docs.google.com/spreadsheets/d/1qlHVUyJAjZTZ7gXMN3qSSrs1T8huELTr5Qjh4cnPQJw/edit?usp=sharing))
-- MVP 버전과 v4(최종버전) API 명세서를 Sheet로 구분하여 작성함.
-> V4에서 Report 데이터 생성을 ETL로 처리하고 AI Server에서 특정 시간에 배치처리하여 Backend Server에게 전달하는 방식으로 구현하면 Backend Server가 생성 요청을 별도로 할 필요가 없어서 `POST api/v1/analysis` API 를 삭제함
+- MVP 버전과 v4(최종버전)의 모듈화 된 Server 별 API 명세서를 Sheet로 구분하여 작성함.
 
 ## API 요청/응답 예시
 - 간이 테스트용으로, FastAPI를 이용한 Endpoint 함수 Header와 return Body만 정상동작 기준 예시로 작업함.
@@ -93,8 +96,5 @@ AI Engineer와 BE Engineer 간의 협업 효율성을 높이기 위해, 아래�
 ### 투표 내용 검열 요청 API (POST /api/v1/moderation)
 <img width="951" alt="스크린샷 2025-04-16 15 07 50" src="https://github.com/user-attachments/assets/7e1b8acd-aedd-4d2e-a3d4-ad506cdf48ee" />
 
-### 흥미로운 투표 내용 조회 API (GET /api/v1/ai-votes/newest)
-<img width="954" alt="스크린샷 2025-04-16 15 08 09" src="https://github.com/user-attachments/assets/3f007b5c-764e-4ba8-867f-ed09011e65a4" />
-
-### 특정 그룹 Report 생성 요청 API (POST /api/v1/analysis)
-<img width="964" alt="스크린샷 2025-04-18 14 05 27" src="https://github.com/user-attachments/assets/8b0360ad-6a3f-4fa3-8721-d11b27bd246a" />
+### AI Server 상태 조회 API (GET /api/v1/status)
+<img width="961" alt="스크린샷 2025-04-21 15 11 46" src="https://github.com/user-attachments/assets/dee7e305-55e2-4c75-bb7c-34d5d857e3dd" />
