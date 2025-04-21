@@ -1,4 +1,4 @@
-## 5: RAG (Retrieval Augmented Generation) 적용 설계
+## RAG (Retrieval Augmented Generation) 적용 설계
 
 ### Why: RAG 도입 배경 및 필요성
 
