@@ -35,7 +35,7 @@ RAG는 외부 지식 소스에서 관련 정보를 검색한 뒤, 이를 모델�
 
 ### 전체 데이터 흐름도 (RAG 구조)
 
-<img width="438" alt="image" src="https://github.com/user-attachments/assets/8b2132d2-1926-4f9a-bb14-045dbc867ff8" />
+`[사용자 요청 또는 시스템 트리거]`->`[FastAPI 라우팅 : 기능별 체인 연결]`->`[해당 기능 전용 벡터DB에서 관련 문서 검색(Chroma)]`->`[검색된 문서를 Prompt에 삽입하여 LLM 호출]`->`[LLM 응답 -> 클라이언트 응답 or 시스템 후처리]`
 
 ---
 
