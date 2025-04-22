@@ -25,6 +25,9 @@
 3. [서비스 아키텍처 모듈화](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-%EB%AA%A8%EB%93%88%ED%99%94)
 4. [LangChain 기반 멀티스텝 구현 검토](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/LangChain-%EA%B8%B0%EB%B0%98-%EB%A9%80%ED%8B%B0%EC%8A%A4%ED%85%9D-AI-%EC%84%A4%EA%B3%84-%EA%B2%80%ED%86%A0%EC%84%9C)
 5. [RAG 적용 설계](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/RAG-%EC%A0%81%EC%9A%A9-%EC%84%A4%EA%B3%84)
+6. [MCP 활용 설계]()
+7. [서비스 인프라 확장성과 모니터링 설계]()
+8. [최종 통합 설계 및 회고]()
 
 ### 🧠 AI 기능 개요
 
