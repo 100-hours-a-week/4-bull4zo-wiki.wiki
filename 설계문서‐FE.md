@@ -2,14 +2,12 @@
 
 [notion 링크](https://www.notion.so/1-1d5f8dcb0cd380659f8fde0b8a560935?pvs=4)
 
-<details>
-<summary>기술스택 선정 내용</summary>
-
 # 1. 기술스택 선정
 
 날짜: 2025년 4월 14일 오후 5:36
 담당자: 조건희
 상태: 진행 중
+최종 편집 일시: 2025년 4월 22일 오후 4:35
 페이지 속성: 위키 문서
 
 ## 1. 언어 - Typescript
@@ -71,7 +69,7 @@
         | **Vite** | 6.3.2 | `>= 5.1` | ✅ 완전 호환 |
         | **Vitest** | 3.1.1 | `>= 5.1` | ✅ 완전 호환 |
         | **Zustand** | 5.0.3 | `>= 5.0` | ✅ 완전 호환 |
-        | **TanStack Query** | 5.36.0 | `>= 5.2` | ✅ 완전 호환 |
+        | **TanStack Query** | 5.74.3 | `>= 5.2` | ✅ 완전 호환 |
         | **MSW** | 2.7.4 | `>= 5.2` | ✅ 완전 호환 |
         | **Tailwind CSS** | 4.1.4 | 무관 | ✅ 무관 |
         | **shadcn/ui** | 최신 | `>= 5.2` | ✅ 완전 호환 |
@@ -301,10 +299,10 @@
     
     ### 결론
     
-    > 간결하고 **빠른 개발에 용이하고, 모바일 중심 SPA에서의 성능, 전역 상태 관리의 유연성**을 모두 만적합니다.
+    > 간결하고 **빠른 개발에 용이하고, 모바일 중심 SPA에서의 성능, 전역 상태 관리의 유연성**을 모두 만족합니다.
     > 
 
-## 5. API 캐싱 - Tanstack-query
+## 5. API 캐싱 - Tanstack Query
 
 선택지: tanstack-query, SWR, Redux Toolkit Query
 
@@ -361,7 +359,7 @@
         - API 동작을 query단위로 분리해서 비지니스 로직으로 관리함으로써 가독성 향상
         - 기능 추가의 상황에서 query를 기준으로 로직만 확장하면 되므로, 유연하게 대처가 가능합니다.
     
-    ### 버전 - 5.36.0
+    ### 버전 - 5.74.3
     
     - mutation의 확장성으로 공통 처리가 가능합니다.
         - `mutation` 에 `meta` 필드를 추가해 여러 쓰기 작업이 공통처리 되도록 개선되었습니다.
@@ -724,10 +722,9 @@
 
 - 기타 라이브러리 타당성 분석
     
-    ### 1. react-router-dom
+    ### 1. vite-plugin-next-react-router
     
-    - SPA 라우팅의 표준이며, 생태계가 넓어서 참고자료가 방대합니다.
-    - 중첩 라우팅 설계에 용이하며, `Vite + react` 환경에서 별도의 설정없이 바로 동작합니다.
+    - next를 모방한 동적 라우팅을 지원합니다.
     
     ### 2. axios
     
@@ -747,18 +744,6 @@
     
     - ts인 정적 타입 시스템과 호환성이 뛰어나며, 입력값에 대한 타입과 조건 검증을 동시에 처리할 수 있습니다.
     - react-hook-from과 `zodResolver` 를 통해 완벽하게 호환되며, 유효성 검사가 가능합니다.
-
-</details>
-
-# 2. 사용자 플로우
-
-[drawio 링크](https://drive.google.com/file/d/15cW-gcPDS4lpOS65VySaEV1fMqT3iP54/view?usp=sharing)
-[notion 링크](https://www.notion.so/2-1d8f8dcb0cd380dab200da7deada61dd?pvs=4)
-
-<details>
-<summary>사용자 플로우 내용</summary>
-
-</details>
 
 ```
 🔗 이 문서는 2025년 4월 18일 기준으로 마지막 수정되었습니다.
