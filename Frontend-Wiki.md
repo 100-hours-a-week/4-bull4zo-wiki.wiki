@@ -6,8 +6,8 @@
 <br />
 
 ## 목차
-> - [설계 문서](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/%EC%84%A4%EA%B3%84%EB%AC%B8%EC%84%9C%E2%80%90FE)
 > - [개발 일정](#개발-일정)
+> - [설계문서](#설계-문서)
 > - [컨벤션 룰](#컨벤션-룰)
 > - [트러블 슈팅](#트러블-슈팅)
 > - [사용 라이브러리](#사용-라이브러리)
@@ -33,6 +33,10 @@
 | 7/28 ~ 8/1 | 최종 발표 및 회고 | 7/28 v4 출시, 7/30 예선 발표, 7/31 본선 발표 |
 
 <br />
+
+## 설계 문서
+### 1. [기술 스택 선정](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/%EC%84%A4%EA%B3%84%EB%AC%B8%EC%84%9C%E2%80%90FE)
+### 2. [유저플로우](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/%5BFE%5D-%EC%82%AC%EC%9A%A9%EC%9E%90-%ED%94%8C%EB%A1%9C%EC%9A%B0-%E2%80%90-%EC%84%A4%EA%B3%84%EB%AC%B8%EC%84%9C)
 
 ## 컨벤션 룰
 ### 코드 컨벤션 (Prettier & ESLint)
