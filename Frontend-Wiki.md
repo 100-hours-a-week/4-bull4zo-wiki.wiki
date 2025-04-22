@@ -37,6 +37,7 @@
 ## 설계 문서
 ### 1. [기술 스택 선정](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/%EC%84%A4%EA%B3%84%EB%AC%B8%EC%84%9C%E2%80%90FE)
 ### 2. [유저플로우](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/%5BFE%5D-%EC%82%AC%EC%9A%A9%EC%9E%90-%ED%94%8C%EB%A1%9C%EC%9A%B0-%E2%80%90-%EC%84%A4%EA%B3%84%EB%AC%B8%EC%84%9C)
+### 3. [프로젝트 도메인 테크스펙](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/%5BFE%5D-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EB%8F%84%EB%A9%94%EC%9D%B8-%ED%85%8C%ED%81%AC%EC%8A%A4%ED%8E%99-%EC%9E%91%EC%84%B1)
 
 ## 컨벤션 룰
 ### 코드 컨벤션 (Prettier & ESLint)
@@ -157,5 +158,5 @@ rename | 파일 또는 변수명 변경 (로직 변경 없음)
 <br />
 
 ```
-🔗 이 문서는 2025년 4월 15일 기준으로 마지막 수정되었습니다.
+🔗 이 문서는 2025년 4월 22일 기준으로 마지막 수정되었습니다.
 ```
