@@ -33,3 +33,8 @@ MOA는 초기에는 단일 서버로 시작하지만,
 Docker 도입을 통한 서비스 구성요소 컨테이너화
 
 <br></br>
+
+## [5단계: Kubeadm 오케스트레이션](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/Kubeadm-%EC%98%A4%EC%BC%80%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B4%EC%85%98)
+단일 호스트를 넘어, 다수의 컨테이너를 클러스터 환경에서 관리하는 단계
+
+<br></br>
