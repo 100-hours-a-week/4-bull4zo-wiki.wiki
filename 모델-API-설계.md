@@ -85,6 +85,81 @@ AI Engineer와 BE Engineer 간의 협업 효율성을 높이기 위해, 아래�
 - AI Service Architecture ([MVP 버전 Link](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-%EB%AA%A8%EB%93%88%ED%99%94#mvp-%EB%B2%84%EC%A0%84-%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-%EC%84%A4%EA%B3%84-ai-backend-%EA%B4%80%EC%A0%90))
 
 # REST API 명세서
+
+## BE Server -> AI Server REST API Endpoints
+
+### 1. 투표 내용 검열 요청
+항목 | 설명
+-- | --
+Method | POST
+Path | /api/v1/moderation
+
+#### Request Body
+```
+{
+    "voteContent": "이 문장이 부적절한가?"
+}
+```
+
+#### Response Body
+- Status Code : 202 OK
+```
+{
+    "status": "Accepted",
+    "message": "voteContent has been queued",
+    "data": null
+}
+```
+
+- Status Code : 400 Bad Request
+```
+{
+    "status": "Bad Request",
+    "message": "voteContent must not be null, empty, or whitespace only.",
+    "data": null
+}
+```
+
+- Status Code : 500 Internal Server Error
+```
+{
+    "status": "Internal Server Error",
+    "message": "Moderation queue is full.",
+    "data": null
+}
+```
+
+### 2. AI Server Health Check
+항목 | 설명
+-- | --
+Method | GET
+Path | /api/v1/status
+
+#### Request Body
+- None
+
+#### Response Body
+- Status Code : 200 OK
+```
+{
+    "status": "OK",
+    "message": "",
+    "data": {
+        "aiServerStatus": [
+            {
+                "name": "AI Server #1",
+                "status": "Running",
+                "details": [
+                    {
+                        "moderationStatus": "Running",
+                        "voteCreationStatus": "Idle"
+                    }
+                ]
+            }
+        ]
+    }
+}
+```
 ***자세한 REST API 명세는 다음의 Google Sheets 문서를 참조***
 - [4조] MOA AI Server REST API ([Google Sheets Link](https://docs.google.com/spreadsheets/d/1qlHVUyJAjZTZ7gXMN3qSSrs1T8huELTr5Qjh4cnPQJw/edit?usp=sharing))
 - MVP 버전과 v4(최종버전)의 모듈화 된 Server 별 API 명세서를 Sheet로 구분하여 작성함.
