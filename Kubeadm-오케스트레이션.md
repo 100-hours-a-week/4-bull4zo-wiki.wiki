@@ -1,5 +1,3 @@
-** 초안 공유 목적의 업로드입니다. 
-
 # MOA – Kubeadm 오케스트레이션 설계안
 ## **☁️ 개요**
 
@@ -8,17 +6,19 @@
 > 따라서 이번 단계에서는 **Kubeadm을 활용한 클러스터 아키텍처 구축**을 통해,  
 > 안정적이고 확장 가능한 인프라를 마련하고, 서비스 무중단 배포 및 장애 복구와 같은 운영 전략을 설계하려고 한다.
 
-
+<br> 
 <br>  
 
 ## **☁️ Kubeadm 도입 배경 및 필요성**  
-MOA 프로젝트는 사용자 증가와 함께 그룹 생성, AI 리포트 요청 등 처리해야 할 트래픽이 급증하고 있으며, 특히 AI 서버의 역할이 커짐에 따라 리소스 분리 및 서비스 확장이 필수적인 상황이다. 기존 Docker 단독 운영 환경은 이러한 변화에 유연하게 대응하기 어려운 한계가 있어, Kubernetes를 도입하여 운영 자동화와 확장성 확보를 목표로 한다.
+MOA 프로젝트는 사용자 증가와 함께 그룹 생성, AI 리포트 요청 등 처리해야 할 트래픽이 급증하고 있으며,  
+특히 AI 서버의 역할이 커짐에 따라 리소스 분리 및 서비스 확장이 필수적인 상황이다.  
+따라서 서비스에 Kubernetes를 도입해 현재 상황에 유연하게 대응하고자 한다.  
 
 1. **기존 Docker 운영의 한계**  
 - 현재 단일 호스트 환경에서 모든 서비스가 동작하고 있음
 - 리소스 충돌로 인한 장애 전파 위험이 감지됨  
 2. **서비스 역할 및 리소스 분리 필요**
-- 그룹이 늘어남에 따라 AI 서버에 부하가 집중되면서, AI 전용 노드 분리 및 리소스 제어 필요
+- 유저와 그룹이 늘어남에 따라 AI 서버에 부하가 집중되면서, AI 전용 노드 분리 및 리소스 제어 필요
 - AI의 각 기능와 프론트/백엔드 모듈을 명확히 분리하고, 독립적으로 배포•관리하고자 함
 3. **무중단 배포 및 롤백 구조 부재**
 - 현재 이미지 업데이트 시 서비스 중단 n초 발생 
@@ -26,10 +26,11 @@ MOA 프로젝트는 사용자 증가와 함께 그룹 생성, AI 리포트 요�
 <br> 
 
   > #### WHY Kubeadm?  
-  > **향후 클라우드 기반 Kubernetes 환경으로의 이식성 및 커스터마이징 강점**  
+  > **이식성 및 커스터마이징 강점**  
   > MOA는 향후 GKE/EKS 등 클라우드 기반 Kubernetes 환경으로의 전환을 고려하고 있음  
   > **Kubernetes의 표준 구조**를 유지하면서도 클러스터 구성 요소를 조직 환경에 맞게 유연하게 설계하고 제어할 수 있음    
-  > 이를 통해 실제 서비스에 필요한 확장성, 모듈 분리, 무중단 배포 등 핵심 운영 요소를 실험하고, 클라우드 이전 시 높은 이식성과 일관성을 확보할 수 있음  
+  > 이를 통해 실제 서비스에 필요한 확장성, 모듈 분리, 무중단 배포 등 핵심 운영 요소를 실험하고,  
+  > 클라우드 이전 시 **높은 이식성과 일관성**을 확보할 수 있음  
   > 또한 **컨트롤 플레인 직접 제어**를 통해 CI/CD, 모니터링 등 자동화 파이프라인까지 주도적으로 설계할 수 있는 유연성을 갖추고 있음    
 
   <br>
@@ -37,49 +38,270 @@ MOA 프로젝트는 사용자 증가와 함께 그룹 생성, AI 리포트 요�
 
 ## **☁️ 설계 목표**  
 
-이번 단계에서는 MOA 서비스의 특성과 트래픽 구조를 고려하여, 안정성과 유연성을 겸비한 Kubernetes 클러스터 환경을 구축하는 것을 목표로 한다. kubeadm을 활용해 컨트롤 플레인부터 워커 노드까지 직접 구성함으로써, 향후 클라우드 기반 환경(GKE/EKS)으로의 확장 가능성을 열어두고, 다음과 같은 세부 목표를 달성하고자 한다.  
+MOA 서비스의 특성과 트래픽 구조를 고려하여, 안정성과 유연성을 겸비한 Kubernetes 클러스터 환경을 구축하는 것을 Kubeadmin 설계의 목표로 한다.  
+
+kubeadm을 활용해 컨트롤 플레인부터 워커 노드까지 직접 구성함으로써,  
+향후 클라우드 기반 환경(GKE/EKS)으로의 확장 가능성을 열어두고, 다음과 같은 세부 목표를 달성하고자 한다.  
 
 #### 안정적인 클러스터 기반 확보  
-• Master/Worker 노드 구조를 통한 서비스 분리 및 장애 격리
+• Master/Worker 노드 구조를 통한 서비스 분리 및 장애 격리  
 • Pod 간 통신, 네트워크 플러그인, 인증/인가 체계 등 핵심 기능 직접 구성  
 #### AI 서버 분산 및 모듈화된 서비스 구조 도입
-• 
-• 
-#### 
-• 
-• 
+• Master/Worker 노드 구조를 통한 서비스 분리 및 장애 격리  
+• Pod 간 통신, 네트워크 플러그인, 인증/인가 체계 등 핵심 기능 직접 구성
+#### 무중단 배포 및 자동 복구 체계 구축
+• Rolling Update, Readiness Probe를 활용한 무중단 배포 시나리오 설계  
+• CrashLoopBackOff 등 장애 감지 시 자동 재배포 및 복구 흐름 구성
+#### CI/CD, 모니터링 운영 등 자동화 환경 정비
+• GitHub Actions 및 ArgoCD 연동을 통한 GitOps 파이프라인 실험  
+• Prometheus + Grafana 기반 리소스 모니터링 환경 구축  
+#### 확장성과 이식성 확보
+• 향후 GKE/EKS 등 관리형 Kubernetes 환경으로 이관 가능한 구성 유지  
+• Helm 기반 템플릿화, 네임스페이스 분리 등 구성 이식성을 고려한 설계
 
-• 
-• 
-
-• 
-• 
-
-
+<br> 
 <br> 
 
 ## **☁️ Kubeadm 클러스터 설계**  
 
-(내용)
+MOA 프로젝트의 인프라는 Kubernetes 기반으로 전환됨에 따라, 서비스의 역할 분리, 자동화 운영, 보안 체계 확보 등을 고려한 체계적인 클러스터 설계가 요구된다.  
+따라서 각 설계 내용을 도식화 및 표 형태로 정리해 Kubeadm 클러스터 구성의 흐름과 컴포넌트 간 관계를 한 눈에 파악할 수 있도록 전체 흐름을 조망하고자 한다.   
 
 ### 클러스터 아키텍처 설계
+(노드별 서비스 할당을 포함한 마스터-워커 구조의 다이어그램 추가 예정)  
+
+ • 구성 요소: Master Node 1대, Worker Node 2~3대  
+ • 역할 분리: 프론트/백엔드용 워커 노드, AI 전용 노드 (taint + toleration 적용)  
+ • CNI 선택: Calico 사용 – 네트워크 정책 설정 가능성 고려  
+ • Pod CIDR 설정: --pod-network-cidr=192.168.0.0/16  
+ • 컨트롤 플레인 구성: etcd, kube-apiserver, controller-manager, scheduler  
 
 ### 서비스 배포 전략
 
+| 서비스 구분     | 배포 방식       | 설명                                                                 | 외부 노출 방식            | 확장 전략               |
+|----------------|----------------|----------------------------------------------------------------------|--------------------------|------------------------|
+| Backend         | Deployment      | API 처리 및 내부 로직 실행                                           | Ingress + LoadBalancer  | ReplicaSet + HPA |
+| AI 리포트 | Job / CronJob   | 주1회 실행되는 리포트 생성 로직                 | 내부 호출<br>(API로 트리거) | 수동 스케일,<br>병렬 처리 |
+| AI 검열 | Deployment | 실시간 필터링을 위한 경량 AI 서비스 | Internal API<br>(BE 연동) | 필요 시 수평 확장|
+| 공통 설정       | RollingUpdate   | maxSurge, maxUnavailable 조정으로 무중단 배포 설정                  | -                        | -                      |
+
+
 ### CI/CD 및 운영 자동화
+
+(흐름도 추가 예정)
 
 ### 보안 및 접근 통제
 
+- [x] TLS 암호화 (API Server)
 
+- [x] kubeconfig 기반 인증  
+
+- [x] RBAC을 이용한 역할 기반 권한 분리
+  <details>
+    <summary><code>rbac-dev.yaml</code></summary>
+    * (예시) dev 권한을 가진 사용자를 backend 네임스페이스에 할당  
+
+    ```yaml
+
+    apiVersion: rbac.authorization.k8s.io/v1
+    kind: Role
+    metadata:
+        namespace: backend
+        name: dev-role
+    rules:
+    - apiGroups: [""]
+      resources: ["pods", "services"]
+      verbs: ["get", "list", "watch"]
+    ---
+    apiVersion: rbac.authorization.k8s.io/v1
+    kind: RoleBinding
+    metadata:
+        name: dev-bind
+        namespace: backend
+    subjects:
+    - kind: User
+      name: moa
+      apiGroup: rbac.authorization.k8s.io
+    roleRef:
+      kind: Role
+      name: dev-role
+      apiGroup: rbac.authorization.k8s.io
+
+    ```
+    </details>
+
+
+
+- [x] Namespace 격리
+    <details>
+    <summary><code>namespace.yaml</code></summary>
+    * 리소스를 논리적으로 분리하여 팀별 격리 및 접근 제어 가능    
+
+    ```yaml
+
+    apiVersion: v1
+    kind: Namespace
+    metadata:
+        name: frontend
+    ---
+    apiVersion: v1
+    kind: Namespace
+    metadata:
+        name: backend
+    ---
+    apiVersion: v1
+    kind: Namespace
+    metadata:
+        name: ai-report
+    ---
+    apiVersion: v1
+    kind: Namespace
+    metadata:
+        name: ai-filtering
+
+    ```
+    </details>
+
+- [x] NetworkPolicy 적용
+
+    <details>
+    <summary><code>netpol-default-deny.yaml</code></summary>
+    * 기본적으로 모든 통신을 막고, 필요한 통신만 명시적으로 허용  
+
+    ```yaml  
+
+    apiVersion: networking.k8s.io/v1
+    kind: NetworkPolicy
+    metadata:
+        name: default-deny-all
+        namespace: backend
+    spec:
+        podSelector: {}
+        policyTypes:
+        - Ingress
+        - Egress 
+
+    ```  
+    </details>
+
+    <details>
+    <summary><code>netpol-allow-ai-to-backend.yaml</code></summary>  
+
+    ```yaml
+
+    apiVersion: networking.k8s.io/v1
+    kind: NetworkPolicy
+    metadata:
+        name: allow-ai-to-backend
+        namespace: backend
+    spec:
+        podSelector:
+            matchLabels:
+            role: api-server
+    ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+                name: ai
+    ```  
+
+    </details>
+
+<br>
 <br>
 
 ## **☁️ 기술 명세**
 
 ### Kubeadm 초기화 명령 및 주요 설정 파일
+MOA 클러스터는 kubeadm을 사용하여 직접 초기화되었으며, 다음과 같은 명령어 및 설정 파일을 기반으로 구성되었다.  
 
-### 네트워크 구조, 서비스 정의, 볼륨 구성 등 기술 사양
+```bash
+kubeadm init \
+  --apiserver-advertise-address=192.168.1.10 \
+  --control-plane-endpoint=moa-control-plane \
+  --upload-certs \
+  --pod-network-cidr=192.168.0.0/16 \
+  --service-cidr=10.96.0.0/12 \
+  --kubernetes-version=1.29.0
 
-<br> 
+```
+\* Pod CIDR는 Calico 네트워크 플러그인과 호환되도록 설정  
+\* Control-plane endpoint는 추후 HA 구성을 위한 DNS 또는 LB 구성 전제  
+
+<code>kubeadm init --config kubeadm-config.yaml</code> 
+```yaml 
+# kubeadm-config.yaml
+apiVersion: kubeadm.k8s.io/v1beta3
+kind: ClusterConfiguration
+kubernetesVersion: v1.29.0
+controlPlaneEndpoint: "moa-control-plane:6443"
+networking:
+  podSubnet: "192.168.0.0/16"
+  serviceSubnet: "10.96.0.0/12"
+certificatesDir: /etc/kubernetes/pki
+---
+apiVersion: kubeproxy.config.k8s.io/v1alpha1
+kind: KubeProxyConfiguration
+mode: "iptables" 
+
+```
+
+### 기술 사양
+#### 네트워크 구조
+| 항목              | 설정값 / 설명                                                                 |
+|-------------------|-------------------------------------------------------------------------------|
+| CNI 플러그인       | Calico                                                                       |
+| Pod CIDR          | 192.168.0.0/16                                                                |
+| Service CIDR      | 10.96.0.0/12                                                                  |
+| DNS 구성          | CoreDNS 기본 사용                                                             |
+| NetworkPolicy     | `default-deny-all` 정책을 기본값으로 설정 후, 필요한 통신만 명시적으로 허용   |
+| Ingress Controller| BE와 AI 검열 서비스에 대한 라우팅 구성                         |
+
+#### 서비스 정의
+| 컴포넌트     | Namespace     | 유형           | 설명                                        | 외부 노출 방식           |
+|--------------|----------------|----------------|---------------------------------------------|---------------------------|
+| FE   | frontend        | Static Site    | 정적 파일 S3에 배포 후 CloudFront 연동 | CloudFront (S3 연동)      |
+| BE       | backend         | Deployment     | API 서버, DB 연동, AI 호출 처리             | Ingress + LoadBalancer    |
+| AI 리포트     | ai-report       | Job/CronJob    | 주기적으로 실행되는 리포트 생성 로직        | 내부 API로 트리거         |
+| AI 검열       | ai-filtering    | Deployment     | 실시간 필터링 기능, 백엔드에서 API 호출     | Internal API (BE 연동)     |
+
+
+#### Ingress 구조 (백엔드 + AI 필터링 대상)  
+```yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: moa-backend-ingress
+  namespace: backend
+spec:
+  rules:
+  - host: api.moa-domain.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: backend-svc
+            port:
+              number: 8080
+      - path: /moderate
+        pathType: Prefix
+        backend:
+          service:
+            name: ai-filtering-svc
+            port:
+              number: 5000
+```
+#### 볼륨 구성 및 스토리지 정책
+| 용도           | 사용 컴포넌트   | 스토리지 방식        | 설명                                                       |
+|----------------|------------------|-----------------------|------------------------------------------------------------|
+| 리포트 저장     | AI 리포트         | 외부 S3 연동          | 결과 파일은 로컬 저장 없이 S3 버킷에 직접 업로드됨         |
+| 로그 저장       | 백엔드 / AI       | emptyDir + EFK / Loki | Pod 내부 로그 수집 후 중앙 로그 시스템으로 전송            |
+| 향후 DB 연동    | 백엔드            | PVC + Local Path      | RDB 연동 시 StatefulSet 기반 구성 예정                     |
+
+<br>
+<br>
 
 ## **☁️ 운영 및 관리 시나리오**
 
