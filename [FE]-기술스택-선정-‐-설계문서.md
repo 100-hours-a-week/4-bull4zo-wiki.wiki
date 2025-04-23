@@ -1,6 +1,6 @@
 # 1. 기술스택 선정
 
-[notion 링크](https://www.notion.so/1-1d5f8dcb0cd380659f8fde0b8a560935?pvs=4)
+### [notion 링크](https://www.notion.so/1-1d5f8dcb0cd380659f8fde0b8a560935?pvs=4)
 
 # 1. 기술스택 선정
 
