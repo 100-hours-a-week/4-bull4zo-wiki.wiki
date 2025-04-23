@@ -9,12 +9,12 @@
 이러한 기능은 점차 **기능 단위로 독립화되고**, **LLM이 외부 도구와 상호작용하는 복합 시나리오**가 증가하고 있다.
 
 ## 문제
-- LangChain 내부에 Tool을 직접 구현하는 방식은 기능이 많아질수록 결합도 증가, 재사용 어려움, 보안 분산 문제가 발생함
-- LLM이 직접 외부 API 또는 DB에 접근하려 할 경우 보안상 위험하고 확장성에 한계
-- 앞으로 기능 수 증가 및 Agent 자동화 확장이 예고됨에 따라, 도구 호출 방식을 표준화하지 않으면 유지보수 부담이 커짐
+- LLM은 외부 DB 및 S3 접근, HTTP API 호출을 직접 할 수 없음.
+- LangChain Tool로 직접 처리하는 방식은 기능이 많아질수록 결합도 증가, 재사용 어려움, 보안 분산 문제, 테스트 & 로깅 어려움 문제가 발생함
+- 향후 기능 추가, 확장 및 모듈화 진행 시, LLM의 도구 호출 방식을 표준화하지 않으면 유지보수 부담이 커짐
 
 ## 목적
-- MCP(Model Context Protocol)를 도입함으로써, 다음을 달성하는 것이 설계 목적이다.
+- 우리 서비스에 MCP(Model Context Protocol)를 도입함으로써, 다음을 달성하는 것이 설계 목적이다.
 
 목적 | 내용
 -- | --
@@ -25,38 +25,82 @@
 LangChain Agent 구성의 단순화 | 도구 내부 구현이 아닌 Tool wrapper 만으로 호출 구성 가능
 장기적 확장성과 유지보수성 확보 | 도구 수 증가 및 기능 세분화에도 아키텍처가 흔들리지 않도록 기반 마련
 
-> LLM 기반 복합 AI 기능을 구조적으로 확장 가능하게 만들기 위해, MCP를 통해 도구 호출을 표준화하고,
-> 
-> 기능별 책임을 분리하여 보안성과 유지보수성을 동시에 확보하는 것이 설계의 핵심 목적이다.
+> 핵심 목적
+> - LLM 기반 복합 AI 기능을 구조적으로 확장 가능하게 만들기 위함
+> - MCP를 통한 도구 호출 표준화
+> - 기능별 책임 분리 -> 보안성과 유지보수성을 동시에 확보
 
 # MCP 사용 서비스 구조
+
 - TODO: 서비스 아키텍처 구조 다이어그램 추가 예정
 
 MCP 구조는 **FastAPI 기반 LLM 서버(MCP Client)** 가 각 기능별로 구성된 **MCP Server(도구)** 를 호출하는 구조로 되어 있음.
 
 ## 서비스 별 연동한 외부 도구/서비스 목록 및 연동 목적
 
+대상 시스템 | 도구 역할 (MCP Server) | LLM에서 필요 이유
+-- | -- | --
+S3 Storage | s3://read, s3://write | 사용자 투표/댓글 데이터 접근 및 저장
+Athena | athena://query | 투표/댓글 통계 및 분석 결과 추출
+RDS / DB Server | db://lookup, db://save | 사용자 메타데이터 조회, 투표 결과 기록
+외부 검색 API (Google, Naver 등) | search://keywords, trend://topics | 주제 생성 시 최신 트렌드 기반 주제 추천
 
-기능 구분 | 연동 도구/서비스 | 연동 목적 | MCP 도구화 대상 여부
--- | -- | -- | --
-투표 내용 검열 | - LLM (Hugging Face 기반)<br>- S3 Storage (투표 데이터 조회용)<br>- 필터링 키워드 DB or API | - 사용자 투표 문장에 대해 부적절성 검출<br>- 특정 키워드 검출/차단 기준 로딩 | - LLM 호출 외 기능(S3 접근, 키워드 필터링 등)은 도구화 가능
-흥미로운 투표 생성 | -LLM (프롬프트 기반 생성)<br>- Google Search API or 트렌드 API<br>- 내부 투표 주제 히스토리 | - 트렌드 기반 새로운 투표 주제 생성<br>- 기존 주제와 유사한 키워드 회피 | - Google 검색/히스토리 조회 기능 도구화 가능
-투표/댓글 분석 및 리포트 생성 | - S3 (원시 데이터)<br>- Athena (분석 쿼리 실행)<br>- PDF Generator<br>- 통계 계산 로직 (Python 모듈) | - 사용자 반응 분석 및 텍스트 요약<br>- PDF 기반 리포트 파일로 저장 | - 전처리, 쿼리, 리포트 생성 등 모두 MCP 도구화 적합
+## Protocol Request/Response Message Formats
+MCP는 JSON-RPC 2.0을 기반으로 하며 MCP Client(FastAPI 서버) → MCP Server(도구)로 요청/응답을 전송
 
-
-## 프로토콜 상 주고받는 Context 또는 Message Format 설명 (요청/응답 포멧 등)
-- TODO: 프로토콜 Request/Response 설계 추가 예정
-
-> MCP는 JSON-RPC 2.0을 기반으로 함
-> MCP Client(FastAPI 서버) → MCP Server(도구)로 요청/응답을 전송
-
-### Request Format
+### Request Message Format (JSON-RPC 표준)
+#### 요청 예시
 ```
+{
+  "jsonrpc": "2.0",
+  "method": "google_search",
+  "params": {
+    "keyWord": "오늘의 날씨",
+  },
+  "id": "req-1234"
+}
 ```
 
-### Response Format
+> - JSON-RPC 프로토콜의 표준 요청 데이터 형식 명세
+> - jsonrpc, method, id는 필수 항목이며, params는 도구에서 필요한 경우 필수로 사용해야 한다.
+
+### Response Message Format
+#### 정상 응답 예시
 ```
+{
+  "jsonrpc": "2.0",
+  "result": "검색 결과 : ~~~~",
+  "id": "req-1234"
+}
 ```
+
+#### 오류 응답 예시
+```
+{
+  "jsonrpc": "2.0",
+  "error": {
+    "code": -32601,
+    "message": "Method not found",
+    "data": {
+      "details": "Google Search 도구가 등록되어 있지 않습니다."
+    }
+  },
+  "id": "req-1234"
+}
+```
+
+- 오류코드 목록
+
+코드 | 설명
+-- | --
+-32700 | Parse error (JSON 형식 오류)
+-32600 | Invalid Request (요청 포맷 자체가 잘못됨)
+-32601 | Method not found (없는 도구 호출)
+-32602 | Invalid params (파라미터 오류)
+-32603 | Internal error (서버 측 예외)
+
+> - JSON-RPC 프로토콜의 표준 응답 데이터 형식 명세
+> - jsonrpc, id, results or error는 필수 항목이다. 
 
 # MCP 적용후 기대 이점
 ### 1. 기능 호출 방식의 표준화 및 일관성 확보
