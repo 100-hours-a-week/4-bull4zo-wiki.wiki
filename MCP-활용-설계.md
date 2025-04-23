@@ -32,7 +32,7 @@ LangChain Agent 구성의 단순화 | 도구 내부 구현이 아닌 Tool wrappe
 
 # MCP 사용 서비스 구조
 
-- TODO: 서비스 아키텍처 구조 다이어그램 추가 예정
+![스크린샷 2025-04-23 11 40 23](https://github.com/user-attachments/assets/23ca4715-9e59-4616-8596-d250b57e66d6)
 
 MCP 구조는 **FastAPI 기반 LLM 서버(MCP Client)** 가 각 기능별로 구성된 **MCP Server(도구)** 를 호출하는 구조로 되어 있음.
 
