@@ -88,7 +88,7 @@ MOA 프로젝트의 인프라는 Kubernetes 기반으로 전환됨에 따라, �
 
 ### CI/CD 및 운영 자동화
 
-(흐름도 추가 예정)
+![Image](https://github.com/user-attachments/assets/a05c0890-8521-4168-bca7-f70a1735fb06)
 
 ### 보안 및 접근 통제
 
@@ -304,23 +304,134 @@ spec:
 <br>
 
 ## **☁️ 운영 및 관리 시나리오**
-
+MOA 클러스터는 안정적인 서비스 운영을 위해 장애 발생 시의 복구 전략,
+배포 중 서비스 무중단 보장, 안전한 롤링 업데이트 및 롤백 프로세스를 기반으로 설계되었다.
+다음은 실제 운영 중 발생할 수 있는 주요 상황에 대한 대응 시나리오이다.
 ### 장애 상황 복구 및 고가용성 사례  
+#### 장애 대응 플로우 차트
+![Image](https://github.com/user-attachments/assets/cb9c2646-0fba-4e6f-a6e8-4ed612d37a9d)
+
+**노드 장애 시 Pod 자동 재스케줄링**
+```bash
+kubectl get pods -o wide
+```
+\* get pods 결과, 파드가 Not Ready일 시 문제가 발생한 Pod가 어디에 스케줄됐는지 확인
+```
+kubectl get pods -o wide -n <네임스페이스>
+```
+\* 노드 유지보수 시, 해당 노드 드레이닝 후 복구 → 재등록
+```
+kubectl drain <노드명> --ignore-daemonsets --delete-emptydir-data
+kubectl uncordon <노드명>
+```
+<br>
+
+**Pod CrashLoopBackOff 발생 시 조치**  
+
+```bash
+kubectl get pods -n <namespace>
+kubectl describe pod <pod명>
+```
+\* 상태 확인 후 Pod CrashLoopBackOff 상태일 때
+```bash
+kubectl logs <pod명> -n <namespace>
+```
+\* 이벤트에서 crash 원인 확인, 로그 확인 후 원인에 따라 재배포
+
+<br>
 
 ### 서비스 무중단 배포 시나리오  
+#### RollingUpdate 전략 적용
+```yaml
+strategy:
+  type: RollingUpdate
+  rollingUpdate:
+    maxSurge: 1
+    maxUnavailable: 0
+```
+새 Pod가 Ready 상태가 된 후 기존 Pod를 종료함 → 무중단 배포 가능
+#### Readiness Probe 구성
+```yaml
+readinessProbe:
+  httpGet:
+    path: /healthz
+    port: 8080
+  initialDelaySeconds: 5
+  periodSeconds: 10
+```
+Readiness Probe가 설정되어 있어야 트래픽을 받기 전 준비 상태 확인 가능
+서비스는 Ready 상태의 Pod에만 트래픽을 전달  
+
+#### 배포 상태 확인
+```bash
+kubectl rollout status deployment <deployment명> -n <namespace>
+```
+####  배포 실패 시 ArgoCD 동기화 중단 확인
+ArgoCD UI에서 앱 상태가 Degraded로 표시되면, Rollback 또는 Manual Sync로 조치 필요  
+
+<br>
 
 ### 롤링 업데이트 및 롤백 프로세스  
+#### ArgoCD UI 롤백  
+1. ArgoCD 대시보드 접속  
+2. 앱 상세 페이지 진입  
+3. 메뉴: History and Rollback  
+4. 이전 revision 선택 후 Rollback 버튼 클릭  
 
+
+#### Helm CLI 롤백
+```bash
+helm history <release-name>
+helm rollback <release-name> <revision>
+```
+Helm 리비전 ID 확인 후 원하는 시점으로 롤백 가능
+#### Deployment 수동 롤백 (kubectl)
+```bash
+kubectl rollout undo deployment <deployment명> -n <namespace>
+```
+GitOps 외 수동 배포 시, 최신 안정 상태로 되돌림  
+but, kubectl rollout undo는 디플로이 하나만 롤백되기 때문에, **서비스가 여러 개이면 ArgoCD나 Helm이 더 적합**  
+\* ArgoCD에서 App diff 기능으로 변경된 values.yaml 확인 가능
+#### 실패 원인 진단 명령
+```bash
+kubectl describe pod <pod명> -n <namespace>
+kubectl logs <pod명> -n <namespace>
+```
+상태가 CrashLoopBackOff, ImagePullBackOff, Readiness probe failed 등인 경우 사용
 <br>
 
 ## **☁️ 제한 사항 및 개선점**
-
+1. **kubeadm 기반 수동 운영의 복잡도 존재**  
+   초기 구성은 유연하지만, 클러스터 확장 및 버전 업그레이드 시 수작업이 필요함
+   고가용성(HA) 구성 시 etcd 및 컨트롤 플레인 이중화에 대한 부담 존재
+2. **서비스별 리소스 최적화 기준 부족**
+   현재는 추정 기반 리소스(CPU/Memory) 설정으로 HPA 튜닝이 충분하지 않음
+   Prometheus + Grafana 데이터 기반으로 수치적 기준 설정 필요
+3. **스토리지 및 네트워크 관리 수작업**
+   S3 외 볼륨 사용 시 PVC → PV → StorageClass까지 직접 관리 필요
+   Ingress + LoadBalancer 구성도 별도 IP 관리와 외부 DNS 연동이 수동적임
+4. **클러스터 보안 체계의 확장성 한계**
+   TLS 인증, RBAC, NetworkPolicy는 적용되어 있으나, IAM, OIDC 기반의 세분화된 접근 제어 체계 도입이 어려움  
 <br>
-<br>
 
-## 향후 계획
-
-
+## **☁️ 향후 계획**
+1. **AWS EKS 기반 관리형 Kubernetes 전환 추진**
+   수동 구성/운영 부담 완화 및 고가용성 확보를 위해 EKS 전환 예정  
+   클러스터 제어 플레인, 자동 업그레이드, IAM 연동 등 관리 효율 개선 목표  
+2. **클러스터 운영 자동화 고도화**
+   ArgoCD, Helm 기반 GitOps 배포를 유지하되, Terraform으로 인프라 구성도 코드화 예정
+3. **서비스별 워크로드 분산 및 노드그룹 분리 도입**
+   AI/BE/FE 워크로드 성격에 따라 EKS Managed Node Group 분리 배치
+   GPU 워크로드의 경우 별도 EC2 노드그룹 구성 또는 EKS + Fargate 조합 고려
+4. **IAM 및 OIDC 기반 보안 정책 강화**
+   서비스 계정별 IAM Role Binding 적용 (IRSA)
+   OIDC 인증 기반 RBAC 확장으로 개발자/운영자/AI별 세분화된 권한 제어 계획
+3. **클러스터 운영 모니터링/로깅 통합 관리**
+   Grafana Cloud 연동 검토  
+   기존 Prometheus + Loki 로그 수집 체계와 병행 운영 → 점진적 전환
+   <br>
+   <br>
 -----
 
 Authored by yuna.lee · Reviewed & Discussed with jett.park
+
