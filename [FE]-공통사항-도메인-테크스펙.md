@@ -4,7 +4,7 @@
 
 - `공통 사항` : 로그인 페이지 제외, 모든 페이지 적용 사항
     - **사용 컴포넌트:** `Header` , `Navigation` , `LoginPrompModal` , `GroupSelector` 등
-    - **데이터 로딩 시점:** 로그인 정보가 없다면 `GET /login` 진행, 만약 실패하면 `GET /auth/refreshToken` 을 진행
+    - **데이터 로딩 시점:** 로그인 정보가 없다면 `GET /auth/login/kakao` 진행, 만약 실패하면 `GET /auth/token/refresh` 을 진행
     - **세부 동작:**
         - 로그인 정보 없이, 네비게이션 바 클릭 시 `LoginPrompModal` 표시
 - `/login` : 로그인 페이지
@@ -62,19 +62,57 @@
 
 - **Global State (Zustand Stores)**
     - `useUserStore` - 로그인 여부, accessToken
+        
+        ```tsx
+        interface useUserStore {
+        	isLogin: boolean
+        	accessToken: string
+        	setIsLogin: (isLogin: boolean) => void
+        	setAccessToken: (token: string) => void
+        	reset: () => void
+        }
+        ```
+        
+        - 소셜 로그인 진행 이후 API가 호출된 이후 즉시 저장된다.
     - `useGroupStore` - 현재 선택된 그룹 ID, 소속된 전체 그룹 목록
+        
+        ```tsx
+        interface useGroupStore {
+          id: Long
+        	groups: {
+        		id: Long
+        		name: string
+        	}[]
+        	setId: (id: Long) => void
+        	setGroups: (groups: {id: Long, name: string}[]}) => void
+        	reset: () => void
+        }
+        ```
+        
+        - 로그인이 진행되면, 이후 즉시 호출되어 캐싱되고, 저장된다.
+        - 선택한 그룹의 기본값은 1로 `전체`  에 해당한다.
+            - 이 그룹은 모든 사용자가 기본적으로 포함된 그룹이다.
     - `useNavigationStore` - 현재 선택한 탭
+        
+        ```tsx
+        interface useNavigaionStore {
+        	tab: enum(home, make, research, my)
+        	setTab: (tab: enum) => void
+        }
+        ```
+        
+        - 초기값은 `home` 이고, 탭에서 클릭에 따라 변경된다.
 - **Server Cache State (Tanstack Query)**
-    - 그룹 목록 조회 `GET /group` - staleTime 10분, cacheTime 30분
-    - 로그인 `GET /login` - staleTime 0분, refetchOnMount: true
-    - 알림 정보 `GET /notification` - staleTime 1분, refetchWindowFocus: true
+    - 그룹 목록 조회 `GET /groups/mine/names` - staleTime 15분, cacheTime 30분
+    - 로그인 `GET /login` - staleTime 0분, refetchOnMount: true, 15분마다 자동 재호출
+    - 알림 정보 `GET /notification` - staleTime 1분, refetchWindowFocus: true, 1분마다 재호출
 
 ### API 연동
 
 - **호출할 백엔드 API 목록: (백엔드 테크 스펙 참조)**
-    - `GET /login` : 로그인
-    - `GET /auth/refreshToken` : 리프레쉬 토큰으로 accessToken 재발급
-    - `GET /group` : 가입 된 그룹 조회
+    - `GET /auth/login/kakao` : 로그인
+    - `GET /auth/token/refresh` : 리프레쉬 토큰으로 accessToken 재발급
+    - `GET /groups/mine/names` : 가입 된 그룹 이름 조회
     - `GET /notification` : 알림 목록 조회
 - **API 호출 처리**
     - `axios` 사용
