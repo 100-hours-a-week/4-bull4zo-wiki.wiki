@@ -259,7 +259,7 @@
 
 ### 라우팅
 
-- Vite의 `vite-plugin-next-react-router` 를 통한 동적 라우팅
+- react의 react-router-dom 를 통한 라우팅
 - 로그인 정보가 없을 경우, 접근 불가
 - `/group/{groupID}`
     - `소유자` 의 경우 “그룹 삭제” 클릭 시 → `GroupDeleteModal` 표시
