@@ -121,5 +121,5 @@
 
 ### 라우팅
 
-- Vite의 `vite-plugin-next-react-router` 를 통한 동적 라우팅
+- react의 react-router-dom 를 통한 라우팅
 - 인가 정보 없이 `/home` 과 `/login` 을 제외한 페이지 접근 시 `LoginPrompModal` 표시
