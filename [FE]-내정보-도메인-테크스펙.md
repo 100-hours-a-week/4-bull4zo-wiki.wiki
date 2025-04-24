@@ -1,3 +1,22 @@
+# 배경
+
+## 프로젝트 목표
+
+사용자가 자신의 정보를 효율적으로 수정하고, 소속된 그룹을 직관적으로 관리할 수 있도록 하여 서비스에 대한 주도권과 개인화 경험을 강화하고, 그룹 기반 서비스 운영의 관리 효율성을 향상시킨다.
+
+---
+
+# 설계 및 기술 자료
+
+## 아키텍처 개요
+
+- **프레임워크/라이브러리:** React(v19) - SPA 최적화 및 추후 SSR 확장성 고려
+- **상태관리(State):** Zustand - Boilerplate가 적고 react v19에 맞추처서 SSR에 대한 확장성의 이점
+- **UI 컴포넌트:** Shadcn/ui - tailwindcss와의 높은 궁합 + 커스터마이징이 폭넓은 컴포넌트 개발
+- **스타일링:** Tailwindcss - 빠른 MVP 개발 + 가벼운 번들 사이즈 + 빠른 렌더링
+- **폼(Form) 관리:** React-Hook-From(Zod) - 폼 상태 관리 + 유효성 검증
+- **데이터 페칭:** Tanstack Query - 데이터 캐싱 + 세밀한 비동기 흐름 제어 가능
+
 ## 주요 페이지 / 컴포넌트 구조
 
 ### **페이지(Pages):**
@@ -5,7 +24,8 @@
 - `/my` : 내 정보 관리 페이지
     - **주요기능:** 내 정보 수정, 로그아웃, 회원 탈퇴, 그룹 관리
     - **사용 컴포넌트:**
-        - `UserInfo` , `GroupList` , `GroupCard` , `UserExitModal` , `GroupExitModal` , `GroupJoinModal`  등
+        - `UserInfo` , `GroupList` , `GroupCard` , `UserExitModal` , `GroupExitModal` , `GroupJoinModal`
+        - **부품 컴포넌트:** `Modal` , `Icon` , `Card` , `Button` , `Label` , `Toast` , `Input`
     - **데이터 로딩 시점:** 페이지 진입 시 `GET /user` , `GET /groups/mine` 을 병렬로 호출
     - **라우팅:**
         - `/my`  → 그룹 카드의 케밥 메뉴 클릭 이후 “그룹 관리” 클릭 시 권한이 “소유자 or 관리자”일 경우 → `/groups/{groupId}`  로 이동
@@ -33,6 +53,7 @@
         - `nickname` : 변경할 닉네임
     - **내부 상태 & 이벤트**
         - `React Hook Form` 과 `zod` 를 사용한 유효성 검사
+            - `nickname` : 최소2 ~ 최대10자의 문자열로 띄어쓰기는 불가능하다.
         - 기본 상태에서 “펜” 아이콘을 클릭 시 넥네임 수정이 가능하고 “체크” 아이콘을 클릭하면 `POST /user/nickname` 으로 수정이 완료된다.
         - 닉네임 입력조건에서 벗어나면 `helper text` 로 실패 문구를 알려준다.
         - “탈퇴” 버튼 클릭 시 `UserExitModal` 모달 표시
@@ -182,9 +203,26 @@
 
 ### 라우팅
 
-- react의 react-router-dom 를 통한 라우팅
+- react의 `react-router-dom` 를 통한 라우팅
 - 로그인 정보가 없을 경우, 접근 불가
 - `/my`
     - 회원 탈퇴 클릭 시 `UserExitModal` 모달 표시
     - 그룹 떠나기 클릭 시 `GroupExitModal` 모달 표시
     - 그룹 추가 클릭 시 `GroupJoinModal` 모달 표시
+
+### 폼 처리 및 유효성 검증
+
+- React Hook Form을 사용해 폼 상태 관리 및 유효성 검증 로직 구현
+    - `CommentInputForm` 에서 폼을 정의할 때 `useForm()`  훅을 최상단에서 정의하고, `zodResolver` 를 통해 Zod 스키마와 연결
+- 유효성 검증 로직
+    - 클라이언트
+        - React Hook Form의 `register` 에 `Zod` 의 스키마 검증 라이브러리를 연동해 `resolver` 형태로 적용한다.
+    - 서버
+        - 데이터가 유효하지 않을 경우 API 에러 400으로 반환
+        - 프론트엔드는 에러를 받아서 토스트메세지로 표시
+- 실시간 유효성 검증 및 제출 시 최종 검증
+    - 사용 시점: `onChange` , `onSubmit` 시점에 동작
+    - 오류 발생: 각 필드 하단에 표시
+- 필드별 유효성 제약 조건
+    - `UserInfo`
+        - `nickname` : 최소2 ~ 최대10자의 문자열로 띄어쓰기는 불가능하다.
