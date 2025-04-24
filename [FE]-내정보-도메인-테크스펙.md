@@ -182,7 +182,7 @@
 
 ### 라우팅
 
-- Vite의 `vite-plugin-next-react-router` 를 통한 동적 라우팅
+- react의 react-router-dom 를 통한 라우팅
 - 로그인 정보가 없을 경우, 접근 불가
 - `/my`
     - 회원 탈퇴 클릭 시 `UserExitModal` 모달 표시
