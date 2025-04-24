@@ -1,3 +1,22 @@
+# 배경
+
+## 프로젝트 목표
+
+사용자가 스와이프 인터랙션 기반의 직관적인 투표 참여를 통해 즐겁고 쉽게 의견을 표현할 수 있도록 하며, 그룹 기반 투표 시스템의 UX 경험을 향상시키고 프론트엔드의 성능 및 개발 생산성을 극대화한다.
+
+---
+
+# 설계 및 기술 자료
+
+## 아키텍처 개요
+
+- **프레임워크/라이브러리:** React(v19) - SPA 최적화 및 추후 SSR 확장성 고려
+- **상태관리(State):** Zustand - Boilerplate가 적고 react v19에 맞추처서 SSR에 대한 확장성의 이점
+- **UI 컴포넌트:** Shadcn/ui - tailwindcss와의 높은 궁합 + 커스터마이징이 폭넓은 컴포넌트 개발
+- **스타일링:** Tailwindcss - 빠른 MVP 개발 + 가벼운 번들 사이즈 + 빠른 렌더링
+- **폼(Form) 관리:** React-Hook-From(Zod) - 폼 상태 관리 + 유효성 검증
+- **데이터 페칭:** Tanstack Query - 데이터 캐싱 + 세밀한 비동기 흐름 제어 가능
+
 ## 주요 페이지 / 컴포넌트 구조
 
 ### **페이지(Pages):**
@@ -5,7 +24,8 @@
 - `/vote` : 투표 페이지
     - **주요기능:** 스와이핑 투표, 그룹 선택
     - **사용 컴포넌트:**
-        - `VoteCard` , `DateLabel` , `GroupSelector` , `LoadingCard` , `NoVoteAvailableModal` , `VoteEndModal` , `LoginReqiredModal` , `Tutorial` 등
+        - `VoteCard` , `DateLabel` , `GroupSelector` , `LoadingCard` , `NoVoteAvailableModal` , `VoteEndModal` , `LoginReqiredModal` , `Tutorial` , `TimeLabel`
+        - **부품 컴포넌트:** `Card` , `Label` , `Modal` , `Toast`
     - **데이터 로딩 시점:** 페이지 진입 시  `GET /groups/mine/names` → `GET /votes` , `GET /notification` 을 병렬 호출
     - **라우팅:**
         - `/vote`  → (로그인 모달 “확인” 클릭 시) → `/login`
@@ -15,7 +35,8 @@
 - `/vote/create` : 투표 등록 페이지
     - **주요기능:** 투표 등록
     - **사용 컴포넌트:**
-        - `GroupSelector` , `VoteCreateForm` , `VoteInput` , `VoteImageButton` , `HelperText` , `SumbitButton` , `Canlendar` , `VoteCard` 등
+        - `GroupSelector` , `VoteCreateForm` , `VoteInput` , `VoteImageButton` , `HelperText` , `SumbitButton` , `Canlendar` , `VoteCard`
+        - **부품 컴포넌트:** `Card` , `Button` , `Input` , `Label`
     - **데이터 로딩 시점:** 페이지 진입 시 `GET /groups/mine/names` 을 호출
     - **라우팅:**
         - `/votes/create` → (”등록”버튼 클릭 시) → `VoteCard` 미리보기 모달로 표시 → (”등록” 버튼 클릭 시) → `vote/research` 로 이동
@@ -160,6 +181,10 @@
     - **내부 상태 & 이벤트**
         - `React Hook Form` 사용
         - “등록” 버튼 클릭시 모든 데이터의 유효성 검사 진행
+            - `content` 가 최소 2자 ~ 최대 255자 이하의 문자열이어야 한다.
+            - `imageUrl` 이 문자열 형식이어야 한다.
+            - `closedAt` 이 현재 시간 기준으로 최소 1시간 이후의 시간이어야 한다.
+            - 통과 후 `reset()` 진행
         - “등록” 버튼 클릭 시 투표 확인 모달이 나타나고, 한 번더 “등록” 클릭 시 최종적으로 생성 진행
             - `GET /image/presigned-url` 로 이미지 url을 받아서 `POST /votes` 요청 진행
     - **사용 예시**
@@ -222,7 +247,7 @@
         ```
         
         - useTutorial이 null 이면 첫 방문자로 가정하고 튜툐리얼 노출
-        - tutorialSkip이 true면 기간동안 튜토리얼 노출 스킵
+        - tutorialSkip이 true면 7일 동안 튜토리얼 노출 스킵
 - **Local State**
     - 현재 투표 인덱스 (currentIndex)
     - 스와이프 방향 판단 상태 (swipeDirection)
@@ -247,7 +272,7 @@
 
 ### 라우팅
 
-- react의 react-router-dom 를 통한 라우팅
+- react의 `react-router-dom` 를 통한 라우팅
 - `/vote` 접근 시
     - 로그인 X → 3회 스와이핑 → `LoginRequiredModal`
     - 로그인 O → 선택한 그룹에 맞게 스와이핑
@@ -255,3 +280,22 @@
     - 5개 참여 시 배치처리로 한번에 `POST /votes/participate` 호출
     - 5개 이전에 페이지 이동 시 참여한 개수 만큼 `POST /votes/participate` 호출
     - 참여할 투표가 없을 경우 `NoVoteAvailableModal` 모달 표시
+
+### 폼 처리 및 유효성 검증
+
+- React Hook Form을 사용해 폼 상태 관리 및 유효성 검증 로직 구현
+    - `VoteCreateForm` 에서 폼을 정의할 때 `useForm()`  훅을 최상단에서 정의하고, `zodResolver` 를 통해 Zod 스키마와 연결
+- 유효성 검증 로직
+    - 클라이언트
+        - React Hook Form의 `register` 에 `Zod` 의 스키마 검증 라이브러리를 연동해 `resolver` 형태로 적용한다.
+    - 서버
+        - 데이터가 유효하지 않을 경우 API 에러 400으로 반환
+        - 프론트엔드는 에러를 받아서 토스트메세지로 표시
+- 실시간 유효성 검증 및 제출 시 최종 검증
+    - 사용 시점: `onChange` , `onSubmit` 시점에 동작
+    - 오류 발생: 각 필드 하단에 표시
+- 필드별 유효성 제약 조건
+    - `VoteCreateForm`
+        - `content` : 최소 2자 ~ 최대 255자 이하의 문자열이어야 한다.
+        - `imageUrl` : 문자열 형식이어야 한다.
+        - `closedAt` : 현재 시간 기준으로 최소 1시간 이후의 시간이어야 한다.
