@@ -247,7 +247,7 @@
 
 ### 라우팅
 
-- Vite의 `vite-plugin-next-react-router` 를 통한 동적 라우팅
+- react의 react-router-dom 를 통한 라우팅
 - `/vote` 접근 시
     - 로그인 X → 3회 스와이핑 → `LoginRequiredModal`
     - 로그인 O → 선택한 그룹에 맞게 스와이핑
