@@ -1,3 +1,22 @@
+# 배경
+
+## 프로젝트 목표
+
+사용자가 서비스 전반의 활동 내역(댓글, 투표 등)을 실시간으로 확인하고 직관적인 방식으로 소통 흐름을 인지할 수 있도록 하여, 서비스 이용의 연속성과 참여 유도 효과를 강화한다.
+
+---
+
+# 설계 및 기술 자료
+
+## 아키텍처 개요
+
+- **프레임워크/라이브러리:** React(v19) - SPA 최적화 및 추후 SSR 확장성 고려
+- **상태관리(State):** Zustand - Boilerplate가 적고 react v19에 맞추처서 SSR에 대한 확장성의 이점
+- **UI 컴포넌트:** Shadcn/ui - tailwindcss와의 높은 궁합 + 커스터마이징이 폭넓은 컴포넌트 개발
+- **스타일링:** Tailwindcss - 빠른 MVP 개발 + 가벼운 번들 사이즈 + 빠른 렌더링
+- **폼(Form) 관리:** React-Hook-From(Zod) - 폼 상태 관리 + 유효성 검증
+- **데이터 페칭:** Tanstack Query - 데이터 캐싱 + 세밀한 비동기 흐름 제어 가능
+
 ## 주요 페이지 / 컴포넌트 구조
 
 ### **페이지(Pages):**
@@ -5,7 +24,8 @@
 - `/notification` : 알림 페이지
     - **주요기능:** 알림 확인
     - **사용 컴포넌트:**
-        - `NotificationList` , `NotificationItem`  등
+        - `NotificationList` , `NotificationItem` , `TimeLabel`
+        - **부품 컴포넌트:** `Item` , `Label`
     - **데이터 로딩 시점:** 페이지 진입 시 `GET /notifications`  호출
     - **라우팅:**
         - `/notification` → 알림 아이템 클릭 시 → `PATCH  /notifications/{notificationId}/read` 호출  → 알림의 url로 이동
@@ -126,6 +146,6 @@
 
 ### 라우팅
 
-- react의 react-router-dom 를 통한 라우팅
+- react의 `react-router-dom` 를 통한 라우팅
 - 로그인 정보가 없을 경우, 접근 불가
 - 알림 클릭 시 관련 자원의 url로 이동
