@@ -1,5 +1,24 @@
 # 3. 투표 결과 도메인 테크스펙
 
+# 배경
+
+## 프로젝트 목표
+
+사용자가 본인이 참여하거나 생성한 투표의 결과를 쉽게 확인하고, 다른 사람들의 선택과 의견을 시각적으로 비교할 수 있는 경험을 제공하여, 투표 후 피드백 루프를 완성하고 서비스의 재참여율과 몰입도를 높인다.
+
+---
+
+# 설계 및 기술 자료
+
+## 아키텍처 개요
+
+- **프레임워크/라이브러리:** React(v19) - SPA 최적화 및 추후 SSR 확장성 고려
+- **상태관리(State):** Zustand - Boilerplate가 적고 react v19에 맞추처서 SSR에 대한 확장성의 이점
+- **UI 컴포넌트:** Shadcn/ui - tailwindcss와의 높은 궁합 + 커스터마이징이 폭넓은 컴포넌트 개발
+- **스타일링:** Tailwindcss - 빠른 MVP 개발 + 가벼운 번들 사이즈 + 빠른 렌더링
+- **폼(Form) 관리:** React-Hook-From(Zod) - 폼 상태 관리 + 유효성 검증
+- **데이터 페칭:** Tanstack Query - 데이터 캐싱 + 세밀한 비동기 흐름 제어 가능
+
 ## 주요 페이지 / 컴포넌트 구조
 
 ### **페이지(Pages):**
@@ -7,7 +26,8 @@
 - `/research` : 투표 결과 페이지
     - **주요기능:** 그룹별 인기 TOP3 투표 조회, 참여한 투표, 생성한 투표
     - **사용 컴포넌트:**
-        - `VoteResearchList` , `VoteResearchCard` , `VoteReCreateModal` 등
+        - `VoteResearchList` , `VoteResearchCard` , `VoteReCreateModal` , `TimeLabel`
+        - **부품 컴포넌트:** `Modal` , `Label` , `Card`
     - **데이터 로딩 시점:** 페이지 진입 시 `GET /votes/top` , `GET /votes/participated` , `GET /votes/mine` 병렬 호출
     - **라우팅:**
         - `/research` → 카드 아이템 클릭 → `/research/{id}` 로 이동
@@ -15,11 +35,12 @@
         - TOP3 호출 데이터가 없다면 “조용한 하루였어요!” 한 개의 카드로 대체해서 표시
         - 만든 투표에서 생성 “실패” 한 투표의 경우 클릭 시 `VoteReCreateModal` 모달 표시
             - “확인” 클릭 시 `/vote/make` 로 기존 데이터와 함께 이동
-            - “삭제” 클릭 시 실패 데이터 삭제a
+            - “삭제” 클릭 시 실패 데이터 삭제
 - `/research/{id}` : 투표 상세 조회 페이지
     - **주요기능:** 투표 결과 상세 조회, 댓글 기능
     - **사용 컴포넌트:**
-        - `VoteResultInfo` , `VoteHideModal` , `VoteDeclarationModal` , `CommentList` , `CommentItem` , `CommentInputForm` , `ReportModal` 등
+        - `VoteResultInfo` , `VoteHideModal` , `VoteDeclarationModal` , `CommentList` , `CommentItem` , `CommentInputForm` , `ReportModal` , `DropDownModal`
+        - 부품 컴포넌트: `Modal` , `Item` , `Toast` , `Icon` , `Button`, `Label`
     - **데이터 로딩 시점:**
         - 투표 종료 이후 → `GET /votes/{votedId}/result` , `GET /votes/{voteId}/comments` 로 상세 결과와 댓글 데이터 호출
         - 투표 종료 이전 → `GET /votes/{voteId}` 호출
@@ -364,6 +385,8 @@
     - **내부 상태 & 이벤트**
         - `React Hook Form` 사용
         - “전송” 버튼 클릭 or “Enter” 키 입력 시 데이터 유효성 검사 진행
+            - `conten` : 최소 2자 ~ 최대 255자 이내의 문자열
+            - `isAnonymous` : 기본은 false
             - 통과 후 데이터 `reset` 진행
         - 통과 후 댓글 생성 `GET /votes/{voteId}/comments`
         - 기본적으로 생성은 익명으로 진행
@@ -453,7 +476,7 @@
 
 ### 라우팅
 
-- react의 react-router-dom 를 통한 라우팅
+- react의 `react-router-dom` 를 통한 라우팅
 - 로그인 정보가 없을 경우, 접근 불가
 - `/research`
     - 투표 등록에 실패한 카드 클릭시 `VoteReCreateModal` 모달 표시
@@ -461,3 +484,21 @@
     - 참가자가 댓글 “신고” 클릭 시 `ReportModal` 모달 표시
     - 관리자가 댓글 “숨기기” 클릭 시 `VoteHideModal` 모달 표시
     - 생성자가 댓글 “삭제” 클릭 시 `VoteDeclarationModal` 모달 표시
+
+### 폼 처리 및 유효성 검증
+
+- React Hook Form을 사용해 폼 상태 관리 및 유효성 검증 로직 구현
+    - `CommentInputForm` 에서 폼을 정의할 때 `useForm()`  훅을 최상단에서 정의하고, `zodResolver` 를 통해 Zod 스키마와 연결
+- 유효성 검증 로직
+    - 클라이언트
+        - React Hook Form의 `register` 에 `Zod` 의 스키마 검증 라이브러리를 연동해 `resolver` 형태로 적용한다.
+    - 서버
+        - 데이터가 유효하지 않을 경우 API 에러 400으로 반환
+        - 프론트엔드는 에러를 받아서 토스트메세지로 표시
+- 실시간 유효성 검증 및 제출 시 최종 검증
+    - 사용 시점: `onChange` , `onSubmit` 시점에 동작
+    - 오류 발생: 각 필드 하단에 표시
+- 필드별 유효성 제약 조건
+    - `CommentInputForm`
+        - `conten` : 최소 2자 ~ 최대 255자 이내의 문자열
+        - `isAnonymous` : 기본은 false
