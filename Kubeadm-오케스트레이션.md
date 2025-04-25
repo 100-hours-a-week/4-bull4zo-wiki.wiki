@@ -68,9 +68,11 @@ MOA 프로젝트의 인프라는 Kubernetes 기반으로 전환됨에 따라, �
 따라서 각 설계 내용을 도식화 및 표 형태로 정리해 Kubeadm 클러스터 구성의 흐름과 컴포넌트 간 관계를 한 눈에 파악할 수 있도록 전체 흐름을 조망하고자 한다.   
 
 ### 클러스터 아키텍처 설계
-(노드별 서비스 할당을 포함한 마스터-워커 구조의 다이어그램 추가 예정)  
 
- • 구성 요소: Master Node 1대, Worker Node 2~3대  
+![image](https://github.com/user-attachments/assets/8976e4c2-8679-4f30-ade6-9ca4aefc1dd9)  
+
+
+ • 구성 요소: Master Node 1대, Worker Node 2대  
  • 역할 분리: 프론트/백엔드용 워커 노드, AI 전용 노드 (taint + toleration 적용)  
  • CNI 선택: Calico 사용 – 네트워크 정책 설정 가능성 고려  
  • Pod CIDR 설정: --pod-network-cidr=192.168.0.0/16  
