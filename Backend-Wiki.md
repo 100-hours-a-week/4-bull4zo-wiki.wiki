@@ -43,13 +43,37 @@
 ### [🔗 테이블 정의서 WIKI](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/%ED%85%8C%EC%9D%B4%EB%B8%94-%EC%A0%95%EC%9D%98%EC%84%9C) <br/>
 ### [🔗 테이블 정의서 Notion (최신 버전 확인 및 댓글 작성 가능)](https://persistent-satellite-591.notion.site/1d7f8dcb0cd380f3942bfefb717a822a?pvs=4) <br/>
 ![4-bull4zo-erd (2)](https://github.com/user-attachments/assets/f9f62152-6378-42e7-93c1-0df5444dd1e4)
-
+<br />
 
 ### 2단계: API 설계
 
 ### [🔗 API 명세서 Sheet](https://docs.google.com/spreadsheets/d/15ROKbhoIKM1H84EnZq8NuTwc0yfyw1aiWZCYzmywrUs/edit?gid=1878554884#gid=1878554884)
 ### [🔗 API 명세서 Notion (최신 버전 확인 및 댓글 작성 가능)](https://persistent-satellite-591.notion.site/API-1d7f8dcb0cd380ba9938fd84719ba2a2?pvs=4)
 
+<br />
+
+### 3단계: 기술 검토 및 선정
+
+> 프로젝트 요구사항과 기술적 판단을 기반으로 필요한 기술을 선정하고 이유를 정리한 문서입니다.
+
+### [🔗 기술 검토 문서 WIKI](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/BE-%EA%B8%B0%EC%88%A0-%EA%B2%80%ED%86%A0-%EB%B0%8F-%EC%84%A0%EC%A0%95)
+### [🔗 기술 검토 문서 Notion](https://www.notion.so/3-BE-1e0f8dcb0cd3809e9a73f80d5b587b19?pvs=4)
+<br />
+
+### 4단계: 프로젝트 도메인 테크스펙 작성
+
+> 프로젝트의 도메인 단위를 파악 후, 도메인 별 테크스펙을 작성한 문서입니다. <br/>
+> 사전에 정의한 ERD, API 설계를 기반으로 각 도메인에서 어떤 로직들이 수행되는지 작성합니다.
+
+### 🔗 도메인 테크스펙 문서 WIKI
+- [👤 유저 도메인](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/%5BBE%5D-%EC%9C%A0%EC%A0%80-%EB%8F%84%EB%A9%94%EC%9D%B8-%ED%85%8C%ED%81%AC%EC%8A%A4%ED%8E%99)
+- [📤 업로드 도메인](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/%5BBE%5D-%EC%97%85%EB%A1%9C%EB%93%9C-%EB%8F%84%EB%A9%94%EC%9D%B8-%ED%85%8C%ED%81%AC%EC%8A%A4%ED%8E%99)
+- [🔖 투표 도메인](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/%5BBE%5D-%ED%88%AC%ED%91%9C-%EB%8F%84%EB%A9%94%EC%9D%B8-%ED%85%8C%ED%81%AC%EC%8A%A4%ED%8E%99)
+- [👫 그룹 도메인](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/%5BBE%5D-%EA%B7%B8%EB%A3%B9-%EB%8F%84%EB%A9%94%EC%9D%B8-%ED%85%8C%ED%81%AC%EC%8A%A4%ED%8E%99)
+- [💬 댓글 도메인](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/%5BBE%5D-%EB%8C%93%EA%B8%80-%EB%8F%84%EB%A9%94%EC%9D%B8-%ED%85%8C%ED%81%AC%EC%8A%A4%ED%8E%99)
+- [🔔 알림 도메인](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/%5BBE%5D-%EC%95%8C%EB%A6%BC-%EB%8F%84%EB%A9%94%EC%9D%B8-%ED%85%8C%ED%81%AC%EC%8A%A4%ED%8E%99)
+
+### [🔗 도메인 테크스펙 문서 Notion](https://www.notion.so/4-BE-1e1f8dcb0cd380e4a92bcfd57b6f189b?pvs=4)
 <br />
 
 ## 컨벤션 룰
