@@ -1,12 +1,10 @@
-# 3. 투표 결과 도메인 테크스펙
-
 # 배경
 
 ## 프로젝트 목표
 
 사용자가 본인이 참여하거나 생성한 투표의 결과를 쉽게 확인하고, 다른 사람들의 선택과 의견을 시각적으로 비교할 수 있는 경험을 제공하여, 투표 후 피드백 루프를 완성하고 서비스의 재참여율과 몰입도를 높인다.
 
----
+# **목표가 아닌 것 (Non-goals) (Optional)**
 
 # 설계 및 기술 자료
 
@@ -502,3 +500,9 @@
     - `CommentInputForm`
         - `conten` : 최소 2자 ~ 최대 255자 이내의 문자열
         - `isAnonymous` : 기본은 false
+
+# **이외 고려사항들 (Other Considerations) (Optional)**
+
+# **함께 논의하고 싶은 내용 (Open Questions) (Optional)**
+
+# **용어 정의 (Glossary) (Optional)**
