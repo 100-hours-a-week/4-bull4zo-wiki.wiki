@@ -23,7 +23,7 @@
 <h2>📓 D O C S</h2>
 <ul>
   <li><a href="https://docs.google.com/spreadsheets/u/1/d/15ROKbhoIKM1H84EnZq8NuTwc0yfyw1aiWZCYzmywrUs/edit?usp=sharing">API Specification</a></li>
-  <li><a href="https://app.diagrams.net/#G1_ShA7ZD2W9PVB5Ufzrb0RiqsFiKmOTEq%23%7B%22pageId%22%3A%22l4m6HhqSB6jjyAyGtgIZ%22%7D">ERD</a></li>
+  <li><a href="https://www.erdcloud.com/d/EHJzNzhpdWEMqAcsT">ERD</a></li>
   <li><a href="https://docs.google.com/spreadsheets/d/17tM2YP4uHSBtiOLLlOe_r49WMRRZXmgkIRGUMdBUNEs/edit?usp=sharing">TC, TS</a></li>
 </ul>
 <ul>
