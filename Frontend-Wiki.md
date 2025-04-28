@@ -38,6 +38,7 @@
 ### 1. [기술 스택 선정](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/%5BFE%5D-%EA%B8%B0%EC%88%A0%EC%8A%A4%ED%83%9D-%EC%84%A0%EC%A0%95-%E2%80%90-%EC%84%A4%EA%B3%84%EB%AC%B8%EC%84%9C)
 ### 2. [유저플로우](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/%5BFE%5D-%EC%82%AC%EC%9A%A9%EC%9E%90-%ED%94%8C%EB%A1%9C%EC%9A%B0-%E2%80%90-%EC%84%A4%EA%B3%84%EB%AC%B8%EC%84%9C)
 ### 3. [프로젝트 도메인 테크스펙](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/%5BFE%5D-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EB%8F%84%EB%A9%94%EC%9D%B8-%ED%85%8C%ED%81%AC%EC%8A%A4%ED%8E%99-%EC%9E%91%EC%84%B1)
+### 4. [프론트엔드 개발 표준 및 구조 설계](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/%5BFE%5D-%ED%94%84%EB%A1%A0%ED%8A%B8%EC%97%94%EB%93%9C-%EA%B0%9C%EB%B0%9C-%ED%91%9C%EC%A4%80-%EB%B0%8F-%EA%B5%AC%EC%A1%B0-%EC%84%A4%EA%B3%84)
 
 <br />
 
@@ -45,76 +46,98 @@
 ### 코드 컨벤션 (Prettier & ESLint)
 **네이밍 규칙**
 | 항목 | 케이스 규칙 |
-|-----|----------|
+| --- | --- |
 | 폴더명, 파일명, 변수 및 함수명, 서버 응답 데이터 | camelCase |
 | 컴포넌트명 | PascalCase |
+| 상수 | UPPER_SNAKE_CASE |
 
 **Prettier**
 | 옵션 | 값 | 설명 |
-|-----|---|-----|
-| trailingComma | 'none'  | 마지막 `,` 제거 |
-| tabWidth | 2 | 탭 사이즈는 2 |
-| semi | false | 세미콜론 `;` 없이 |
-| singleQuote | ture | `""` 없이 `''` 사용 |
-| bracketSpacing | true | `{}` 내부 공백 사용  |
-| jsxBracketSameLine | false | `</>` 줄바꿈 |
-| printWidth |  |  |
+| --- | --- | --- |
+| trailingComma | ‘all’ | 모두 `,` 포함 |
+| tabWidth | 2  | 탭 사이즈는 2 |
+| semi | false | 세미콜론은 제거 |
+| singleQuote | true | `""` 업이 `''`  사용 |
+| bracketSpacing | true | `{}` 내부 공백 사용 |
+| jsxBracketSameLine | false | `</>` 는 줄바꿈 |
+| printWidth | 100 | 한줄에 최대 100자 |
 
 **ESLint**
 | 항목 | 설정 내용 |
-|-----|--------|
-| 기본 설정 |  |
-| TypeScript 설정 |  |
-| 글로벌 환경 |  |
-| 무시 폴더 |  |
-| 플러그인 |  |
-| 커스텀 룰 |  |
+| --- | --- |
+| 기본 설정 | `eslint:recommended` , `plugin:react/recommended` ,  `plugin:@typescript-eslint/recommended` , `plugin:prettier/recommended`, `prettier`  |
+| 글로벌 환경 | `borwser` , `node` |
+| 무시 폴더 | `node_modules/*` , `dist/` , `.vte/`  |
+| 주요 플러그인 | `@typescript-eslint`, `prettier`  |
+| 파일 대상 | `**/*.{js, jsx, ts, tsx}` |
+| 주요 커스텀 룰 | 상세 페이지 참고 |
+
+[프론트엔드 개발 표준 및 구조 설계](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/%5BFE%5D-%ED%94%84%EB%A1%A0%ED%8A%B8%EC%97%94%EB%93%9C-%EA%B0%9C%EB%B0%9C-%ED%91%9C%EC%A4%80-%EB%B0%8F-%EA%B5%AC%EC%A1%B0-%EC%84%A4%EA%B3%84)
 
 ### 깃 브랜치 전략
 **기본 브랜치**
 | 브랜치 | 설명 |
-|------|-----|
+| --- | --- |
 | main | 최종 배포 product 브랜치 |
 | dev | 기능 병합 및 테스트 브랜치 |
 
 **작업 브랜치 네이밍 규칙**
-| 브랜치 타입 | 네이밍 패턴 |
-|----------|----------|
-| 기능 추가 | feature/#이슈번호 |
-| 버그 수정 | bug/#이슈번호 |
-| 리팩토링 | refactor/#이슈번호 |
+| 브랜치 타입  | 네이밍 패턴 | 설명 |
+| --- | --- | --- |
+| 기능 추가 | feature/#이슈번호 | 기능 추가 및 개발 |
+| 리펙토링 | refactor/#이슈번호 | 코드 개선 및 단순 수정 |
+| 버그 수정 | bugfix/#이슈번호 | develop 환경에서 발견된 버그 & 상대적으로 중요도가 낮은 버그. 수정 후 , `dev` 로 merge된다. |
+| prd 버그 수정 | hotfix/#이슈번호 | product에서 발견된 심각한 버그, 수정 즉시, `main` 으로 merge되어 재배포를 진행한다. |
+
 
 ### 커밋 메세지
-커밋 유형 | 설명
--- | --
-feat | 새로운 기능 추가
-fix | 버그 수정
-style | 코드 포맷팅, 세미콜론, 공백 등 비즈니스 로직 변화 없는 스타일 수정
-refactor | 리팩토링 (기능 변화 없이 코드 구조 개선)
-test | 테스트 코드 추가 또는 수정 (Jest, RTL 등)
-chore | 설정 파일 변경, 빌드 설정, 패키지 업데이트 등
-docs | README, 주석 등 문서 작성 및 수정
-remove | 불필요한 파일/코드 삭제
-rename | 파일 또는 변수명 변경 (로직 변경 없음)
+| 커밋 유형 | 설명 |
+| --- | --- |
+| feat | 새로운 기능 추가 |
+| fix | 기능의 변경 및 버그 수정 |
+| stlye | 기능에 영향이 없는 스타일 변화 |
+| refactor | 기능의 변화 없이 코드 구조 개선 |
+| test | 테스트 코드 추가 및 수정 |
+| chore | 설정 파일 변경, 빌드 설정, 패키지 업데이트 등 |
+| docs | README, 주석 등 문서 작성 |
+| remove | 불필요한 파일, 코드 삭제 |
+| rename | 파일 또는 변수명 변경 |
 
 
 ### PR 컨벤션
-예시: Feature - 메인 페이지 UI 구현
-| 태그 | 의미 | 설명 |
-| --- | --- | --- |
-| 코드 구조 개선 | |  |
-| 성능 개선 | |  |
-| 코드/파일 제거 | |  |
-| 버그 수정 | |  |
-| 긴급 수정 | |  |
-| 기능 추가 | |  |
-| UI/스타일 수정 | |  |
-| 변경 사항 되돌리기 | |  |
-| 브랜치 병합 | |  |
-| 주석 추가/수정 | |  |
-| DB 관련 변경 | |  |
 
-<br />
+| 항목 | 규칙 |
+| --- | --- |
+| PR 제목 | [커밋 유형] 간단한 요약 <br/> ex) `[feat] 카드 컴포넌트 개발`  |
+| 브랜치 규칙 | `dev` <br/> - hotfix를 제외한 모든 브랜치는 `dev` 로 병합되어 테스트된 후, `main` 으로 이동해야한다. <br/> `main` <br/> 심각한 오류 혹은 수정 사항이 있는 경우에만 `hotfix` 를 만들어 수정 후 병합한다. |
+| Reviewer | 피드백을 요청할 1인 선정 <br/> ex) `kevin`  |
+
+### PR 템플릿
+
+```tsx
+## 🔥 작업 개요
+- 어떤 작업을 했는지 요약
+
+## 🛠️ 작업 상세
+- 주요 작업 내용 목록
+
+## 🧪 테스트
+- [ ] 직접 테스트 완료
+- [ ] UI 확인 완료
+- [ ] 에러 로그 확인 완료
+
+## 📌 관련 이슈
+- #이슈번호
+
+## 💬 기타 논의 사항
+- 없음
+
+### ✅ 셀프 체크리스트
+- [ ] PR 제목은 형식에 맞게 작성했나요?
+- [ ] 이슈는 close 됬나요?
+- [ ] Reviewers, Label을 등록 했나요?
+- [ ] 불필요한 코드는 제거 했나요?
+```
 
 ## 트러블 슈팅
 - [1. 트러블 슈팅 제목](링크)
@@ -123,11 +146,17 @@ rename | 파일 또는 변수명 변경 (로직 변경 없음)
 
 ## 사용 라이브러리
 
-| 라이브러리 | 역할 / 설명 |
-|------------|------------------|
-| 예시 라이브러리명 | 설명 작성 |
-|  |  |
-|  |  |
+| **항목** | **기술** |
+| --- | --- |
+| 언어 | Typescript (v5.4.5) |
+| 프레임워크 | Reacct (v19.0.0) |
+| 상태관리 | Zustand (v5.0.3) |
+| 폼 관리 | React Hook Form & Zod |
+| 데이터 패칭 | Tanstack Query (v5.74.3) |
+| 스타일링 | TailwindCSS (v4.1.4) |
+| UI 컴포넌트 | Shadcn/ui |
+| 빌드  | Vite (v6.3.2) |
+| 패키지 관리  | pnpm (v10.8.1) |
 
 <br />
 
@@ -160,5 +189,5 @@ rename | 파일 또는 변수명 변경 (로직 변경 없음)
 <br />
 
 ```
-🔗 이 문서는 2025년 4월 22일 기준으로 마지막 수정되었습니다.
+🔗 이 문서는 2025년 4월 28일 기준으로 마지막 수정되었습니다.
 ```
