@@ -80,6 +80,7 @@ MOA 프로젝트는 사용자 수 증가와 함께 그룹 생성, AI 리포트 �
 - Helm Chart를 활용한 버전 관리형 배포 템플릿 구축
 
 #### CI/CD 및 운영 자동화 체계 고도화
+![image](https://github.com/user-attachments/assets/5c8a0596-dccd-4617-b1b9-3f37e5b01b69)  
 
 - GitHub Actions + ArgoCD 연동을 통한 GitOps 기반 지속적 배포(Continuous Deployment) 체계 수립
 - CloudWatch 및 Prometheus + Grafana 기반 모니터링, Fluent Bit 기반 로깅 자동화
