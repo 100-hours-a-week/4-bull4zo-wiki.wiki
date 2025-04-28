@@ -4,7 +4,7 @@
 
 사용자가 소속된 그룹을 직관적으로 생성, 수정, 삭제 및 구성원 관리할 수 있도록 하여, 그룹 기반 기능의 운영 효율성을 높이고 서비스 전반의 조직 관리 체계를 강화한다.
 
----
+# **목표가 아닌 것 (Non-goals) (Optional)**
 
 # 설계 및 기술 자료
 
@@ -324,3 +324,9 @@
         - `groupName` : 최소 2자 ~ 최대 12자의 문자열 형식으로 띄어쓰기 불가능
         - `description` : 최소 2자 ~ 최대 50자의 문자열 형식
         - `imageUrl` : 문자열 형식
+
+# **이외 고려사항들 (Other Considerations) (Optional)**
+
+# **함께 논의하고 싶은 내용 (Open Questions) (Optional)**
+
+# **용어 정의 (Glossary) (Optional)**
