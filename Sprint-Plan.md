@@ -131,12 +131,16 @@
 3 | 2 | 로그인 기능 개발 | 3 | BE (jenny) | 필수 기능
 3 | 2 | 그룹 기능 개발 | 3 | BE (jenny) | 필수 기능
 3 | 3 | 1차 배포 환경 구축 및 연동 테스트 | 2 | BE (jenny) |  
-3 | 1 | 서비스 V1 배포용 아키텍처 구현 | 3 | Cloud(yuna) | 단일 인스턴스로 구성
-3 | 6 | GCP 내 도커 기반 배포 환경 준비 | 2 | Cloud(jett) | Daniel과 논의 후 구성
-3 | 2 | DB 환경 세팅 | 2 | Cloud(yuna, jett)BE(jenny) |  
-3 | 3 | 도메인 연결 및 기본 보안 설정 | 2 | Cloud(yuna, jett) |  
-3 | 5 | 클라우드 V1 배포 과정 문서화 | 1 | Cloud(jett) |  
-3 | 4 | 기본 애플리케이션 모니터링 환경 구성 | 2 | Cloud(jett, yuna) | GCP Monitoring 활용
+3 | 1 | DB 명세 논의 및 확정 | 3 | Cloud(yuna, jett), BE(jenny) |  
+3 | 2 | 도메인 연결 및 기본 보안 설정 | 1 | Cloud(jett) |  
+3 | 3 | GCP 배포 환경 세팅 | 2 | Cloud(jett) |  
+3 | 3 | 서비스 V1 배포용 아키텍처 구현 | 1 | Cloud(jett) | GPU 포함 아키텍처 확정
+3 | 3 | 기본 애플리케이션 모니터링 환경 구성 | 1 | Cloud(jett) |  
+3 | 3 | GCP 내 도커 기반 배포 환경 준비 | 1 | Cloud(yuna) |  
+3 | 3 | CI/CD 파이프라인 구축 | 2 | Cloud(yuna) |  
+3 | 3 | 서비스 V1 최종 배포 | 2 | Cloud(jett, yuna) |  
+3 | 4 | 배포 후 트러블 슈팅 및 안정화 | 1 | Cloud(jett, yuna) |  
+3 | 5 | 모니터링/시크릿 관리 툴 조사 및 결정 | 3 | Cloud(jett, yuna) | 
 3 | 1 | RAG기반 LLM 개발 (투표 주제 검열 기능) | 4 | AI (ethan, tei) | 핵심 기능 구현
 3 | 1 | Fast API Server 개발 | 2 | AI (ethan, tei) | 핵심 기능 구현
 3 | 2 | AI Server 로깅 기능 구현 | 1 | AI (ethan, tei) | 디버깅 관련 기능 구현
