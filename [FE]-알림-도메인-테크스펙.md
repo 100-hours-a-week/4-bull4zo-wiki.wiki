@@ -4,7 +4,7 @@
 
 사용자가 서비스 전반의 활동 내역(댓글, 투표 등)을 실시간으로 확인하고 직관적인 방식으로 소통 흐름을 인지할 수 있도록 하여, 서비스 이용의 연속성과 참여 유도 효과를 강화한다.
 
----
+# **목표가 아닌 것 (Non-goals) (Optional)**
 
 # 설계 및 기술 자료
 
@@ -149,3 +149,9 @@
 - react의 `react-router-dom` 를 통한 라우팅
 - 로그인 정보가 없을 경우, 접근 불가
 - 알림 클릭 시 관련 자원의 url로 이동
+
+# **이외 고려사항들 (Other Considerations) (Optional)**
+
+# **함께 논의하고 싶은 내용 (Open Questions) (Optional)**
+
+# **용어 정의 (Glossary) (Optional)**
