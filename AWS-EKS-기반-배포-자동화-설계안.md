@@ -80,7 +80,6 @@ MOA 프로젝트는 사용자 수 증가와 함께 그룹 생성, AI 리포트 �
 - Helm Chart를 활용한 버전 관리형 배포 템플릿 구축
 
 #### CI/CD 및 운영 자동화 체계 고도화
-![image](https://github.com/user-attachments/assets/5c8a0596-dccd-4617-b1b9-3f37e5b01b69)  
 
 - GitHub Actions + ArgoCD 연동을 통한 GitOps 기반 지속적 배포(Continuous Deployment) 체계 수립
 - CloudWatch 및 Prometheus + Grafana 기반 모니터링, Fluent Bit 기반 로깅 자동화
@@ -127,7 +126,7 @@ MOA 프로젝트의 인프라는 Kubernetes 기반으로 전환됨에 따라, �
 | 공통 설정         | RollingUpdate     | maxSurge, maxUnavailable 조정으로 무중단 배포 설계                 | -                            | -                            |
 
 ### CI/CD 및 운영 자동화  
-(플로우 차트 추가 예정)
+![image](https://github.com/user-attachments/assets/5c8a0596-dccd-4617-b1b9-3f37e5b01b69)    
 
 - **배포**:
   - GitHub Actions → ECR 빌드 및 이미지 Push
