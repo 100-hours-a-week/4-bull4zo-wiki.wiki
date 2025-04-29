@@ -141,6 +141,57 @@ MOA 프로젝트의 인프라는 Kubernetes 기반으로 전환됨에 따라, �
 - **버전 관리**:
   - Helm Chart를 통한 애플리케이션 템플릿화 및 버전별 관리
 
+<br> 
+
+### 배포 실패 감지 및 자동 롤백 트리거 체계
+
+**배포 실패 감지 기준**
+
+- Deployment 리소스에 `progressDeadlineSeconds`를 설정하여, 일정 시간 내 새 ReplicaSet이 Ready되지 않으면 **배포 실패**로 인식
+- Prometheus Exporter를 통해 `CrashLoopBackOff`, `ImagePullBackOff`, `Readiness Probe Failed` 등 Pod 상태를 수집
+- Grafana 대시보드 및 AlertManager를 통해 실시간 감시 및 알림 발송
+
+<br>
+
+**자동 롤백 트리거 구조**
+
+| 단계 | 내용 | 세부 설명 |
+|:---|:---|:---|
+| 1 | 배포 완료 후 상태 모니터링 시작 | `kubectl rollout status` 명령으로 Deployment 상태 체크 |
+| 2 | 실패 감지 | `progressDeadlineSeconds` 초과 또는 Crash 상태 감지 시 실패 처리 |
+| 3 | 자동 롤백 트리거 | 별도 자동화 스크립트(`rollback.sh`) 실행 → Helm/ArgoCD를 통한 롤백 명령 수행 |
+| 4 | 정상 여부 재확인 | 롤백 후 다시 상태 모니터링하여 정상 복구 확인 |
+
+<br>
+
+**자동화 스크립트 (rollback.sh)**
+
+```bash
+#!/bin/bash
+
+APP_NAME="$1"     # Helm Release명 또는 ArgoCD App명
+NAMESPACE="$2"    # 네임스페이스
+
+echo "[INFO] Checking rollout status for $APP_NAME in namespace $NAMESPACE..."
+
+kubectl rollout status deployment/$APP_NAME -n $NAMESPACE --timeout=120s
+
+if [ $? -ne 0 ]; then
+  echo "[ERROR] Deployment failed. Triggering rollback..."
+
+  # Helm 기반 롤백
+  helm rollback $APP_NAME 1 --namespace $NAMESPACE
+
+  # ArgoCD 기반 롤백 (옵션)
+  # argocd app rollback $APP_NAME 1
+
+  echo "[INFO] Rollback executed."
+else
+  echo "[INFO] Deployment succeeded. No rollback needed."
+fi
+```
+
+<br>
 
 ### 보안 및 접근 통제
 
