@@ -77,6 +77,16 @@ MOA 프로젝트의 인프라는 Kubernetes 기반으로 전환됨에 따라, �
  • CNI 선택: Calico 사용 – 네트워크 정책 설정 가능성 고려  
  • Pod CIDR 설정: --pod-network-cidr=192.168.0.0/16  
  • 컨트롤 플레인 구성: etcd, kube-apiserver, controller-manager, scheduler  
+ • Pod 간 통신: **Kubernetes Service (ClusterIP)** 기반으로 구성되어 있음.
+
+- 각 워크로드(BE, AI filtering, AI report)는 별도의 Kubernetes Service로 노출되어 있음
+- 내부 통신 시, Pod는 대상 서비스의 이름(DNS 이름)으로 접근
+  - (예시) `http://ai-filtering-service:8080`
+- Kubernetes CoreDNS가 서비스 이름을 ClusterIP로 변환하여 내부 통신을 지원
+- 서비스 디스커버리 및 라우팅은 kube-proxy를 통해 iptables 또는 IPVS 방식으로 처리  
+
+<br>  
+
 
 ### 서비스 배포 전략
 
