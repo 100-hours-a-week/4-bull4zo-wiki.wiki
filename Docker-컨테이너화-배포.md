@@ -160,6 +160,31 @@ EC2에서 MySQL은 컨테이너 외부에서 동작하며, `host.docker.internal
 
 ---
 
+## S3 React 정적 배포
+- React를 통해 빌드한 Frontend 애플리케이션을 버킷을 통해 정적 배포
+- 높은 가용성과 확장성의 제공, 기존 EC2 부하 감소
+
+### 설정 사항
+- S3 상에서 호스팅 활성화
+- 퍼블릭 접근 권한 설정 (CloudFront 사용 시 제한 설정 가능)
+- Github Actions 를 위한 버킷명, Credential 등록
+
+### 버킷 설정 (S3 Bucket Policy)
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "PublicReadGetObject",
+      "Effect": "Allow",
+      "Principal": "*",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::YOUR_BUCKET_NAME/*"
+    }
+  ]
+}
+```
+---
 ## GitHub Actions 배포 자동화
 
 ```yaml
@@ -260,11 +285,6 @@ jobs:
 ### 안정성
 - S3 기반 저장소로 높은 가용성과 내구성 보장
 - 동일 Region 상에서 사용시, 이미지 Pull 속도 향상
-
-## S3를 통한 React 정적 배포
-- S3를 통해 React 앱 배포
-- 프론트엔드로 인한 서버 부하 감소
-- 안정적인 배포 환경 구성 가능
 
 ### Github Actions 사용 예시
 ```yaml
