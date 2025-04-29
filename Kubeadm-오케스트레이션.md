@@ -401,6 +401,58 @@ kubectl logs <pod명> -n <namespace>
 ```
 상태가 CrashLoopBackOff, ImagePullBackOff, Readiness probe failed 등인 경우 사용
 <br>
+<br> 
+
+### CrashImage 발생 시 자동 롤백 전략 (Kubeadm 클러스터)
+
+CrashLoopBackOff, ImagePullBackOff 등 디플로이 실패 상황에서는 수동 롤백이 아니라,  
+**자동으로 복구 또는 롤백**이 진행될 수 있도록 시스템을 구성함.
+
+Kubeadm 기반 Kubernetes 클러스터에서는 ArgoCD의 **syncPolicy 자동화 기능**을 활용하여  
+GitOps 체계 내에서 배포 실패를 감지하고 복구한다.
+
+---
+
+**Kubernetes Deployment 실패 감지 설정** 
+
+Deployment 스펙에 `progressDeadlineSeconds`를 설정하여,  
+일정 시간 내에 Deployment가 Ready 상태가 되지 않으면 **자동으로 배포 실패**로 인식한다.
+
+```yaml
+spec:
+  progressDeadlineSeconds: 300  # (단위: 초) 5분 안에 Ready 안 되면 실패 처리
+```
+
+---
+
+**ArgoCD Application 자동 복구 설정**  
+
+ArgoCD Application 객체에 `syncPolicy`를 추가하여,  
+배포 실패 및 상태 불일치 발생 시 **자동으로 복구(Self-Heal)** 하도록 설정한다.
+
+```yaml
+spec:
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+```
+
+- `prune: true`: Git에서 삭제된 리소스는 클러스터에서도 자동 삭제
+- `selfHeal: true`: 클러스터 상태가 Git과 다를 경우 자동 복구 시도
+
+---
+
+**배포 실패 알림 설정**  
+
+Slack, Discord 등의 Webhook 연동을 통해,  
+ArgoCD Application Sync 실패나 Rollback 발생 시 알림을 받을 수 있다.
+
+- ArgoCD Notification Controller 설치
+- `on-sync-failed` 트리거로 Slack Webhook 호출 설정
+
+<br> 
+<br> 
 
 ## ☁️ 비용 산정 (2주 기준, AWS / Kubeadm 기반)
 
