@@ -373,11 +373,9 @@ jobs:
 
 ---
 
-## 5. 최적화 메모
+## 5. 최적화 방안 구상
 
-- **운영시간 12시간 제어 스크립트 필요**: VM 인스턴스를 매일 자동 Start/Stop 설정 (Cloud Scheduler + Cloud Functions 이용 가능)
-- **외부 IP 유지비용은 줄일 수 없음**: 단, 내부 통신으로 구조 변경하면 세이브 가능
-- **트래픽 비용은 변화 없음**: 사용량 기준 과금
+- **운영시간 12시간 제어 스크립트 필요**: VM 인스턴스를 매일 자동 Start/Stop 설정 (Cloud Scheduler + Cloud Functions 이용 가능) / Terraform 활용
 - **Cloud CDN 연계** 시 egress를 추가 최적화 가능
 
 ---
