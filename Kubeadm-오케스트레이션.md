@@ -402,6 +402,27 @@ kubectl logs <pod명> -n <namespace>
 상태가 CrashLoopBackOff, ImagePullBackOff, Readiness probe failed 등인 경우 사용
 <br>
 
+## ☁️ 비용 산정 (2주 기준, AWS / Kubeadm 기반)
+
+Kubeadm으로 구성한 Kubernetes 클러스터 환경을 기준으로, AI 워크로드에는 GPU 인스턴스를 포함하며  
+**2주간 사용 시** 예상 비용은 다음과 같음.
+
+### 2주간 예상 비용 (서울 리전, 2025년 4월 기준)
+
+| 항목 | 인스턴스 타입 / 리소스 | 수량 | 단가(월) | 2주 요금 |
+|:---|:---|:---:|---:|---:|
+| Master Node | t3.medium (2vCPU, 4GB) | 1 | $35 | **$17.50** |
+| Worker Node (BE) | t3.large (2vCPU, 8GB) | 1 | $70 | **$35.00** |
+| Worker Node (AI) | g4dn.xlarge (1x NVIDIA T4) | 1 | $300 | **$150.00** |
+| ALB (Application Load Balancer) | 기본 + 소량 트래픽 | 1 | $20 | **$10.00** |
+| RDS (DB) | db.t3.medium (Multi-AZ) | 1 | $120 | **$60.00** |
+| S3 (리포트 파일 저장) | 약 100GB 기준 | 1 | $2.5 | **$1.25** |
+| EBS (스토리지) | 약 100GB x 3대 | 3 | $10 | **$15.00** |
+
+<br> 
+<br> 
+
+
 ## **☁️ 제한 사항 및 개선점**
 1. **kubeadm 기반 수동 운영의 복잡도 존재**  
    초기 구성은 유연하지만, 클러스터 확장 및 버전 업그레이드 시 수작업이 필요함
