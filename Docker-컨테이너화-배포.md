@@ -272,8 +272,7 @@ jobs:
 ---
 # 컨테이너 이미지 관리 방안
 ## 이미지 태깅 전략
-< 논의중 >
-
+- latest 를 기본으로 이후 버저닝 예정
 ## 레지스트리 사용 방안
 ### AWS ECR (Elastic Container Registry)
 ### 보안
