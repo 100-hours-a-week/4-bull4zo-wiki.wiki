@@ -296,3 +296,94 @@ jobs:
     docker build -t ${{ secrets.ECR_URI }}/backend:latest .
     docker push ${{ secrets.ECR_URI }}/backend:latest
 ```
+---
+추가 사항 - GCP 배포 시 요금 예상 산정
+## 1. 아키텍처 구성
+
+| 구성 요소 | 설명 |
+|:---|:---|
+| GCP Cloud Run 서비스 | React 정적 파일 제공 (Nginx 서빙) |
+| GCP Compute Engine (VM) | Spring Boot 백엔드 서버 |
+| GCP Compute Engine (GPU VM) | AI 서버 (딥러닝 추론) |
+| (선택) Cloud CDN | 트래픽 최적화 |
+
+---
+
+## 2. 가정 조건
+
+- 하루 12시간만 VM 구동 (AI 서버 + 백엔드 서버)
+- 나머지 12시간은 서버 종료 (Stop 상태)
+- 한달 30일 기준
+- 트래픽량은 동일하게 가정 (단, 실사용시 트래픽도 줄어들 수 있음)
+
+---
+
+## 3. GCP 비용 세부 내역
+
+### 3.1 Cloud Run (React 프론트엔드)
+
+| 항목 | 예상 비용 (USD) | 비고 |
+|:---|---:|:---|
+| 요청 수 | 0 USD | 무료 200만건 이내 |
+| CPU+RAM 사용량 | 0~1 USD | 경량 |
+| 네트워크 egress (90GB) | 약 10.8 USD | |
+| **소계** | **약 11~12 USD/월** |
+
+> Cloud Run은 서버리스이므로 상시가동/부분가동 상관없이 요금 거의 변동 없음.
+
+---
+
+### 3.2 Compute Engine (Spring Boot 백엔드)
+
+| 항목 | 정상가동 (24시간) | 12시간 가동시 (50%) |
+|:---|---:|---:|
+| VM 인스턴스 사용료 (e2-medium) | 26 USD | **13 USD** |
+| 영구 디스크 50GB | 2 USD | **2 USD** (변동 없음) |
+| 외부 IP 주소 유지비용 | 7 USD | **7 USD** (변동 없음) |
+| 네트워크 egress (30GB) | 3.6 USD | **3.6 USD** (변동 없음) |
+| **소계** | 38~39 USD | **약 26~27 USD/월** |
+
+> 디스크와 IP 비용은 VM이 꺼져있어도 부과
+
+---
+
+### 3.3 Compute Engine (GPU AI 서버)
+
+| 항목 | 정상가동 (24시간) | 12시간 가동시 (50%) |
+|:---|---:|---:|
+| VM 인스턴스 사용료 (n1-standard-4) | 109 USD | **54.5 USD** |
+| NVIDIA T4 GPU 추가 | 206 USD | **103 USD** |
+| 영구 디스크 100GB | 4 USD | **4 USD** (변동 없음) |
+| 외부 IP 주소 유지비용 | 7 USD | **7 USD** (변동 없음) |
+| 네트워크 egress (50GB) | 5.9 USD | **5.9 USD** (변동 없음) |
+| **소계** | 330~332 USD | **약 174.5~175.5 USD/월** |
+
+> GPU VM 역시 디스크, IP 비용은 상시 과금
+
+---
+
+## 4. 전체 비용 요약
+
+| 항목 | 월 예상 비용 (USD) |
+|:---|---:|
+| Cloud Run (React 프론트엔드) | 11~12 |
+| Compute Engine (Spring 백엔드) | 26~27 |
+| Compute Engine (GPU AI 서버) | 174.5~175.5 |
+| **총합** | **약 211~215 USD/월** |
+
+---
+
+## 5. 최적화 메모
+
+- **운영시간 12시간 제어 스크립트 필요**: VM 인스턴스를 매일 자동 Start/Stop 설정 (Cloud Scheduler + Cloud Functions 이용 가능)
+- **외부 IP 유지비용은 줄일 수 없음**: 단, 내부 통신으로 구조 변경하면 세이브 가능
+- **트래픽 비용은 변화 없음**: 사용량 기준 과금
+- **Cloud CDN 연계** 시 egress를 추가 최적화 가능
+
+---
+
+## 6. 추가 제안
+
+- AI 서버만 12시간 가동하고 백엔드는 항상 켜는 것도 가능 (조합 가능)
+- GPU VM을 스팟(Preemptible VM)으로 사용하면 70% 추가 절감 가능 (단, 강제 종료 리스크 존재)
+---
