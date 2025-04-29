@@ -57,15 +57,13 @@
 - 테스트 실패 시 이전 버전 컨테이너로 즉시 복구 가능
 ---
 # 컨테이너 환경 아키텍처 구성도
-![Container drawio (3)](https://github.com/user-attachments/assets/86798c6f-7f03-418e-b9c9-566138f31ffe)
-
+![MOA-Docker_v1 drawio](https://github.com/user-attachments/assets/ac117120-89ae-49a9-b8b3-392a29b93b7b)
 ---
 # Docker 기반 컨테이너 서비스 구성 명세
 ### 베이스 이미지 및 버전 정리
 
 | 서비스       | 사용 베이스 이미지         | 버전         |
 |--------------|-----------------------------|--------------|
-| 프론트엔드   | `node` → `nginx`            | node:18-alpine → nginx:alpine |
 | 백엔드       | `openjdk`                   | openjdk:17   |
 | AI 서버      | `python`                    | python:3.10  |
 | Prometheus   | `prom/prometheus`           | latest       |
@@ -74,14 +72,13 @@
 
 | 컨테이너 이름 | 수량 | 역할 설명 |
 |---------------|------|-----------|
-| frontend      | 1    | React 앱 정적 호스팅 |
 | backend       | 1    | Spring Boot 백엔드 API |
 | ai            | 1    | FastAPI 기반 AI 처리 서버 |
 | prometheus    | 1    | 메트릭 수집 및 모니터링 |
 | mysql (로컬)  | 0    | EC2 내 설치 (컨테이너 아님) |
 
 ## Dockerfile 구성 예시
-
+---
 ### frontend/Dockerfile (React)
 
 ```Dockerfile
@@ -97,9 +94,7 @@ COPY --from=builder /app/build /usr/share/nginx/html
 EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]
 ```
-
 ---
-
 ### backend/Dockerfile (Spring Boot)
 
 ```Dockerfile
@@ -139,8 +134,6 @@ EXPOSE 9090
 ## EC2 컨테이너 실행 예시
 
 ```bash
-docker run -d --name frontend -p 3000:80 moa-frontend
-
 docker run -d --name backend -p 8080:8080 \
   -e SPRING_DATASOURCE_URL=jdbc:mysql://host.docker.internal:3306/app \
   -e SPRING_DATASOURCE_USERNAME=root \
@@ -160,7 +153,6 @@ EC2에서 MySQL은 컨테이너 외부에서 동작하며, `host.docker.internal
 
 | 경로 (Path) | Target Group 포트 | 대상 컨테이너 |
 |-------------|-------------------|----------------|
-| `/`         | 3000              | frontend |
 | `/api/*`    | 8080              | backend |
 | `/ai/*`     | 8000              | ai |
 
@@ -195,11 +187,6 @@ jobs:
       - name: Login to Amazon ECR
         uses: aws-actions/amazon-ecr-login@v1
 
-      - name: Build and Push Frontend
-        run: |
-          docker build -t ${{ secrets.ECR_URI }}/frontend ./frontend
-          docker push ${{ secrets.ECR_URI }}/frontend
-
       - name: Build and Push Backend
         run: |
           docker build -t ${{ secrets.ECR_URI }}/backend ./backend
@@ -209,6 +196,21 @@ jobs:
         run: |
           docker build -t ${{ secrets.ECR_URI }}/ai ./ai
           docker push ${{ secrets.ECR_URI }}/ai
+
+      - name: Install Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+
+      - name: Build Frontend
+        working-directory: ./frontend
+        run: |
+          npm install
+          npm run build
+
+      - name: Sync Frontend to S3
+        run: |
+          aws s3 sync ./frontend/build s3://${{ secrets.S3_BUCKET_NAME }} --delete
 ```
 
 ---
@@ -238,7 +240,6 @@ jobs:
 
 | 컨테이너 | 내부 포트 | 호스트 포트 | 설명 |
 |----------|------------|-------------|------|
-| frontend | 80         | 3000        | React 앱 서비스 |
 | backend  | 8080       | 8080        | Spring Boot API |
 | ai       | 8000       | 8000        | FastAPI 서버 |
 | prometheus | 9090     | 9090        | Prometheus 대시보드 |
@@ -259,6 +260,11 @@ jobs:
 ### 안정성
 - S3 기반 저장소로 높은 가용성과 내구성 보장
 - 동일 Region 상에서 사용시, 이미지 Pull 속도 향상
+
+## S3를 통한 React 정적 배포
+- S3를 통해 React 앱 배포
+- 프론트엔드로 인한 서버 부하 감소
+- 안정적인 배포 환경 구성 가능
 
 ### Github Actions 사용 예시
 ```yaml
