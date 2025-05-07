@@ -16,6 +16,7 @@ MOA는 초기에는 단일 서버로 시작하지만,
 
 ## [1단계: Big Bang 방식 수작업 배포](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/Big-Bang-%EB%B0%A9%EC%8B%9D-%EC%88%98%EC%9E%91%EC%97%85-%EB%B0%B0%ED%8F%AC)
 초기 서버 수작업 배포 방식 설계 및 리스크 도출
+[1단계 서비스 기준 수정 설계 내용](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/1%EB%8B%A8%EA%B3%84-Big-Bang-%EB%B0%A9%EC%8B%9D-%EC%88%98%EC%9E%91%EC%97%85-%EB%B0%B0%ED%8F%AC-%5B%EC%84%9C%EB%B9%84%EC%8A%A4-%EA%B8%B0%EC%A4%80-%EC%88%98%EC%A0%95%EC%95%88%5D)
 
 <br></br>
 
