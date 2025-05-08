@@ -4,7 +4,7 @@
 ![image](https://github.com/user-attachments/assets/c3081ed1-4540-4339-93f5-526c2596a0eb)
 <br>
 
-### [서비스 바로가기](your-link)
+### [서비스 바로가기](https://moagenda.com)
 
 <br>
 
