@@ -257,4 +257,90 @@ MOA는 매주 그룹별로 투표 데이터와 댓글 데이터를 기반으로 
 MOA MVP 개발 단계에서는 MySQL과 MongoDB를 같은 서버에서 통합 운영할 수 있어 추가 비용 부담이 없으며, 서비스 확장 이후에는 MongoDB 분리 운영 및 리소스 확장에 따른 추가 비용을 고려해야 합니다.
 
 
+# API 문서화 도구 - Swagger (springdoc-openapi)
+
+API 명세 자동화 및 협업 효율 개선을 위해 **Swagger(SpringDoc)** 기반 자동 문서화 도구를 도입합니다.
+
+### Swagger
+
+- Swagger는 REST API를 문서화하고 테스트할 수 있도록 돕는 OpenAPI 기반 프레임워크입니다.
+- Swagger의 주요 도구
+    - Swagger UI: API 명세를 시각적으로 보여주고 직접 테스트할 수 있는 웹 UI
+    - Swagger Editor / Codegen: 명세 기반 코드 및 문서 자동 생성 지원
+- Spring에서는 Swagger 기능을 직접 제공하지 않으며, **springdoc-openapi** 등의 라이브러리를 통해 Swagger 기능을 연동합니다.
+
+### 도입 배경
+
+현재 API 명세는 노션과 구글시트를 병행하여 관리하고 있으며, Postman을 통해 수동 테스트 중입니다. 노션은 개발자 입장에서 상세하게 문서화하기에 적합하고, 구글 시트는 PL 등 비개발자 팀원이 확인하기 편리한 형태로 제공합니다. 하지만 다음과 같은 비효율과 오류 가능성이 발생하고 있습니다.
+
+- 코드 변경 시 문서를 수동으로 수정해야 하며, 누락이나 불일치 발생
+- Postman은 Spring과 직접 연동되지 않아, 테스트 케이스를 자동화하거나 명세를 연동하기 어려움
+- 요청/응답 DTO, 예외, 유효성 검사이 코드 전반에 분산되어 있어, API 명세를 한눈에 파악하기 어려움
+
+이러한 문제를 해결하고자, Spring Boot 환경에 적합하고 유지보수가 활발한 Swagger(SpringDoc)를 중심으로 자동 문서화 도구 도입을 검토하였습니다. 
+
+### 도입 효과
+
+- 개발 생산성 향상
+    - Controller, DTO 기반으로 API 명세를 자동 생성하여 코드 수정 시 문서도 자동 반영됨
+    - Swagger UI를 통해 요청 파라미터, 응답 형식 등을 직관적으로 확인하고, 실제 요청을 테스트할 수 있음
+- 유지보수 효율 증가
+    - 코드와 명세가 동일한 소스에서 관리되어, 문서와 로직의 불일치 가능성 및 이중 관리 부담이 줄어듬
+    - Postman 등 외부 툴 없이 API 확인 및 테스트 가능 → API 정의와 실제 동작 간의 불일치를 빠르게 확인 가능
+- 문서 품질 향상
+    - 요청/응답 필드의 타입, 필수 여부, 설명 등을 명시적으로 표현 가능
+    - API 목록이 자동 정리되어 누락이나 중복을 방지할 수 있음
+    - 단, 커스텀 검증 로직, 조건부 필드, 복잡한 예외 처리 등 동적 로직이 포함된 경우는 Swagger 문서 내용가 실제 동작 간 차이가 발생할 수 있음
+
+### Swagger vs. Apidog
+
+Swagger 외에도 Apidog, Postman, Redocly, Stoplight, ReadMe, GitBook 등 다양한 API 문서화 도구가 존재합니다.
+
+이 중 Swagger와 Apidog은 Spring 기반 프로젝트에서 실무적으로 활용 가능한, 코드 기반 자동 문서화 도구로, 도입 후보로 고려하여 비교 분석하였습니다.
+
+| 항목 | Swagger | Apidog |
+| --- | --- | --- |
+| 특징 | 오픈소스, 경량, Spring 생태계에 최적화 | Swagger 확장 도구, 클라우드 기반 협업 플랫폼 |
+| Spring 연동 | springdoc-openapi로 Controller/DTO 기반 자동 문서 생성 | Swagger 문서를 가져와 동기화. 별도 연동 필요 |
+| 자동 문서화 | Java 코드 기반 자동 생성 | Swagger 문서 기반으로 문서 자동 구성 |
+| 도입 난이도  | 낮음 (springdoc-openapi 의존성 추가만으로 시작 가능) | Swagger 기반 연동 필요. 계정 생성, 팀 설정 필요 |
+| 협업 기능 | 문서 공유 위주. 협업 기능은 제한적 | 권한 관리, 코멘트, 변경 이력 등 고급 협업 기능 |
+| 테스트 기능 | Swagger UI 기반. 단순한 테스트만 가능 | 다양한 요청 시나리오 및 자동화 테스트 지원 |
+| 추천 상황 | 소규모 팀, 빠른 개발 환경 | 중대규모 팀, 협업 중심의 API 관리 필요 시 |
+
+**Swagger 선택 배경**
+
+현재 프로젝트는 소규모 팀, Spring Boot 3.4 기반이며, 기본적인 API 명세 자동화 및 테스트가 주요 목표입니다.
+
+따라서 Spring 생태계와의 호환성이 뛰어나고, 설정이 간편하며 로컬에서 바로 실행 가능한 Swagger가 가장 적합하다고 판단했습니다.
+
+또한 Apidog도 Swagger 문서를 기반으로 연동되므로, Swagger 도입이 선행되어야 Apidog의 장점을 제대로 활용할 수 있습니다. → Apidog은 향후 팀 규모 확장, 협업 고도화 시 도입 후보로 고려 가능합니다.
+
+### Springdoc vs. Springfox
+
+Swagger를 Spring 프로젝트에 연동하기 위한 대표적인 라이브러리는 Springfox와 Springdoc(springdoc-openapi)이 있습니다. 두 라이브러리를 비교한 결과, 현재 프로젝트에서는 Springdoc이 유일한 선택지입니다.
+
+| 항목 | Springfox | Springdoc (springdoc-openapi) |
+| --- | --- | --- |
+| OpenAPI 지원 버전 | 2.0 (Swagger 2) | 3.x (OpenAPI 3) |
+| 유지보수 상태 | 2020년 이후 업데이트 중단, 유지보수 미흡 | 활발한 업데이트 유지 ([공식 FAQ](https://springdoc.org/faq.html#_differentiation_to_springfox_project:~:text=Springfox) 참조) |
+| Spring Boot 3 지원 | 미지원 | 공식 지원 |
+| 설정 방식 | 수동 설정 필요, config class, 어노테이션 다양 | 자동 설정 지원, Spring Boot 의존성만으로 사용 가능 |
+| 주요 어노테이션 | @Api, @ApiParam 등 (Swagger 2 전용) | @Operation, @Parameter 등 (OpenAPI 3 표준) |
+| WebFlux 지원 | 미지원 | 지원 |
+
+### 도입 시 유의사항
+
+Swagger(SpringDoc)를 도입함으로써 얻는 이점이 많지만, 다음과 같은 단점도 함께 고려해야 합니다.
+
+- 컨트롤러 주석에 의존하게 되며, @Operation, @Schema 등의 반복적인 어노테이션 사용은 코드 가독성을 저하시킬 수 있음
+- 실제 동작과 문서가 불일치할 수 있음 (커스텀 예외, 파라미터 바인딩, 검증 로직 등은 문서에 자동 반영되지 않음)
+- 공통 응답 형식, 커스터마이징된 문서 구조를 적용하려면 설정이 복잡해질 수 있음
+- 애플리케이션 실행 시 리플렉션을 통한 문서 생성으로 인해 초기 구동 속도가 소폭 증가할 수 있음
+- REST 기반에 최적화되어 있어 WebSocket, Kafka, SSE 등 비동기 API에는 부적합
+
+이에 따라, Swagger는 REST API에 한정해 도입하고, 향후 WebSocket 등은 별도의 문서화 전략을 검토할 예정입니다.
+
+또한 문서-코드 불일치 문제를 줄이기 위해 Controller 단 문서 주석 작성 컨벤션을 설정하고, 문서 자동화 범위를 명확히 할 계획입니다.
+
 Written by jenny(@soonge)
