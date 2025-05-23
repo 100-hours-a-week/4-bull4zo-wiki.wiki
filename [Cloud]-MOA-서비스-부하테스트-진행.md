@@ -132,11 +132,10 @@ export default function () {
 - 토큰은 환경 변수(KAKAO_ACCESS_TOKEN)에서 가져옵니다.
 ---
 ## 서비스 안정 확인
-![app_uptime.png](:/b2cf70e03b524605a12e9e9ebbdee196)
+![app_uptime](https://github.com/user-attachments/assets/5708efb1-30cd-4569-b884-760c007c1546)
 - 배포 이후 만 10일 간 서비스 오류로 인한 중단 없이 서비스 지속
 - 모니터링 툴 부착 이후 시점 이후 무중단 확인 (이미지)
-
-![스크린샷 2025-05-23 오후 1.45.30.png](:/258d98881d8e4213908021c9037f5a93)
+<img width="1284" alt="스크린샷 2025-05-23 오후 1 45 30" src="https://github.com/user-attachments/assets/6a1a507d-df79-4cf0-9af5-47ca6e18abc1" />
 - 아이들링 시 리소스 사용 현황
 	- CPU : 3.03%
 	- Memory : 22% (of 8GB Memory)
@@ -235,37 +234,37 @@ running (0m35.7s), 000/200 VUs, 2168 complete and 0 interrupted iterations
 ## Application Monitoring 결과
 
 ### [BE 서버 - API 별 응답 시간 현황]
-![스크린샷 2025-05-22 오후 5.14.33.png](:/2b4a3f5f5dbc4fbd92cb5526186cf79f)
+<img width="859" alt="스크린샷 2025-05-22 오후 5 14 33" src="https://github.com/user-attachments/assets/13f356da-c089-4ad1-abdd-ea48690dc25e" />
 - 모든 요청이 1초 미만 내로 처리
 
 ### [BE 서버 - Latency]
-![스크린샷 2025-05-22 오후 5.21.08.png](:/faf24659947f4513887a0df34c56b091)
+<img width="854" alt="스크린샷 2025-05-22 오후 5 21 08" src="https://github.com/user-attachments/assets/e4bbfb67-dd47-4ea1-b817-180b3f22ae69" />
 
 ### [BE 서버 - Apdex] - (1에 수렴할수록 쾌적한 서비스 환경)
-![스크린샷 2025-05-22 오후 5.21.41.png](:/40586464758d459087cb7dcc6a1029fe)
+<img width="854" alt="스크린샷 2025-05-22 오후 5 21 41" src="https://github.com/user-attachments/assets/00bdc78d-be7a-4afa-99fe-1bc8100d4ac7" />
 
 ### [BE 서버 - ops/s 초당 작업 수행 횟수]
-![스크린샷 2025-05-22 오후 5.21.20.png](:/e60cd2352c75471c94960ff60b7fbbe2)
+<img width="854" alt="스크린샷 2025-05-22 오후 5 21 20" src="https://github.com/user-attachments/assets/72a32881-92df-45de-9502-b12dca191c35" />
 
 ---
 ### [AI 서버 - API 별 응답 시간 현황]
-![스크린샷 2025-05-20 오후 4.07.54.png](:/3da268fffd1c470daeab287807cac078)
+<img width="716" alt="스크린샷 2025-05-20 오후 4 07 54" src="https://github.com/user-attachments/assets/1476ca67-7212-4af7-941c-ddf09cd8bd32" />
+
 - 주요 API 기능의 50% 이상이 1초 미만의 시간 내에 완료
 - 5% 의 요청이 반환에 3초 가량 걸림
 - 1% 의 요청이 반환에 5초 가량 걸림
 
 ### [AI 서버 - Latency]
-![스크린샷 2025-05-22 오후 5.20.14.png](:/6580efc40d244404b8f4273f18e6d769)
+<img width="854" alt="스크린샷 2025-05-22 오후 5 20 14" src="https://github.com/user-attachments/assets/354e8c1c-4491-46a2-b0b0-e512a27cd074" />
 
 ### [AI 서버 - ops/s]
-![스크린샷 2025-05-22 오후 5.20.21.png](:/c809956ede6d426aac83068aa6e808de)
+<img width="854" alt="스크린샷 2025-05-22 오후 5 20 21" src="https://github.com/user-attachments/assets/4be439ab-1361-458b-be67-eeae5ebee3aa" />
 
 ---
 ## System Monitoring 결과
-![스크린샷 2025-05-23 오전 11.35.37.png](:/4e14764519bb490ba1da212d172666a8)
+<img width="1299" alt="스크린샷 2025-05-23 오전 11 35 37" src="https://github.com/user-attachments/assets/29766514-45dd-4d59-9c14-10fa7d2568db" />
 
-![system_cpu.png](:/ea2eff9ed6164de087fd79aae047cf1e)
-
+![system_cpu](https://github.com/user-attachments/assets/146f4f1a-0056-4ed0-80b1-481077b2f8e2)
 ---
 ## 결과 요약
 - BE 서버의 경우 거의 모든 요청이 1초 미만으로 처리되었으며 오류 발생률은 0%에 수렴
