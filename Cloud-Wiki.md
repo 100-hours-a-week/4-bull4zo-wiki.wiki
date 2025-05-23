@@ -45,5 +45,4 @@ Docker 도입을 통한 서비스 구성요소 컨테이너화
 AWS EKS 기반 클러스터에서 다수의 컨테이너 워크로드를 안정적이고 자동화된 방식으로 관리하는 단계
 
 ---
-## 서비스 부하테스트
 ## [부하테스트 시행](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/%5BCloud%5D-MOA-%EC%84%9C%EB%B9%84%EC%8A%A4-%EB%B6%80%ED%95%98%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%A7%84%ED%96%89)
