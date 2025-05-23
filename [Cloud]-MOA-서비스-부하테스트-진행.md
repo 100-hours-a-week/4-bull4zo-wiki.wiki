@@ -139,6 +139,7 @@ export default function () {
 - 아이들링 시 리소스 사용 현황
 	- CPU : 3.03%
 	- Memory : 22% (of 8GB Memory)
+
 ---
 
 # 부하테스트 진행 결과
