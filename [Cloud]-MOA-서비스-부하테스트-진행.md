@@ -214,7 +214,7 @@ INFO[0034] 투표 생성 실패 응답 코드: 403, 응답 내용: <!doctype htm
 
 running (0m35.7s), 000/200 VUs, 2168 complete and 0 interrupted iterations
 ```
-
+---
 ## 테스트 결과 해석
 ### 요청 결과
 - 계획된 요청 4,721개
