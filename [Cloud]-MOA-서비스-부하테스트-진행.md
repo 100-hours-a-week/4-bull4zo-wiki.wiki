@@ -158,7 +158,6 @@ export default function () {
               * default: Up to 200 looping VUs for 35s over 3 stages (gracefulRampDown: 30s, gracefulStop: 30s)
 
 INFO[0014] 투표 생성 실패 응답 코드: 403, 응답 내용: <!doctype html><meta charset="utf-8"><meta name=viewport content="width=device-width, initial-scale=1"><title>403</title>403 Forbidden  source=console
-...
 INFO[0034] 투표 생성 실패 응답 코드: 403, 응답 내용: <!doctype html><meta charset="utf-8"><meta name=viewport content="width=device-width, initial-scale=1"><title>403</title>403 Forbidden  source=console
 INFO[0034] 투표 생성 실패 응답 코드: 403, 응답 내용: <!doctype html><meta charset="utf-8"><meta name=viewport content="width=device-width, initial-scale=1"><title>403</title>403 Forbidden  source=console
 INFO[0034] 투표 생성 실패 응답 코드: 403, 응답 내용: <!doctype html><meta charset="utf-8"><meta name=viewport content="width=device-width, initial-scale=1"><title>403</title>403 Forbidden  source=console
