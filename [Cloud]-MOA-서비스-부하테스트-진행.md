@@ -136,6 +136,7 @@ export default function () {
 - 배포 이후 만 10일 간 서비스 오류로 인한 중단 없이 서비스 지속
 - 모니터링 툴 부착 이후 시점 이후 무중단 확인 (이미지)
 <img width="1284" alt="스크린샷 2025-05-23 오후 1 45 30" src="https://github.com/user-attachments/assets/6a1a507d-df79-4cf0-9af5-47ca6e18abc1" />
+
 - 아이들링 시 리소스 사용 현황
 	- CPU : 3.03%
 	- Memory : 22% (of 8GB Memory)
