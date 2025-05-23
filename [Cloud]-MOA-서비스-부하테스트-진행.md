@@ -140,9 +140,13 @@ export default function () {
 	- CPU : 3.03%
 	- Memory : 22% (of 8GB Memory)
 ---
+
 # 부하테스트 진행 결과
+
 ## K6 결과
+
 ```
+
 
          /\      Grafana   /‾‾/  
     /\  /  \     |\  __   /  /   
