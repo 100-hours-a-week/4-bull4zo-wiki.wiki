@@ -24,7 +24,7 @@
 <ul>
   <li><a href="https://docs.google.com/spreadsheets/u/1/d/15ROKbhoIKM1H84EnZq8NuTwc0yfyw1aiWZCYzmywrUs/edit?usp=sharing">API Specification</a></li>
   <li><a href="https://www.erdcloud.com/d/EHJzNzhpdWEMqAcsT">ERD</a></li>
-  <li><a href="https://docs.google.com/spreadsheets/d/17tM2YP4uHSBtiOLLlOe_r49WMRRZXmgkIRGUMdBUNEs/edit?usp=sharing">TC, TS</a></li>
+  <li><a href="https://docs.google.com/spreadsheets/d/1FfDciiDHoh6VNxcCBZDIhfpD-juVWmW3MwXXahDhcFA/edit?usp=sharing">TC, TS</a></li>
 </ul>
 <ul>
   <li><a href="https://www.figma.com/design/rUlAwQ6HhVTh2Vpm8PB3p4/-4%EC%A1%B0--%ED%94%BC%EA%B7%B8%EB%A7%88?node-id=7223-21707&p=f&t=EZhlKRTEwCNBfpKH-0">Figma</a></li>
