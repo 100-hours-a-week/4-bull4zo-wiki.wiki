@@ -47,3 +47,6 @@ AWS EKS 기반 클러스터에서 다수의 컨테이너 워크로드를 안정�
 ---
 ## [1차 부하테스트 시행](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/%5BCloud%5D-MOA-%EC%84%9C%EB%B9%84%EC%8A%A4-%EB%B6%80%ED%95%98%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%A7%84%ED%96%89)
 부하테스트를 통한 서비스 가용성 확인 및 서비스 비용 효율화 고려
+
+## [모니터링 시스템 구축](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EB%8F%84%EC%9E%85-%EA%B3%BC%EC%A0%95-%EB%B3%B4%EA%B3%A0%EC%84%9C)
+APM을 통한 서비스 모니터링 및 운영 관리 시스템 구축
