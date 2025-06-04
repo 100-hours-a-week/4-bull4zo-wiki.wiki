@@ -1,3 +1,26 @@
+# ☁️ Cloud Wiki – 클라우드 인프라 운영 문서
+
+> MOA는 "모두의 아젠다"라는 이름처럼,  
+> 누구나 의견을 나누고 참여할 수 있는 스와이프 기반 투표 플랫폼입니다.  
+> 이 Wiki는 MOA의 클라우드 기반 서비스 운영 과정과 매뉴얼을 정리해 놓은 공간입니다.  
+
+<br></br>
+
+## [1단계 서비스 기준 수정 설계 내용](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/1%EB%8B%A8%EA%B3%84-Big-Bang-%EB%B0%A9%EC%8B%9D-%EC%88%98%EC%9E%91%EC%97%85-%EB%B0%B0%ED%8F%AC-%5B%EC%84%9C%EB%B9%84%EC%8A%A4-%EA%B8%B0%EC%A4%80-%EC%88%98%EC%A0%95%EC%95%88%5D)
+
+<br></br>
+
+## [1차 부하테스트 시행](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/%5BCloud%5D-MOA-%EC%84%9C%EB%B9%84%EC%8A%A4-%EB%B6%80%ED%95%98%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%A7%84%ED%96%89)
+부하테스트를 통한 서비스 가용성 확인 및 서비스 비용 효율화 고려
+
+<br></br>
+
+## [모니터링 시스템 구축](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EB%8F%84%EC%9E%85-%EA%B3%BC%EC%A0%95-%EB%B3%B4%EA%B3%A0%EC%84%9C)
+APM을 통한 서비스 모니터링 및 운영 관리 시스템 구축
+
+<br></br>
+
+
 # ☁️ Cloud Wiki – 클라우드 인프라 설계 문서
 
 > MOA는 "모두의 아젠다"라는 이름처럼,  
@@ -16,8 +39,6 @@ MOA는 초기에는 단일 서버로 시작하지만,
 
 ## [1단계: Big Bang 방식 수작업 배포](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/Big-Bang-%EB%B0%A9%EC%8B%9D-%EC%88%98%EC%9E%91%EC%97%85-%EB%B0%B0%ED%8F%AC)
 초기 서버 수작업 배포 방식 설계 및 리스크 도출
-
-## +) [1단계 서비스 기준 수정 설계 내용](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/1%EB%8B%A8%EA%B3%84-Big-Bang-%EB%B0%A9%EC%8B%9D-%EC%88%98%EC%9E%91%EC%97%85-%EB%B0%B0%ED%8F%AC-%5B%EC%84%9C%EB%B9%84%EC%8A%A4-%EA%B8%B0%EC%A4%80-%EC%88%98%EC%A0%95%EC%95%88%5D)
 
 <br></br>
 
@@ -45,8 +66,3 @@ Docker 도입을 통한 서비스 구성요소 컨테이너화
 AWS EKS 기반 클러스터에서 다수의 컨테이너 워크로드를 안정적이고 자동화된 방식으로 관리하는 단계
 
 ---
-## [1차 부하테스트 시행](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/%5BCloud%5D-MOA-%EC%84%9C%EB%B9%84%EC%8A%A4-%EB%B6%80%ED%95%98%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%A7%84%ED%96%89)
-부하테스트를 통한 서비스 가용성 확인 및 서비스 비용 효율화 고려
-
-## [모니터링 시스템 구축](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EB%8F%84%EC%9E%85-%EA%B3%BC%EC%A0%95-%EB%B3%B4%EA%B3%A0%EC%84%9C)
-APM을 통한 서비스 모니터링 및 운영 관리 시스템 구축
