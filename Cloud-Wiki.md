@@ -65,4 +65,3 @@ Docker 도입을 통한 서비스 구성요소 컨테이너화
 ## [6단계: AWS EKS 기반 배포 자동화](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/AWS-EKS-%EA%B8%B0%EB%B0%98-%EB%B0%B0%ED%8F%AC-%EC%9E%90%EB%8F%99%ED%99%94-%EC%84%A4%EA%B3%84%EC%95%88)
 AWS EKS 기반 클러스터에서 다수의 컨테이너 워크로드를 안정적이고 자동화된 방식으로 관리하는 단계
 
----
