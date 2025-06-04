@@ -7,4 +7,5 @@
 
 <br/>
 
-## [**☁️ 빅뱅배포 CI/CD 파이프라인 구축 및 운영**](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/%EB%B9%85%EB%B1%85%EB%B0%B0%ED%8F%AC-CI-CD-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8-%EA%B5%AC%EC%B6%95-%EB%B0%8F-%EC%9A%B4%EC%98%81)
+## [**빅뱅배포 CI/CD 파이프라인 구축 및 운영**](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/%EB%B9%85%EB%B1%85%EB%B0%B0%ED%8F%AC-CI-CD-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8-%EA%B5%AC%EC%B6%95-%EB%B0%8F-%EC%9A%B4%EC%98%81)
+[ 다이어그램 추가 예정 ]
