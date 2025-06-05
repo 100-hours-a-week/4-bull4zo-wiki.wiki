@@ -16,7 +16,7 @@
 <br></br>
 
 ## [모니터링 시스템 구축](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EB%8F%84%EC%9E%85-%EA%B3%BC%EC%A0%95-%EB%B3%B4%EA%B3%A0%EC%84%9C)
-APM을 통한 서비스 모니터링 및 운영 관리 시스템 구축
+서비스 메트릭 모니터링 및 운영 관리 시스템 구축
 
 <br></br>
 
