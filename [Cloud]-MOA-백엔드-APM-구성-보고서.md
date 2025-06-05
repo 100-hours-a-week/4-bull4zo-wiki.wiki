@@ -7,3 +7,4 @@ APM을 통해 전체 호출의 흐름을 파악하고 각 단계별 지연시간
 구성 요소 | 설명 | 비고
 ---- | ---- | ----
 APM Agent | - HTTP 트랜잭션, DB 쿼리, 외부 호출, 에러 등을 자동 추적 <br> - JVM 메트릭, GC, 메모리, 스레드 등 시스템 지표 수집 | Java의 경우, javaagent를 통한 bytecode instrumentation을 통해 작동 <br> - 코드 수정 없이 method-level의 트랜잭션 추적이 가능하다
+APM Server | - Agent에서 수신한 데이터를 ElasticSearch에 전달하는 중간 단계 역할 <br> - 수신한 Transaction, Error, Metric을 정제하고 인코딩하여 ElasticSearch로 전송 | - 보안, 버퍼링, 이벤트 필터링, 압축 처리 등의 역할을 추가 제공
