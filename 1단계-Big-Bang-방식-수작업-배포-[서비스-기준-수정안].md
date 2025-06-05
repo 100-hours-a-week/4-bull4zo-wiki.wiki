@@ -167,12 +167,12 @@ nohup java -jar build/libs/moa-server-0.0.1-SNAPSHOT.jar --spring.profiles.activ
 
 ## 방화벽 규칙 설정
 - Ingress 규칙
-| 이름 | 프로토콜 / 포트 | 소스 IP 범위 | 설명 |
-|---|---|---|---|
-|allow-http|tcp:80|0.0.0.0/0|HTTP 서비스 허용|
-|allow-https|tcp:443|0.0.0.0/0|HTTPS 서비스 허용|
-|allow-api|tcp:8000-8080|0.0.0.0/0|API 서버 접근 허용|
-|allow-icmp|ICMP|0.0.0.0/0|ping 테스트 허용|
+이름 | 프로토콜 / 포트 | 소스 IP 범위 | 설명 
+---|---|---|---
+allow-http|tcp:80|0.0.0.0/0|HTTP 서비스 허용
+allow-https|tcp:443|0.0.0.0/0|HTTPS 서비스 허용
+allow-api|tcp:8000-8080|0.0.0.0/0|API 서버 접근 허용
+allow-icmp|ICMP|0.0.0.0/0|ping 테스트 허용
 
 ## 기본 설정 사항
 ```bash
