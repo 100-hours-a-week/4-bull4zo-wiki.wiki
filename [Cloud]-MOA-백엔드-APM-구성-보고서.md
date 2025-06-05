@@ -16,3 +16,4 @@ APM을 통해 전체 호출의 흐름을 파악하고 각 단계별 지연시간
 
 > ### Bytecode Instrumentation
 > 자바 프로그램 컴파일 시, .java 는 .class 파일로 바뀌고 .class 파일은 **바이트코드**로 구성되어 JVM이 실행
+> Bytecode Instrumentation은 이 바이트코드에 **추가적인 코드(로직)** 을 삽입하여, 실행 중에 동작을 감시하거나 수정하도록 한다.
