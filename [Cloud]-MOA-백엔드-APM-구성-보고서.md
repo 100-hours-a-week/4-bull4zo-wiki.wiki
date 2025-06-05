@@ -14,9 +14,15 @@ APM을 통해 전체 호출의 흐름을 파악하고 각 단계별 지연시간
 **ElasticSearch** | - APM 데이터 저장소 역할 <br> - apm-transaction-, apm-span-, apm-error-, metrics- 형태의 데이터 처리 |    
 **Kibana** | - 시각화 도구 <br> | 
 
+---
 > ### Bytecode Instrumentation
 > 자바 프로그램 컴파일 시, .java 는 .class 파일로 바뀌고 .class 파일은 **바이트코드**로 구성되어 JVM이 실행
 > <br>
 > Bytecode Instrumentation은 이 바이트코드에 **추가적인 코드(로직)** 을 삽입하여, 실행 중에 동작을 감시하거나 수정하도록 한다.
 > <br>
 > 이를 통해 기존 코드에는 없는 로깅, 모니터링, 트레이싱 기능을 Runtime에 삽입할 수 있다.
+---
+
+# 설치 과정
+## Dockerfile 수정 및 환경변수 추가
+
