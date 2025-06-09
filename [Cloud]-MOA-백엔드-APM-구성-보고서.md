@@ -32,6 +32,9 @@ COPY --from=docker.elastic.co/observability/apm-agent-java:latest \
 
 CMD ["java", "-javaagent:/elastic-apm-agent.jar", "-jar", "app.jar"]
 
-# 해당 내용 추가 및 수정
+# 해당 내용 수정 및 추가
 ```
-
+```
+ELASTIC_APM_SERVER_URL=[서버 주소]
+ELASTIC_APM_SERVICE_NAME=[서비스명]
+ELASTIC_APM_ENVIRONMENT=[
