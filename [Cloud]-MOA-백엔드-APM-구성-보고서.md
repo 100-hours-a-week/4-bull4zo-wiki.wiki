@@ -80,7 +80,7 @@ docker run -d --name kibana --network host \
   docker.elastic.co/kibana/kibana:8.13.0
 ```
 
-## 실행 화면
+## 실행 화면 - Kibana 접속
 ![image](https://github.com/user-attachments/assets/32c583ac-70a9-44b7-9e3d-7848c5ca9c1d)
 
 # Elastic APM을 활용한 Java 애플리케이션 모니터링 지표 및 기술 설명
