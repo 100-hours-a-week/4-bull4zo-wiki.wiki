@@ -25,4 +25,13 @@ APM을 통해 전체 호출의 흐름을 파악하고 각 단계별 지연시간
 
 # 설치 과정
 ## Dockerfile 수정 및 환경변수 추가
+```dockerfile
+COPY --from=docker.elastic.co/observability/apm-agent-java:latest \
+/usr/agent/elastic-apm-agent.jar \
+/elastic-apm-agent.jar
+
+CMD ["java", "-javaagent:/elastic-apm-agent.jar", "-jar", "app.jar"]
+
+# 해당 내용 추가 및 수정
+```
 
