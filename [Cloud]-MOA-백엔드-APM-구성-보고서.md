@@ -70,7 +70,7 @@ sudo docker run -d --name apm-server --network host \
   --E apm-server.host=0.0.0.0:8200
 ```
 
-- `config` 파일과의 혼선으로 인해 오류 발생을 방지하기 위해 `--E` 강제 환경 변수 주입
+- `config` 파일과의 혼선으로 인해 오류 발생을 방지하기 위해 `--E` 옵션을 통해 강제 환경 변수 주입
 
 ### Kibana 실행
 ```bash
@@ -79,3 +79,52 @@ docker run -d --name kibana --network host \
   -e ELASTICSEARCH_SERVICEACCOUNTTOKEN=[발행한 토큰] \
   docker.elastic.co/kibana/kibana:8.13.0
 ```
+
+## 실행 화면
+![image](https://github.com/user-attachments/assets/32c583ac-70a9-44b7-9e3d-7848c5ca9c1d)
+
+# Elastic APM을 활용한 Java 애플리케이션 모니터링 지표 및 기술 설명
+
+Elastic APM은 Java 애플리케이션의 성능 모니터링, 병목 탐지, 오류 추적을 위해 다양한 메트릭과 트레이스를 수집합니다.
+
+---
+
+## 주요 확인 지표
+
+### Transaction Duration (트랜잭션 처리 시간)
+- **설명**: 사용자의 요청이 처리되기까지 걸리는 시간
+- **기술 원리**: Java agent가 `Servlet`, `Spring`, `JAX-RS` 등의 진입 지점을 후킹하여 요청의 시작~종료 시간 측정
+- **활용 예시**: 느린 API 식별, 병목 구간 추적, P95/P99 분석
+
+---
+
+### Throughput (트랜잭션 처리량)
+- **설명**: 단위 시간(초/분)당 처리한 요청 수 (TPS, RPS)
+- **기술 원리**: 수집된 트랜잭션 타임스탬프를 기반으로 집계
+- **활용 예시**: 트래픽 급증/감소 감지, 성능 테스트 비교
+
+---
+
+### Error Rate (에러율)
+- **설명**: 전체 요청 중 실패로 처리된 요청의 비율
+- **기술 원리**: HTTP 5xx 응답 또는 예외(Exception) 발생 시 에러로 기록
+- **활용 예시**: 배포 후 오류 발생 여부 확인, 특정 API의 장애 추적
+
+---
+
+### JVM Metrics
+- **Heap / Non-Heap Memory**: 메모리 할당 및 사용량 확인
+- **Garbage Collection Time**: GC 횟수 및 시간 측정
+- **Thread Count**: 동시 실행 중인 스레드 수
+- **CPU Usage**: JVM 프로세스의 CPU 사용률
+
+---
+
+## 회고 및 논의점
+- APM의 도입으로 애플리케이션 내 요청 단위별 상세 추적이 가능해짐
+- 부하테스트 시 병목 지점 파악 및 대응개선에 도움
+- Error 로그 파악 및 문제 분석, 대응 가능
+**논의점**
+- APM 결과를 통한 서비스 내 문제 지점을 파악하는 Insight가 필요
+- 현재 Elastic Log Service와 연동되어 있지 않아, 특정 지점 Transaction 당시의 로그 파악 어려움
+- 부하테스트를 통한 문제 지점 파악 과정, Logging 서비스 추가 및 연동을 통한 해결 예정
