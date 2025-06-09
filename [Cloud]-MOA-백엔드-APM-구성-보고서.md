@@ -37,4 +37,6 @@ CMD ["java", "-javaagent:/elastic-apm-agent.jar", "-jar", "app.jar"]
 ```
 ELASTIC_APM_SERVER_URL=[서버 주소]
 ELASTIC_APM_SERVICE_NAME=[서비스명]
-ELASTIC_APM_ENVIRONMENT=[
+ELASTIC_APM_ENVIRONMENT=[환경 설정]
+```
+
