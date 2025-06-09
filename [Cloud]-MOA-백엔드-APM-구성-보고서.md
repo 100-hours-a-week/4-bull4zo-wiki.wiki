@@ -39,4 +39,43 @@ ELASTIC_APM_SERVER_URL=[서버 주소]
 ELASTIC_APM_SERVICE_NAME=[서비스명]
 ELASTIC_APM_ENVIRONMENT=[환경 설정]
 ```
+![ElasticAPM drawio](https://github.com/user-attachments/assets/9eddbb6b-c8b0-4f9b-a464-5f64ef861654)
+## 필요 요소 설치
+### ElasticSearch 설치
+```bash
+sudo docker run -d --name elasticsearch --network host \
+  -e discovery.type=single-node \
+  -e xpack.security.enabled=true \
+  -e ELASTIC_PASSWORD=changeme \
+  -e network.host=0.0.0.0 \
+  -e xpack.security.transport.ssl.enabled=false \
+  -e "ES_JAVA_OPTS=-Xms1g -Xmx1g" \
+  docker.elastic.co/elasticsearch/elasticsearch:8.13.0
+```
 
+### 서비스 토큰 발행
+```bash
+curl -u elastic:changeme -X POST http://localhost:9200/_security/service/elastic/kibana/credential/token
+```
+
+- Kibana 활성화를 위한 토큰
+
+### APM-Server 실행
+```
+sudo docker run -d --name apm-server --network host \
+  docker.elastic.co/apm/apm-server:8.13.0 \
+  --E output.elasticsearch.hosts=["http://127.0.0.1:9200"] \
+  --E output.elasticsearch.username=elastic \
+  --E output.elasticsearch.password=changeme \
+  --E apm-server.host=0.0.0.0:8200
+```
+
+- `config` 파일과의 혼선으로 인해 오류 발생을 방지하기 위해 `--E` 강제 환경 변수 주입
+
+### Kibana 실행
+```bash
+docker run -d --name kibana --network host \
+  -e ELASTICSEARCH_HOSTS=http://34.22.77.133:9200 \
+  -e ELASTICSEARCH_SERVICEACCOUNTTOKEN=[발행한 토큰] \
+  docker.elastic.co/kibana/kibana:8.13.0
+```
