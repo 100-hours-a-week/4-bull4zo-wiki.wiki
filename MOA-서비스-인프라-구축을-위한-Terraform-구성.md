@@ -127,3 +127,117 @@ resource "google_compute_firewall" "allow_http_https_health" {
 ```
 - 외부 접근은 차단, 내부 통신만 허용 (외부 접속은 LB를 통해 접속)
 - 방화벽 정책은 `tag` 를 통해 인스턴스 별로 적용
+
+## Google Compute Engine 인스턴스 생성
+```terraform
+# 백엔드 서버 인스턴스
+resource "google_compute_instance" "vm_instance" {
+  name         = "moa-be-ec2-${var.environment}"
+  machine_type = "e2-medium"
+  zone         = "asia-northeast3-c"
+  tags         = ["ssh", "web", "api", "mysql", "http-server", "https-server"]
+
+  boot_disk {
+    initialize_params {
+      image = "ubuntu-os-cloud/ubuntu-2204-lts"
+      size  = 60
+    }
+  }
+
+  network_interface {
+    subnetwork = google_compute_subnetwork.subnet.id
+    network_ip = "[내부 IP]"
+  }
+}
+
+# AI 서버 인스턴스
+resource "google_compute_instance" "ai_instance" {
+  name         = "moa-ai-ec2-${var.environment}"
+  machine_type = "n1-standard-4"
+  zone         = "asia-northeast3-c"
+  tags         = ["ssh", "web", "api", "mysql", "http-server", "https-server"]
+
+  boot_disk {
+    initialize_params {
+      image = "ubuntu-os-cloud/ubuntu-2204-lts"
+      size  = 130
+    }
+  }
+
+  network_interface {
+    subnetwork = google_compute_subnetwork.subnet.id
+    network_ip = "[내부 IP]"
+  }
+
+  guest_accelerator {
+    type  = "nvidia-tesla-t4"
+    count = 1
+  }
+
+  # GPU 사용을 위해 필요 - 유지보수 시에 인스턴스 종료(정지)
+  scheduling {
+    on_host_maintenance = "TERMINATE"
+  }
+}
+
+# DB 서버 인스턴스
+resource "google_compute_instance" "db_instance" {
+  name         = "moa-db-ec2-${var.environment}"
+  machine_type = "e2-small"
+  zone         = "asia-northeast3-c"
+  tags         = ["mysql", "db"]
+
+  boot_disk {
+    initialize_params {
+      image = "ubuntu-os-cloud/ubuntu-2204-lts"
+      size  = 30
+    }
+  }
+
+  network_interface {
+    subnetwork = google_compute_subnetwork.subnet.id
+    network_ip = "[내부 IP]"
+  }
+}
+
+# Redis 서버 인스턴스
+resource "google_compute_instance" "redis_instance" {
+  name         = "moa-redis-ec2-${var.environment}"
+  machine_type = "e2-small"
+  zone         = "asia-northeast3-c"
+  tags         = ["redis", "cache"]
+
+  boot_disk {
+    initialize_params {
+      image = "ubuntu-os-cloud/ubuntu-2204-lts"
+      size  = 30
+    }
+  }
+
+  network_interface {
+    subnetwork = google_compute_subnetwork.subnet.id
+    network_ip = "[내부 IP]"
+  }
+}
+
+# 백엔드 인스턴스 그룹 생성
+resource "google_compute_instance_group" "backend_group" {
+  name        = "moa-be-ec2-group-${var.environment}"
+  description = "Backend instance group"
+  zone        = "asia-northeast3-c"
+  
+  instances = [
+    google_compute_instance.vm_instance.id
+  ]
+
+  named_port {
+    name = "http"
+    port = 80
+  }
+  
+  named_port {
+    name = "api"
+    port = 8080
+  }
+}
+```
