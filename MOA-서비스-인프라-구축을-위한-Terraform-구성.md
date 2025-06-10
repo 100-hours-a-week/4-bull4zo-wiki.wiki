@@ -46,6 +46,7 @@ resource "google_compute_subnetwork" "subnet" {
 - 리소스 명의 경우, 사전 팀 내에서 협의한 리소스명 규칙을 따라서 구성
 - 환경에 따른 리소스명 변화는 변수화를 통해 처리 `$(var.environment)`
 
+---
 ### 정적 배포용 Cloud Storage 설정
 ```terraform
 # 정적 배포용 Cloud Storage 버킷 생성
@@ -79,6 +80,7 @@ resource "google_storage_bucket_iam_member" "public_access" {
 - 버킷명은 **globally unique** 해야하는 조건이 붙으므로, 고유한 프로젝트명 + 환경 변수 조합으로 생성
 - 정적 배포를 위한 `allUser`에 대한 접근 허용
 
+---
 ### 방화벽 설정
 ```terraform
 ## 방화벽
@@ -131,7 +133,8 @@ resource "google_compute_firewall" "allow_http_https_health" {
 - 외부 접근은 차단, 내부 통신만 허용 (외부 접속은 LB를 통해 접속)
 - 방화벽 정책은 `tag` 를 통해 인스턴스 별로 적용
 
-## Google Compute Engine 인스턴스 생성
+---
+### Google Compute Engine 인스턴스 생성
 ```terraform
 # 백엔드 서버 인스턴스
 resource "google_compute_instance" "vm_instance" {
@@ -249,6 +252,7 @@ resource "google_compute_instance_group" "backend_group" {
 - 각 인스턴스에 tag 작성하여 보안 규칙 적용 등 리소스 호출 시 사용
 - 외부에서 접속을 위한 bastion 서버 추후 생성
 
+---
 ### 로드 밸런서 설정
 ```terraform
 ## 프론트엔드 로드 밸런서 설정
@@ -403,3 +407,4 @@ resource "google_compute_global_forwarding_rule" "backend_https_forwarding_rule"
 ```
 - LB 구성을 위해 HTTPS용 SSL 인증서 생성
 - 인증서 발급용 `domain`은 `tfvars`파일을 통해 변수 처리
+---
