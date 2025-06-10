@@ -512,3 +512,16 @@ output "backend_service_name" {
 }
 ```
 - 주요 리소스 명과 접속 경로를 `outputs`로 생성
+
+---
+## `terraform.tfvars`
+```terraform
+project_id      = "[Project ID]"
+region          = "[Region]"
+zone            = "[Zone]"
+environment     = "[environment]"
+frontend_domain = "[frontend domain]"
+backend_domain  = "[backend domain]"
+credentials_file = "[Credential Key Path]"
+```
+- 환경에 맞는 변수 주입 후 적용
