@@ -525,3 +525,24 @@ backend_domain  = "[backend domain]"
 credentials_file = "[Credential Key Path]"
 ```
 - 환경에 맞는 변수 주입 후 적용
+
+---
+
+## Terraform 실행 과정
+```bash
+# Terraform 프로젝트 폴더로 이동 **(GCP Credential 을 위한 Key 파일 경로 확인 필수)**
+
+cd [Terraform Project]
+
+# 초기 실행
+terraform init
+
+# 리소스 생성 계획 점검
+terraform plan -var-file=terraform.tfvars
+
+# 리소스 적용
+terraform apply -var-file=terraform.tfvars
+
+# 리소스 삭제
+terraform destroy
+```
