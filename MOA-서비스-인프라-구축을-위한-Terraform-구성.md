@@ -445,3 +445,5 @@ variable "credentials_file" {
   description = "Path to the GCP credentials JSON file"
   type        = string
   }
+```
+- 변수는 `.tfvars` 파일을 통해 환경변수 주입, 이를 통해 다른 운영 환경에서 직접적 코드 수정 없이 동작 가능
