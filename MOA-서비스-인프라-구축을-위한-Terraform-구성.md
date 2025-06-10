@@ -19,4 +19,51 @@
 - `GCP` 리전 `asia-northeast3(서울)` 기반 서비스 안정성 확보
 - 도메인 기반 로드 밸런싱과 정적/동적 자원의 분리 운영
 - 보안과 확장성을 고려한 네트워크 설계
-- 환경 분리(`dev`, `prod`) 지원을 위한 변수 기반 설계
+- **환경 분리(`dev`, `prod`)** 지원을 위한 변수 기반 설계
+
+## `Terraform` 코드 구조
+### 네트워크
+```terraform
+## 네트워크 설정
+# 서비스용 VPC 생성
+resource "google_compute_network" "vpc" {
+  name                    = "moa-main-vpc-${var.environment}"
+  auto_create_subnetworks = false
+}
+
+# 백엔드 서브넷 생성
+resource "google_compute_subnetwork" "subnet" {
+  name          = "moa-backend-sub-${var.environment}-a"
+  ip_cidr_range = "192.168.10.0/24"
+  region        = var.region
+  network       = google_compute_network.vpc.id
+}
+
+# 정적 배포용 Cloud Storage 버킷 생성
+resource "google_storage_bucket" "static_website" {
+  name          = "${var.project_id}-${var.environment}-frontend"
+  location      = var.region
+  force_destroy = true
+
+# 모든 트래픽을 index.html로 리다이렉트
+  website {
+    main_page_suffix = "index.html"
+    not_found_page   = "index.html"
+  }
+
+  uniform_bucket_level_access = true
+
+  cors {
+    origin          = ["*"]
+    method          = ["GET", "HEAD", "OPTIONS"]
+    response_header = ["Content-Type"]
+    max_age_seconds = 3600
+  }
+}
+# 버킷 공개 접근 설정
+resource "google_storage_bucket_iam_member" "public_access" {
+  bucket = google_storage_bucket.static_website.name
+  role   = "roles/storage.objectViewer"
+  member = "allUsers"
+}
+```
