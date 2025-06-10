@@ -552,14 +552,20 @@ terraform destroy
 <img width="737" alt="스크린샷 2025-06-10 오후 4 45 39" src="https://github.com/user-attachments/assets/71cc562c-68a8-4a05-8507-b2fddfa0a720" />
 <img width="695" alt="스크린샷 2025-06-10 오후 4 46 48" src="https://github.com/user-attachments/assets/15f01479-9bb5-4d83-9568-46e80fb0fbec" />
 ---
+
 ### 실제 `GCP` 콘솔 상 생성 화면
 - Instance 생성
+
 <img width="702" alt="스크린샷 2025-06-10 오후 4 47 32" src="https://github.com/user-attachments/assets/c9187362-8f44-4df4-90a9-acc38cba97f5" />
 
+
 - Load Balancer 생성
+
 <img width="691" alt="스크린샷 2025-06-10 오후 4 48 14" src="https://github.com/user-attachments/assets/37e145a3-6fd4-4cd3-acac-ffa8c48d0c4e" />
 
+
 - CDN 생성
+
 <img width="691" alt="스크린샷 2025-06-10 오후 4 48 26" src="https://github.com/user-attachments/assets/67bee338-e06d-4855-bb44-387d3976cb90" />
 
 ---
