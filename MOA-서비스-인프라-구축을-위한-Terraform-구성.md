@@ -34,37 +34,9 @@ resource "google_compute_network" "vpc" {
 # 백엔드 서브넷 생성
 resource "google_compute_subnetwork" "subnet" {
   name          = "moa-backend-sub-${var.environment}-a"
-  ip_cidr_range = "192.168.10.0/24"
+  ip_cidr_range = "[VPC_CIDR]"
   region        = var.region
   network       = google_compute_network.vpc.id
-}
-
-# 정적 배포용 Cloud Storage 버킷 생성
-resource "google_storage_bucket" "static_website" {
-  name          = "${var.project_id}-${var.environment}-frontend"
-  location      = var.region
-  force_destroy = true
-
-# 모든 트래픽을 index.html로 리다이렉트
-  website {
-    main_page_suffix = "index.html"
-    not_found_page   = "index.html"
-  }
-
-  uniform_bucket_level_access = true
-
-  cors {
-    origin          = ["*"]
-    method          = ["GET", "HEAD", "OPTIONS"]
-    response_header = ["Content-Type"]
-    max_age_seconds = 3600
-  }
-}
-# 버킷 공개 접근 설정
-resource "google_storage_bucket_iam_member" "public_access" {
-  bucket = google_storage_bucket.static_website.name
-  role   = "roles/storage.objectViewer"
-  member = "allUsers"
 }
 ```
 
