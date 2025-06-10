@@ -42,3 +42,36 @@ resource "google_compute_subnetwork" "subnet" {
 
 - 리소스 명의 경우, 사전 팀 내에서 협의한 리소스명 규칙을 따라서 구성
 - 환경에 따른 리소스명 변화는 변수화를 통해 처리 `$(var.environment)`
+
+### 정적 배포용 Cloud Storage 설정
+```terraform
+# 정적 배포용 Cloud Storage 버킷 생성
+resource "google_storage_bucket" "static_website" {
+  name          = "${var.project_id}-${var.environment}-frontend"
+  location      = var.region
+  force_destroy = true
+
+# 모든 트래픽을 index.html로 리다이렉트
+  website {
+    main_page_suffix = "index.html"
+    not_found_page   = "index.html"
+  }
+
+  uniform_bucket_level_access = true
+
+  cors {
+    origin          = ["*"]
+    method          = ["GET", "HEAD", "OPTIONS"]
+    response_header = ["Content-Type"]
+    max_age_seconds = 3600
+  }
+}
+# 버킷 공개 접근 설정
+resource "google_storage_bucket_iam_member" "public_access" {
+  bucket = google_storage_bucket.static_website.name
+  role   = "roles/storage.objectViewer"
+  member = "allUsers"
+}
+```
+- 버킷명은 globally unique 해야하는 조건이 붙으므로, 고유한 프로젝트명 + 환경 변수 조합으로 생성
+- 정적 배포를 위한 allUser에 대한 접근 허용
