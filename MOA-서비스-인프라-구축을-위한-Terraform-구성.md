@@ -16,7 +16,7 @@
 
 ---
 
-## `Terraform` 인프라 구성 목표
+# `Terraform` 인프라 구성 목표
 - **IaC(Infrastructure as Code)** 기반 자동화된 인프라 배포
 - `GCP` 리전 `asia-northeast3(서울)` 기반 서비스 안정성 확보
 - 도메인 기반 로드 밸런싱과 정적/동적 자원의 분리 운영
