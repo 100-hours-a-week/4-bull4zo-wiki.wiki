@@ -27,6 +27,10 @@
 
 <br></br>
 
+## [2차 부하테스트 진행](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/2%EC%B0%A8-%EB%B6%80%ED%95%98%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%A7%84%ED%96%89)
+3-tier V1 기준 부하테스트 진행
+
+<br></br>
 
 ---
 <br></br>
