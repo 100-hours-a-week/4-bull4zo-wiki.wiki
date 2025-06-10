@@ -241,3 +241,6 @@ resource "google_compute_instance_group" "backend_group" {
   }
 }
 ```
+- `BE`, `AI`, `Redis`, `DB` 총 4대의 인스턴스 생성
+- 외부 IP 없이 내부 IP만 부여
+- 각 인스턴스에 tag 작성하여 보안 규칙 적용 등 리소스 호출 시 사용
