@@ -407,4 +407,41 @@ resource "google_compute_global_forwarding_rule" "backend_https_forwarding_rule"
 ```
 - LB 구성을 위해 HTTPS용 SSL 인증서 생성
 - 인증서 발급용 `domain`은 `tfvars`파일을 통해 변수 처리
+
 ---
+## variables.tf
+```terraform
+variable "project_id" {
+  description = "The GCP project ID"
+  type        = string
+}
+
+variable "region" {
+  description = "The GCP region for resources"
+  type        = string
+}
+
+variable "zone" {
+  description = "The GCP zone for zonal resources"
+  type        = string
+}
+
+variable "environment" {
+  description = "Environment name (dev, staging, prod)"
+  type        = string
+}
+
+variable "frontend_domain" {
+  description = "Domain name for the frontend SSL certificate"
+  type        = string
+}
+
+variable "backend_domain" {
+  description = "Domain name for the backend SSL certificate"
+  type        = string
+}
+
+variable "credentials_file" {
+  description = "Path to the GCP credentials JSON file"
+  type        = string
+  }
