@@ -67,3 +67,6 @@ resource "google_storage_bucket_iam_member" "public_access" {
   member = "allUsers"
 }
 ```
+
+- 리소스 명의 경우, 사전 팀 내에서 협의한 리소스명 규칙을 따라서 구성
+- 환경에 따른 리소스명 변화는 변수화를 통해 처리 `$(var.environment)`
