@@ -73,5 +73,57 @@ resource "google_storage_bucket_iam_member" "public_access" {
   member = "allUsers"
 }
 ```
-- 버킷명은 globally unique 해야하는 조건이 붙으므로, 고유한 프로젝트명 + 환경 변수 조합으로 생성
-- 정적 배포를 위한 allUser에 대한 접근 허용
+- 버킷명은 **globally unique** 해야하는 조건이 붙으므로, 고유한 프로젝트명 + 환경 변수 조합으로 생성
+- 정적 배포를 위한 `allUser`에 대한 접근 허용
+
+### 방화벽 설정
+```terraform
+## 방화벽
+# SSH, MySQL, Redis 방화벽 규칙
+resource "google_compute_firewall" "allow_ssh_mysql" {
+  name    = "moa-ssh-sg-${var.environment}"
+  network = google_compute_network.vpc.name
+
+  allow {
+    protocol = "tcp"
+    ports    = ["22", "3306", "6379"]
+  }
+
+  source_ranges = ["[VPC_CIDR]"]
+  target_tags   = ["ssh", "mysql", "redis"]
+}
+
+# 웹 서비스 및 사용 API 방화벽 규칙
+resource "google_compute_firewall" "allow_web_services" {
+  name    = "moa-lb-sg-${var.environment}"
+  network = google_compute_network.vpc.name
+
+  allow {
+    protocol = "tcp"
+    ports    = ["80", "443", "8000", "8080", "9090", "3000", "3100", "5601", "8200", "9200", "9300"]
+  }
+
+  source_ranges = ["[VPC_CIDR]"]
+  target_tags   = ["web", "api"]
+}
+
+# HTTP/HTTPS Health Check 방화벽 규칙
+resource "google_compute_firewall" "allow_http_https_health" {
+  name    = "moa-http-health-${var.environment}"
+  network = google_compute_network.vpc.name
+
+  allow {
+    protocol = "tcp"
+    ports    = ["80", "443", "8080"]  # Common health check port
+  }
+
+  # 구글 클라우드 로드 밸런서 헬스 체크를 위한 IP 범위
+  source_ranges = [
+    "[VPC_CIDR]",
+    "130.211.0.0/22",    # Google Cloud Load Balancer health checks
+    "35.191.0.0/16"      # Google Cloud health checks
+  ]
+}
+```
+- 외부 접근은 차단, 내부 통신만 허용 (외부 접속은 LB를 통해 접속)
+- 방화벽 정책은 `tag` 를 통해 인스턴스 별로 적용
