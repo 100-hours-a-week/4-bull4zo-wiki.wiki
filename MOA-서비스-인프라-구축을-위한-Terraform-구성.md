@@ -1,7 +1,7 @@
 # 개요
 
 본 문서는 MOA 서비스의 안정적이고 확장 가능한 인프라 구축과 자동화를 위해 작성된 `Terraform` 코드의 구조와 주요 리소스를 설명합니다.
----
+
 ![image](https://github.com/user-attachments/assets/2e405539-3497-4e73-b5ee-9cea857934ae)
 
 > ## Terraform
