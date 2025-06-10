@@ -244,3 +244,159 @@ resource "google_compute_instance_group" "backend_group" {
 - `BE`, `AI`, `Redis`, `DB` 총 4대의 인스턴스 생성
 - 외부 IP 없이 내부 IP만 부여
 - 각 인스턴스에 tag 작성하여 보안 규칙 적용 등 리소스 호출 시 사용
+- 외부에서 접속을 위한 bastion 서버 추후 생성
+
+### 로드 밸런서 설정
+```terraform
+## 프론트엔드 로드 밸런서 설정
+# FE 로드 밸런서 고정 IP 주소
+resource "google_compute_global_address" "frontend_lb_ip" {
+  name = "moa-fe-lb-ip-${var.environment}"
+}
+
+# 정적 배포용 백엔드 버킷 설정
+resource "google_compute_backend_bucket" "frontend_bucket" {
+  name        = "moa-fe-frontend-backend-${var.environment}"
+  bucket_name = google_storage_bucket.static_website.name
+  enable_cdn  = true
+}
+
+# 로드밸런서 URL 맵 설정
+resource "google_compute_url_map" "frontend_url_map" {
+  name            = "moa-fe-url-map-${var.environment}"
+  default_service = google_compute_backend_bucket.frontend_bucket.id
+}
+
+# 프론트엔드 HTTP proxy 
+resource "google_compute_target_http_proxy" "frontend_http_proxy" {
+  name    = "moa-fe-http-proxy-${var.environment}"
+  url_map = google_compute_url_map.frontend_url_map.id
+}
+
+# 프론트엔드 HTTP 포워딩 규칙
+resource "google_compute_global_forwarding_rule" "frontend_http_forwarding_rule" {
+  name       = "moa-fe-http-rule-${var.environment}"
+  target     = google_compute_target_http_proxy.frontend_http_proxy.id
+  port_range = "80"
+  ip_address = google_compute_global_address.frontend_lb_ip.address
+}
+
+# 프론트엔드 SSL 인증서
+resource "google_compute_managed_ssl_certificate" "frontend_certificate" {
+  name = "moa-fe-ssl-cert-${var.environment}"
+  
+  managed {
+    domains = [var.frontend_domain]
+  }
+}
+
+# 프론트엔드 HTTPS proxy
+resource "google_compute_target_https_proxy" "frontend_https_proxy" {
+  name             = "moa-fe-https-proxy-${var.environment}"
+  url_map          = google_compute_url_map.frontend_url_map.id
+  ssl_certificates = [google_compute_managed_ssl_certificate.frontend_certificate.id]
+}
+
+# 프론트엔드 HTTPS 포워딩 규칙
+resource "google_compute_global_forwarding_rule" "frontend_https_forwarding_rule" {
+  name       = "moa-fe-https-rule-${var.environment}"
+  target     = google_compute_target_https_proxy.frontend_https_proxy.id
+  port_range = "443"
+  ip_address = google_compute_global_address.frontend_lb_ip.address
+}
+
+
+
+
+## 백엔드 로드 밸런서 설정
+# 백엔드 고정 IP 주소
+resource "google_compute_global_address" "backend_lb_ip" {
+  name = "moa-be-lb-ip-${var.environment}"
+}
+
+# 백엔드 서비스 헬스체크
+resource "google_compute_health_check" "backend_health_check" {
+  name               = "moa-be-ec2-healthcheck-${var.environment}"
+  timeout_sec        = 5
+  check_interval_sec = 10
+
+  http_health_check {
+    port         = 8080
+    request_path = "/health"
+  }
+}
+
+# 백엔드 서비스 설정
+resource "google_compute_backend_service" "backend_service" {
+  name                  = "moa-be-ec2-service-${var.environment}"
+  protocol              = "HTTP"
+  port_name             = "api"
+  timeout_sec           = 30
+  health_checks         = [google_compute_health_check.backend_health_check.id]
+  load_balancing_scheme = "EXTERNAL"
+
+  backend {
+    group = google_compute_instance_group.backend_group.id
+  }
+}
+
+# 백엔드 URL 맵 설정
+resource "google_compute_url_map" "backend_url_map" {
+  name            = "moa-be-url-map-${var.environment}"
+  default_service = google_compute_backend_service.backend_service.id
+  
+  host_rule {
+    hosts        = [var.backend_domain]
+    path_matcher = "backend-paths"
+  }
+  
+  path_matcher {
+    name            = "backend-paths"
+    default_service = google_compute_backend_service.backend_service.id
+    
+    path_rule {
+      paths   = ["/api/*", "/api/v1/*", "/*"]
+      service = google_compute_backend_service.backend_service.id
+    }
+  }
+}
+
+# 백엔드 HTTP 프록시
+resource "google_compute_target_http_proxy" "backend_http_proxy" {
+  name    = "moa-be-http-proxy-${var.environment}"
+  url_map = google_compute_url_map.backend_url_map.id
+}
+
+# 백엔드 HTTP 포워딩 규칙
+resource "google_compute_global_forwarding_rule" "backend_http_forwarding_rule" {
+  name       = "moa-be-http-rule-${var.environment}"
+  target     = google_compute_target_http_proxy.backend_http_proxy.id
+  port_range = "80"
+  ip_address = google_compute_global_address.backend_lb_ip.address
+}
+
+# 백엔드 HTTPS SSL 인증서
+resource "google_compute_managed_ssl_certificate" "backend_certificate" {
+  name = "moa-be-ssl-cert-${var.environment}"
+  managed {
+    domains = [var.backend_domain]
+  }
+}
+
+# 백엔드 HTTPS 프록시
+resource "google_compute_target_https_proxy" "backend_https_proxy" {
+  name             = "moa-be-https-proxy-${var.environment}"
+  url_map          = google_compute_url_map.backend_url_map.id
+  ssl_certificates = [google_compute_managed_ssl_certificate.backend_certificate.id]
+}
+
+# 백엔드 HTTPS 포워딩 규칙
+resource "google_compute_global_forwarding_rule" "backend_https_forwarding_rule" {
+  name       = "moa-be-https-rule-${var.environment}"
+  target     = google_compute_target_https_proxy.backend_https_proxy.id
+  port_range = "443"
+  ip_address = google_compute_global_address.backend_lb_ip.address
+}
+```
+- LB 구성을 위해 HTTPS용 SSL 인증서 생성
+- 인증서 발급용 `domain`은 `tfvars`파일을 통해 변수 처리
