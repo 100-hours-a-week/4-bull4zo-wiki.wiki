@@ -38,6 +38,12 @@ MOA 서비스 인프라 구축을 위한 Terraform 구성
 <br></br>
 
 ## [kubeadm을 통한 k8s 환경 구축](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/Kubeadm%EC%9D%84-%ED%86%B5%ED%95%9C-MOA-%EC%84%9C%EB%B9%84%EC%8A%A4-Kubernetes-%EC%A0%84%ED%99%98)
+
+<br></br>
+
+## [MOA 재해복구 대응 고가용성 DB 구성 보고서](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/MOA-%EC%9E%AC%ED%95%B4%EB%B3%B5%EA%B5%AC-%EB%8C%80%EC%9D%91-%EA%B3%A0%EA%B0%80%EC%9A%A9%EC%84%B1-DB-%EA%B5%AC%EC%84%B1-%EB%B3%B4%EA%B3%A0%EC%84%9C)
+
+<br></br>
 ---
 <br></br>
 <br></br>
