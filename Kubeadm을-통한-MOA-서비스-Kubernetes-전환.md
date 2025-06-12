@@ -17,7 +17,7 @@
 - Control Manager : 리소스의 상태를 감지하고 관리하는 주체
 - etcd : 모든 클러스터 내의 데이터를 담는 저장소 역할
 
-  > Worker Node
+> Worker Node
 - kubelet : 클러스터의 각 노드에서 실행되는 에이전트, Master의 API-Server와 통신하며 Pod 내의 컨테이너 동작을 관리한다.
 - Pod : Kubernetes내에서 생성 배포 가능한 가장 작은 컴퓨팅 단위 (하나 이상의 컨테이너 그룹)
 - Container Engine(Docker) : 컨테이너의 실행을 담당
