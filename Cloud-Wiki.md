@@ -35,6 +35,9 @@
 ## [인프라 구축을 위한 Terraform](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/MOA-%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%9D%B8%ED%94%84%EB%9D%BC-%EA%B5%AC%EC%B6%95%EC%9D%84-%EC%9C%84%ED%95%9C-Terraform-%EA%B5%AC%EC%84%B1)
 MOA 서비스 인프라 구축을 위한 Terraform 구성
 
+<br></br>
+
+## [kubeadm을 통한 k8s 환경 구축](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/Kubeadm%EC%9D%84-%ED%86%B5%ED%95%9C-MOA-%EC%84%9C%EB%B9%84%EC%8A%A4-Kubernetes-%EC%A0%84%ED%99%98)
 ---
 <br></br>
 <br></br>
