@@ -18,9 +18,9 @@ HAProxy를 통해 애플리케이션 단에서 장애 인지 없이 자동 라�
 - AZ, 리전 간 DB 장애 시 무중단 전환 시나리오 검증
 
 ### 시스템 구성도
-[APP] ─▶ [HAProxy]
-├──▶ [DB1 (Master)]
-└──▶ [DB2 (Replica)]
+[APP] ─▶ [HAProxy] <br></br>
+├──▶ [DB1 (Master)] <br></br>
+└──▶ [DB2 (Replica)] <br></br>
 
 <br></br>
 
