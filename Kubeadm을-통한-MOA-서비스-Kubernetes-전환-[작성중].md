@@ -163,20 +163,20 @@ kubectl get svc -n ingress-nginx
 
 
 # GCP 콘솔 상 LB 생성 설정
-1.	GCP Console → 네트워킹 → 로드 밸런서 → HTTPS LB 생성 또는 수정
+1. GCP Console → 네트워킹 → 로드 밸런서 → HTTPS LB 생성 또는 수정
 
-2.	백엔드 서비스 추가
-  •	백엔드 유형: Instance Group
-	•	포트: Ingress NodePort (80 → 31780, 443 → 32443)
-	•	헬스 체크: TCP 31780 or HTTP 80
+2. 백엔드 서비스 추가
+  • 백엔드 유형: Instance Group
+  • 포트: Ingress NodePort (80 → 31780, 443 → 32443)
+  • 헬스 체크: TCP 31780 or HTTP 80
 	
-3.	프론트엔드 설정
-	•	도메인: api.moagenda.com (예시)
-	•	HTTPS 인증서 적용
-	•	트래픽 경로: / or /* to 백엔드 서비스
+3. 프론트엔드 설정
+  • 도메인: api.moagenda.com (예시)
+  • HTTPS 인증서 적용
+  • 트래픽 경로: / or /* to 백엔드 서비스
 	
-4.	방화벽
-	•	Kubernetes 클러스터 노드의 NodePort 포트(31780, 32443) 열기
+4. 방화벽
+  • Kubernetes 클러스터 노드의 NodePort 포트(31780, 32443) 열기
 
 
 # ingress-backend.yaml 생성
