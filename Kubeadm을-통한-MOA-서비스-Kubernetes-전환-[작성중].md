@@ -52,5 +52,170 @@
 ---
 ## 주요 흐름도
 ![MOA-페이지-13 drawio](https://github.com/user-attachments/assets/c26cc316-69fc-4883-80b2-ed0f5ad54958)
+---
+
+## 설정 및 설치 과정
+### CRI-O (컨테이너 런타임)
+```bash
+sudo apt-get update
+
+sudo apt-get install -y curl gnupg lsb-release
+
+# 환경 변수 설정
+export OS=xUbuntu_22.04
+export CRIO_VERSION=v1.30
+
+# GPG 키 저장
+curl -fsSL https://download.opensuse.org/repositories/isv:/kubernetes:/addons:/cri-o:/stable:/${CRIO_VERSION}/deb/Release.key \
+  | gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/isv_kubernetes_addons_cri-o_stable_${CRIO_VERSION}.gpg > /dev/null
+
+# 저장소 등록
+echo 'deb http://download.opensuse.org/repositories/isv:/kubernetes:/addons:/cri-o:/stable:/'"${CRIO_VERSION}"'/deb/ /' \
+  | sudo tee /etc/apt/sources.list.d/isv:kubernetes:addons:cri-o:stable:${CRIO_VERSION}.list
+  
+sudo apt-get update
+sudo apt-get install -y cri-o
+
+sudo systemctl enable --now crio
+
+# 확인 과정
+systemctl status crio # 실행 여부
+crio --version # 버전 정보
+ls -al /var/run/crio/crio.sock # 소켓 파일 존재 여부
+```
+
+### kubernetes 설치 및 CRI-O 연동
+```bash
+# swap 비활성화
+sudo swapoff -a
+sudo sed -i '/ swap / s/^/#/' /etc/fstab
+
+# Kubernetes 패키지 저장소 추가
+sudo mkdir -p /etc/apt/keyrings
+
+# GPG 키 등록
+curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.30/deb/Release.key \
+  | gpg --dearmor | sudo tee /etc/apt/keyrings/kubernetes-apt-keyring.gpg > /dev/null
+
+# APT 저장소 등록
+echo "deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] \
+  https://pkgs.k8s.io/core:/stable:/v1.30/deb/ /" \
+  | sudo tee /etc/apt/sources.list.d/kubernetes.list
+  
+
+# 설치 과정
+sudo apt-get update
+sudo apt-get install -y kubelet kubeadm kubectl
+sudo apt-mark hold kubelet kubeadm kubectl  # 자동 업데이트 방지
 
 
+# ip 포워딩 설정
+sudo sysctl -w net.ipv4.ip_forward=1
+
+# 시스템 부팅 시 고정
+echo "net.ipv4.ip_forward=1" | sudo tee -a /etc/sysctl.conf
+sudo sysctl -p
+
+
+# kubeadm 초기화 진행
+sudo kubeadm init \
+  --cri-socket=unix:///var/run/crio/crio.sock \
+  --pod-network-cidr=10.244.0.0/16
+```
+
+### Calico (CNI)
+```bash
+# 매니페스트 다운로드
+curl -O https://raw.githubusercontent.com/projectcalico/calico/v3.27.0/manifests/calico.yaml
+
+CIDR 수정
+nano calico.yaml
+
+# 원래 값 (수정 전)
+- name: CALICO_IPV4POOL_CIDR
+  value: "192.168.0.0/16"
+
+# 수정 후
+- name: CALICO_IPV4POOL_CIDR
+  value: "10.244.0.0/16"
+  
+저장 후 종료
+
+
+# Calico 적용
+kubectl apply -f calico.yaml
+
+# 설치 내용 확인
+kubectl get pods -n kube-system
+
+kubectl get nodes
+```
+
+### Nginx Ingress Controller (Nodeport + GCP LB)
+```bash
+# nginx ingress controller 설치 (Nodeport 타입)
+kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1.10.1/deploy/static/provider/baremetal/deploy.yaml
+
+
+# 설치 확인 과정
+kubectl get pods -n ingress-nginx
+kubectl get svc -n ingress-nginx
+
+
+# GCP 콘솔 상 LB 생성 설정
+1.	GCP Console → 네트워킹 → 로드 밸런서 → HTTPS LB 생성 또는 수정
+
+2.	백엔드 서비스 추가
+  •	백엔드 유형: Instance Group
+	•	포트: Ingress NodePort (80 → 31780, 443 → 32443)
+	•	헬스 체크: TCP 31780 or HTTP 80
+	
+3.	프론트엔드 설정
+	•	도메인: api.moagenda.com (예시)
+	•	HTTPS 인증서 적용
+	•	트래픽 경로: / or /* to 백엔드 서비스
+	
+4.	방화벽
+	•	Kubernetes 클러스터 노드의 NodePort 포트(31780, 32443) 열기
+
+
+# ingress-backend.yaml 생성
+
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: backend-ingress
+  namespace: default
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+spec:
+  rules:
+  - host: kubetest.moagenda.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: moa-backend
+            port:
+              number: 8080
+              
+ # 적용
+ kubectl apply -f ingress-backend.yaml
+```
+
+### 구성 흐름도
+![MOA-kubeadm 구성 흐름도 drawio](https://github.com/user-attachments/assets/ae7bf247-3579-4c3f-b692-c22967b2ea6f)
+
+```
+GCP HTTPS LB (kubetest.moagenda.com:443)
+↓
+포트포워딩 (443 → 32443)
+↓
+Kubernetes NodePort (ingress-nginx-controller)
+↓
+Ingress Rule (kubetest.moagenda.com→ / → moa-backend:8080)
+↓
+실제 백엔드 서비스
+```
