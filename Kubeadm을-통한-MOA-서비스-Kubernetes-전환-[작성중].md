@@ -219,3 +219,70 @@ Ingress Rule (kubetest.moagenda.com→ / → moa-backend:8080)
 ↓
 실제 백엔드 서비스
 ```
+
+---
+### ArgoCD를 통한 배포 테스트를 위한 설정
+```bash
+kubectl create namespace argocd
+
+kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+
+
+# 설치 후 확인
+kubectl get pods -n argocd
+kubectl get svc -n argocd
+```
+
+### argocd-ingress.yaml
+```yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: argocd-ingress
+  namespace: argocd
+  annotations:
+    nginx.ingress.kubernetes.io/backend-protocol: "HTTP"
+    nginx.ingress.kubernetes.io/ssl-redirect: "false"
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: argocd.moagenda.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: argocd-server
+                port:
+                  number: 80
+```
+
+- GCP LoadBalancer로 들어온 HTTPS 요청을 HTTP로 백엔드 서비스로 전달, 30266 포트로 넘어온 요청을 ingress가 80 - 8080로 전달하여 최종적으로 argocd 도달
+- GUI 접속은 argocd.moagenda.com 을 통해 외부 접속 가능
+
+### healthz-ingress.yaml
+```yaml
+# healthz-ingress.yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: healthz-ingress
+  namespace: ingress-nginx
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+spec:
+  ingressClassName: nginx
+  rules:
+  - host: argocd.moagenda.com
+    http:
+      paths:
+      - path: /healthz
+        pathType: Prefix
+        backend:
+          service:
+            name: healthz
+            port:
+              number: 80
+```
+- 이를 통해 헬스체크를 응답 처리 가능
