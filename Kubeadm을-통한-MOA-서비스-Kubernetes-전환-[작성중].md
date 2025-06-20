@@ -233,6 +233,9 @@ kubectl get pods -n argocd
 kubectl get svc -n argocd
 ```
 
+- GCP LB 상에서 ArgoCD 용 프론트엔드를 추가적으로 구성 필요
+- 해당 프론트엔드 IP로 argocd.moagenda.com A 레코드 생성 필요
+
 ### argocd-ingress.yaml
 ```yaml
 apiVersion: networking.k8s.io/v1
