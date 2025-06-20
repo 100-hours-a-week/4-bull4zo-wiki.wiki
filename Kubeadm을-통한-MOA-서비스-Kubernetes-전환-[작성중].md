@@ -289,4 +289,6 @@ spec:
               number: 80
 ```
 - 이를 통해 헬스체크를 응답 처리 가능
+
+### 접속 화면
 ![스크린샷 2025-06-20 오후 3 38 00](https://github.com/user-attachments/assets/cb6ac13b-81e8-45f6-806b-6abd546c0f6b)
