@@ -1,3 +1,48 @@
+# ☁️ Cloud Wiki – 클라우드 인프라 설계 문서
+
+> MOA는 "모두의 아젠다"라는 이름처럼,  
+> 누구나 의견을 나누고 참여할 수 있는 스와이프 기반 투표 플랫폼입니다.  
+> 이 Wiki는 MOA의 클라우드 기반 서비스 운영을 위한 설계 흐름과 배포 전략, 운영 자동화 및 확장성 확보 방안을 정리하는 공간입니다.  
+
+<br></br>
+
+## 목적 
+MOA는 초기에는 단일 서버로 시작하지만,  
+점진적으로 사용자 증가에 대비해 안정적이고 확장 가능한 클라우드 인프라로 진화할 계획입니다.  
+이를 위해 수작업 배포부터 CI/CD, IaC, 컨테이너 오케스트레이션, 모니터링까지  
+6단계로 나눈 설계 프로세스를 통해 점진적 전환을 진행합니다.  
+
+<br></br>
+
+## [1단계: Big Bang 방식 수작업 배포](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/Big-Bang-%EB%B0%A9%EC%8B%9D-%EC%88%98%EC%9E%91%EC%97%85-%EB%B0%B0%ED%8F%AC)
+초기 서버 수작업 배포 방식 설계 및 리스크 도출
+
+<br></br>
+
+## [2단계: CI 파이프라인 구축 설계](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/CI-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8-%EA%B5%AC%EC%B6%95-%EC%84%A4%EA%B3%84)
+자동 빌드 및 테스트를 위한 통합 프로세스 설계
+
+<br></br>
+
+## [3단계: CD 파이프라인 구축 설계](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/CD(%EC%A7%80%EC%86%8D%EC%A0%81-%EB%B0%B0%ED%8F%AC)-%ED%8C%8C%EC%9D%B4%ED%94%84-%EB%9D%BC%EC%9D%B8-%EA%B5%AC%EC%B6%95)
+운영 환경 자동 배포 및 롤백 전략 수립
+
+<br></br>
+
+## [4단계: Docker 컨테이너화 배포](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/Docker-%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%ED%99%94-%EB%B0%B0%ED%8F%AC)
+Docker 도입을 통한 서비스 구성요소 컨테이너화
+
+<br></br>
+
+## [5단계: Kubeadm 오케스트레이션](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/Kubeadm-%EC%98%A4%EC%BC%80%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B4%EC%85%98)
+단일 호스트를 넘어, 다수의 컨테이너를 클러스터 환경에서 관리하는 단계
+
+<br></br> 
+
+## [6단계: AWS EKS 기반 배포 자동화](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/AWS-EKS-%EA%B8%B0%EB%B0%98-%EB%B0%B0%ED%8F%AC-%EC%9E%90%EB%8F%99%ED%99%94-%EC%84%A4%EA%B3%84%EC%95%88)
+AWS EKS 기반 클러스터에서 다수의 컨테이너 워크로드를 안정적이고 자동화된 방식으로 관리하는 단계
+
+
 # ☁️ Cloud Wiki – 클라우드 인프라 운영 문서
 
 > MOA는 "모두의 아젠다"라는 이름처럼,  
@@ -47,48 +92,3 @@ MOA 서비스 인프라 구축을 위한 Terraform 구성
 ---
 <br></br>
 <br></br>
-
-# ☁️ Cloud Wiki – 클라우드 인프라 설계 문서
-
-> MOA는 "모두의 아젠다"라는 이름처럼,  
-> 누구나 의견을 나누고 참여할 수 있는 스와이프 기반 투표 플랫폼입니다.  
-> 이 Wiki는 MOA의 클라우드 기반 서비스 운영을 위한 설계 흐름과 배포 전략, 운영 자동화 및 확장성 확보 방안을 정리하는 공간입니다.  
-
-<br></br>
-
-## 목적 
-MOA는 초기에는 단일 서버로 시작하지만,  
-점진적으로 사용자 증가에 대비해 안정적이고 확장 가능한 클라우드 인프라로 진화할 계획입니다.  
-이를 위해 수작업 배포부터 CI/CD, IaC, 컨테이너 오케스트레이션, 모니터링까지  
-6단계로 나눈 설계 프로세스를 통해 점진적 전환을 진행합니다.  
-
-<br></br>
-
-## [1단계: Big Bang 방식 수작업 배포](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/Big-Bang-%EB%B0%A9%EC%8B%9D-%EC%88%98%EC%9E%91%EC%97%85-%EB%B0%B0%ED%8F%AC)
-초기 서버 수작업 배포 방식 설계 및 리스크 도출
-
-<br></br>
-
-## [2단계: CI 파이프라인 구축 설계](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/CI-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8-%EA%B5%AC%EC%B6%95-%EC%84%A4%EA%B3%84)
-자동 빌드 및 테스트를 위한 통합 프로세스 설계
-
-<br></br>
-
-## [3단계: CD 파이프라인 구축 설계](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/CD(%EC%A7%80%EC%86%8D%EC%A0%81-%EB%B0%B0%ED%8F%AC)-%ED%8C%8C%EC%9D%B4%ED%94%84-%EB%9D%BC%EC%9D%B8-%EA%B5%AC%EC%B6%95)
-운영 환경 자동 배포 및 롤백 전략 수립
-
-<br></br>
-
-## [4단계: Docker 컨테이너화 배포](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/Docker-%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%ED%99%94-%EB%B0%B0%ED%8F%AC)
-Docker 도입을 통한 서비스 구성요소 컨테이너화
-
-<br></br>
-
-## [5단계: Kubeadm 오케스트레이션](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/Kubeadm-%EC%98%A4%EC%BC%80%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B4%EC%85%98)
-단일 호스트를 넘어, 다수의 컨테이너를 클러스터 환경에서 관리하는 단계
-
-<br></br> 
-
-## [6단계: AWS EKS 기반 배포 자동화](https://github.com/100-hours-a-week/4-bull4zo-wiki/wiki/AWS-EKS-%EA%B8%B0%EB%B0%98-%EB%B0%B0%ED%8F%AC-%EC%9E%90%EB%8F%99%ED%99%94-%EC%84%A4%EA%B3%84%EC%95%88)
-AWS EKS 기반 클러스터에서 다수의 컨테이너 워크로드를 안정적이고 자동화된 방식으로 관리하는 단계
-
